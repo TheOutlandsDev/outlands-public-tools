@@ -7,6 +7,12 @@
     "source_revision": "75c65911953af8eb4319f734471dddc9ca256ccd"
   },
   "standalone_downloads": {
+    "sql-query-window-validator": {
+      "version": "0.1.0",
+      "filename": "sql-query-window-validator-0.1.0.zip",
+      "sha256": "26e4e9715c0360bd2ace8ce1b957dad9ccb72bd3a30f97a5a44a46a31bcad3f3",
+      "guide": "SETUP.md"
+    },
     "product-mapping-evidence-report-builder": {
       "version": "0.1.0",
       "filename": "product-mapping-evidence-report-builder-0.1.0.zip",
