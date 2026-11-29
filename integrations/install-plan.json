@@ -11453,6 +11453,16 @@
       "result_meaning_guide": "tools/clickhouse-route-query-replay/README.md",
       "install_options": [
         {
+          "tag": "clickhouse-route-query-replay-v0.1.0",
+          "filename": "clickhouse-route-query-replay-0.1.0.zip",
+          "kind": "standalone_source_zip",
+          "sha256": "44e5a5c4d6b722dfb78a258e02195ce34c1d0b1f9a63a278be65e3e37d9080da",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/clickhouse-route-query-replay-v0.1.0/clickhouse-route-query-replay-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/clickhouse-route-query-replay-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/clickhouse-route-query-replay-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/clickhouse-route-query-replay-v0.1.0/VALIDATION.json"
+        },
+        {
           "kind": "standalone_release",
           "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/clickhouse-route-query-replay-v0.1.0"
         }
