@@ -7,6 +7,12 @@
     "source_revision": "75c65911953af8eb4319f734471dddc9ca256ccd"
   },
   "standalone_downloads": {
+    "sql-product-option-validator": {
+      "version": "0.1.0",
+      "filename": "sql-product-option-validator-0.1.0.zip",
+      "sha256": "3a7dc90c040c1dc6ead7c73c10b4443d90a048c87708a9a74ecbf45031b1efa1",
+      "guide": "SETUP.md"
+    },
     "clickhouse-ingestion-timestamp-replay": {
       "version": "0.1.0",
       "filename": "clickhouse-ingestion-timestamp-replay-0.1.0.zip",

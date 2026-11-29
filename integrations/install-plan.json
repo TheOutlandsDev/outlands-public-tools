@@ -11517,6 +11517,16 @@
       "result_meaning_guide": "tools/sql-product-option-validator/README.md",
       "install_options": [
         {
+          "tag": "sql-product-option-validator-v0.1.0",
+          "filename": "sql-product-option-validator-0.1.0.zip",
+          "kind": "standalone_source_zip",
+          "sha256": "3a7dc90c040c1dc6ead7c73c10b4443d90a048c87708a9a74ecbf45031b1efa1",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-product-option-validator-v0.1.0/sql-product-option-validator-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-product-option-validator-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-product-option-validator-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-product-option-validator-v0.1.0/VALIDATION.json"
+        },
+        {
           "kind": "standalone_release",
           "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-product-option-validator-v0.1.0"
         }
