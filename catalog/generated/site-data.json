@@ -14071,6 +14071,28 @@
       "wheel_package": null,
       "install_bundle": null,
       "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/sql-row-capture-replay/README.md"
+    },
+    {
+      "id": "sql-capture-batch-verdict-reporter",
+      "path": "tools/sql-capture-batch-verdict-reporter",
+      "title": "Offline SQL Capture Batch Verdict Reporter",
+      "purpose": "Evaluate saved primary and boundary SQL capture verdicts with strict aggregate checks and field allowlisting.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2. Standard library runtime. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/sql-capture-batch-verdict-reporter/SETUP.md"
+      ],
+      "validation": "tools/sql-capture-batch-verdict-reporter/README.md",
+      "summary": "Evaluate saved primary and boundary SQL capture verdicts with strict aggregate checks and field allowlisting.",
+      "family": "data-ai",
+      "released": false,
+      "standalone_release": null,
+      "source_bundle": null,
+      "wheel_package": null,
+      "install_bundle": null,
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/sql-capture-batch-verdict-reporter/README.md"
     }
   ],
   "projects": [
@@ -14201,7 +14223,7 @@
     }
   ],
   "overview": {
-    "tools": 381,
+    "tools": 382,
     "systems": 19,
     "standalone_releases": 222,
     "individual_wheels": 81,
@@ -14487,6 +14509,7 @@
     "tools/clickhouse-route-query-replay",
     "tools/clickhouse-ingestion-timestamp-replay",
     "tools/sql-product-option-validator",
-    "tools/sql-row-capture-replay"
+    "tools/sql-row-capture-replay",
+    "tools/sql-capture-batch-verdict-reporter"
   ]
 }

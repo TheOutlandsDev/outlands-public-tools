@@ -1,0 +1,17 @@
+{
+  "start": "2025-02-01",
+  "end": "2025-02-02",
+  "manifest": {
+    "status": "captured_not_validated",
+    "row_count": 3,
+    "instance_count": 1,
+    "instance_row_counts": [
+      3
+    ],
+    "product_options_count": 5,
+    "fixture_count_match": true,
+    "fixture_instance_distribution_match": false,
+    "fixture_projection_match": null,
+    "elapsed_seconds": 1.25
+  }
+}
