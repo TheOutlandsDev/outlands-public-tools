@@ -7,6 +7,12 @@
     "source_revision": "75c65911953af8eb4319f734471dddc9ca256ccd"
   },
   "standalone_downloads": {
+    "rdl-query-source-verifier": {
+      "version": "0.1.0",
+      "filename": "rdl-query-source-verifier-0.1.0.zip",
+      "sha256": "adef32fbc61e8a629a9f941e331eebda07ba19cb6643c043bf751c18451fa583",
+      "guide": "SETUP.md"
+    },
     "sql-result-metadata-validator": {
       "version": "0.1.0",
       "filename": "sql-result-metadata-validator-0.1.0.zip",

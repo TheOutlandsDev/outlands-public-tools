@@ -13668,7 +13668,20 @@
       "summary": "Verify reviewed RDL and SQL source pins, exact command bytes, parameter bindings, and field types.",
       "family": "data-ai",
       "released": false,
-      "standalone_release": null,
+      "standalone_release": {
+        "version": "0.1.0",
+        "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/rdl-query-source-verifier-v0.1.0",
+        "download": {
+          "tag": "rdl-query-source-verifier-v0.1.0",
+          "filename": "rdl-query-source-verifier-0.1.0.zip",
+          "kind": "source",
+          "sha256": "adef32fbc61e8a629a9f941e331eebda07ba19cb6643c043bf751c18451fa583",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/rdl-query-source-verifier-v0.1.0/rdl-query-source-verifier-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/rdl-query-source-verifier-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/rdl-query-source-verifier-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/rdl-query-source-verifier-v0.1.0/VALIDATION.json"
+        }
+      },
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
@@ -13805,15 +13818,15 @@
   "overview": {
     "tools": 370,
     "systems": 19,
-    "standalone_releases": 210,
+    "standalone_releases": 211,
     "individual_wheels": 81,
-    "entries_with_downloads": 368,
+    "entries_with_downloads": 369,
     "recent_releases": [
+      "rdl-query-source-verifier",
       "sql-result-metadata-validator",
       "query-capture-archive-verifier",
       "sql-driver-diagnostic-classifier",
-      "query-capture-result-verifier",
-      "windows-event-cursor-replay"
+      "query-capture-result-verifier"
     ]
   },
   "pending_packaging": [
