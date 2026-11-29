@@ -1,0 +1,43 @@
+{
+  "case_id": "DEMO-CASE",
+  "cases": [
+    {
+      "case_id": "DEMO-CASE",
+      "fixture_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "configuration_id": "DEMO-CONFIG",
+      "configuration_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "planning_date": "2040-05-15",
+      "modality": "DEMO-MODEL",
+      "part_number": "DEMO-PART",
+      "flow_name": "Demo Assembly",
+      "route_version": 6,
+      "expected_lot_start_quantity": 360,
+      "demand_input": 100,
+      "expected_covered": 100,
+      "expected_uncovered": 0,
+      "expected_recommended_start": 0,
+      "record_status": "Synthetic Approved Fixture"
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "DEMO-ORDER",
+      "sequence": 1,
+      "modality": "DEMO-MODEL",
+      "part_number": "DEMO-PART",
+      "due_date": "2040-05-22",
+      "quantity": 100
+    }
+  ],
+  "wip": [
+    {
+      "lot_id": "DEMO-LOT",
+      "modality": "DEMO-MODEL",
+      "part_number": "DEMO-PART",
+      "operation": "Final Inspect",
+      "kanban": 6,
+      "quantity": 100,
+      "quantity_basis": "available_after_legacy_import_normalization"
+    }
+  ]
+}
