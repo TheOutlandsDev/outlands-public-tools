@@ -14158,7 +14158,20 @@
       "summary": "Replay SQL capture worker deadlines, interruption recovery, and evidence preservation with a fictional worker.",
       "family": "data-ai",
       "released": false,
-      "standalone_release": null,
+      "standalone_release": {
+        "version": "0.1.0",
+        "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-capture-worker-recovery-replay-v0.1.0",
+        "download": {
+          "tag": "sql-capture-worker-recovery-replay-v0.1.0",
+          "filename": "sql-capture-worker-recovery-replay-0.1.0.zip",
+          "kind": "source",
+          "sha256": "6e4a53cdb41c865c93c0e49cc6748491cb6d343ff3d71d257ab1d8e60306edb1",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-capture-worker-recovery-replay-v0.1.0/sql-capture-worker-recovery-replay-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-capture-worker-recovery-replay-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-capture-worker-recovery-replay-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-capture-worker-recovery-replay-v0.1.0/VALIDATION.json"
+        }
+      },
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
@@ -14295,15 +14308,15 @@
   "overview": {
     "tools": 384,
     "systems": 19,
-    "standalone_releases": 224,
+    "standalone_releases": 225,
     "individual_wheels": 81,
-    "entries_with_downloads": 382,
+    "entries_with_downloads": 383,
     "recent_releases": [
+      "sql-capture-worker-recovery-replay",
       "sql-bigint-capture-archive-verifier",
       "sql-capture-batch-verdict-reporter",
       "sql-row-capture-replay",
-      "sql-product-option-validator",
-      "clickhouse-ingestion-timestamp-replay"
+      "sql-product-option-validator"
     ]
   },
   "pending_packaging": [
