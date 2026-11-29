@@ -7,6 +7,12 @@
     "source_revision": "75c65911953af8eb4319f734471dddc9ca256ccd"
   },
   "standalone_downloads": {
+    "clickhouse-ingestion-timestamp-replay": {
+      "version": "0.1.0",
+      "filename": "clickhouse-ingestion-timestamp-replay-0.1.0.zip",
+      "sha256": "564da2f48ff35bb4020e2809464eaed941c222e9aa28166869d95189d93a9465",
+      "guide": "SETUP.md"
+    },
     "clickhouse-route-query-replay": {
       "version": "0.1.0",
       "filename": "clickhouse-route-query-replay-0.1.0.zip",
