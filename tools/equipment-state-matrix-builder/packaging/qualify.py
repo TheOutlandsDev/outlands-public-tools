@@ -203,7 +203,8 @@ def check_offline_cli(run, python, source, workspace):
             return stream.getvalue().encode()
 
     serial = 0
-    def invoke(*, manifest=source_manifest, active=active_csv, shell=shell_csv, dest=None, expected=0):
+    def invoke(*, manifest=source_manifest, active=active_csv, shell=shell_csv,
+               run_dir=inputs, dest=None, expected=0):
         nonlocal serial
         serial += 1
         dest = dest if dest is not None else probe / f'output-{serial}'
@@ -212,7 +213,7 @@ def check_offline_cli(run, python, source, workspace):
         (inputs / active_name).write_bytes(active)
         (inputs / shell_name).write_bytes(shell)
         before_inputs = snapshot(inputs)
-        result = run([python, '-I', '-B', '-W', 'error', copied, '--run-dir', inputs,
+        result = run([python, '-I', '-B', '-W', 'error', copied, '--run-dir', run_dir,
                       '--output-dir', dest], cwd=probe, expected=expected)
         assert snapshot(inputs) == before_inputs and copied.read_bytes() == script.read_bytes()
         assert all(value not in result.stdout + result.stderr for value in (
@@ -268,6 +269,12 @@ def check_offline_cli(run, python, source, workspace):
 
     labeled = {'result_sets': [{'csv_path': shell_name}, {'csv_path': active_name}]}
     assert invoke(manifest=labeled)[1]['row_counts'] == report['row_counts']
+    spelled_inputs = inputs / '..' / inputs.name
+    absolute_manifest = {'result_sets': [
+        {'csv_path': str(spelled_inputs / name)} for name in (shell_name, active_name)
+    ]}
+    assert invoke(manifest=absolute_manifest, run_dir=spelled_inputs)[1]['row_counts'] == report['row_counts']
+    invoke(manifest=absolute_manifest, expected=2)
     outside = probe / 'DO-NOT-ECHO.csv'
     outside.write_bytes(shell_csv)
     for relative in ('../DO-NOT-ECHO.csv', str(outside), 'nested/02_shell.csv'):

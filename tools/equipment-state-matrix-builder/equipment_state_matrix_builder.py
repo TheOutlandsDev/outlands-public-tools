@@ -136,9 +136,11 @@ def _csv_path(run_dir: Path, value: str) -> Path:
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*\.csv", path.name, re.IGNORECASE):
         raise ValueError("Manifest must identify a local CSV")
     sibling = run_dir / path.name
-    if value != path.name and path != sibling:
+    # A Windows caller can supply an input directory using a short path name.
+    canonical_sibling = run_dir.resolve(strict=True) / path.name
+    if value != path.name and path not in (sibling, canonical_sibling):
         raise ValueError("CSV must be directly inside the input directory")
-    return sibling
+    return canonical_sibling
 
 
 def classify_result_sets(run_dir: Path, manifest: dict):
@@ -281,7 +283,7 @@ def _publish_outputs(output_dir: Path, payloads: dict[str, bytes]) -> None:
 
 
 def assemble_artifacts(run_dir: Path | str, output_dir: Path | str) -> dict:
-    run_dir = Path(run_dir).resolve(strict=True)
+    run_dir = Path(run_dir).absolute()
     output_dir = Path(output_dir).absolute()
     if output_dir.exists() or output_dir.is_symlink():
         raise FileExistsError("Output directory must be new")
