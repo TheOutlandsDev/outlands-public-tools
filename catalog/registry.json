@@ -7843,6 +7843,20 @@
         "tools/clickhouse-route-query-replay/SETUP.md"
       ],
       "validation": "tools/clickhouse-route-query-replay/README.md"
+    },
+    {
+      "id": "clickhouse-ingestion-timestamp-replay",
+      "path": "tools/clickhouse-ingestion-timestamp-replay",
+      "title": "Offline ClickHouse Ingestion Timestamp Replay",
+      "purpose": "Replay the latest-load timestamp lookup across four core datasets from a saved response without a database connection.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2. Standard library runtime. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/clickhouse-ingestion-timestamp-replay/SETUP.md"
+      ],
+      "validation": "tools/clickhouse-ingestion-timestamp-replay/README.md"
     }
   ],
   "projects": [
