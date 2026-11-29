@@ -7,6 +7,12 @@
     "source_revision": "75c65911953af8eb4319f734471dddc9ca256ccd"
   },
   "standalone_downloads": {
+    "ordered-query-result-comparator": {
+      "version": "0.1.0",
+      "filename": "ordered-query-result-comparator-0.1.0.zip",
+      "sha256": "70446220aa51d30e8daa5a8d540534fafa386b0fed818080059d40085d0e8f11",
+      "guide": "SETUP.md"
+    },
     "rdl-query-source-verifier": {
       "version": "0.1.0",
       "filename": "rdl-query-source-verifier-0.1.0.zip",
