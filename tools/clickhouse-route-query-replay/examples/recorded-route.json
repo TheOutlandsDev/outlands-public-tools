@@ -1,0 +1,52 @@
+{
+  "flow_name": "Demo Assembly",
+  "version": "6",
+  "source": [
+    {
+      "source_file": "demo-route.xlsx",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "controlled_csv_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_extracted_on": "2040-05-15",
+      "total_occurrences": 2
+    }
+  ],
+  "summaries": [
+    {
+      "requested_flow_name": "Demo Assembly",
+      "requested_version": "6",
+      "occurrence_count": 2,
+      "first_step": "Review",
+      "last_step": "Review"
+    }
+  ],
+  "details": [
+    {
+      "requested_flow_name": "Demo Assembly",
+      "requested_version": "6",
+      "route_order_key": "R:0001",
+      "step_position": 1,
+      "step_name": "Review",
+      "area_names": "Demo area",
+      "layer_name": null,
+      "step_id": "ID:1001",
+      "step_correlation_id": "CID:1",
+      "logical_flow_path": "Demo Assembly/1",
+      "component_flow_name": "Demo Assembly",
+      "hierarchy_depth": 0
+    },
+    {
+      "requested_flow_name": "Demo Assembly",
+      "requested_version": "6",
+      "route_order_key": "R:0002",
+      "step_position": 2,
+      "step_name": "Review",
+      "area_names": "Demo area",
+      "layer_name": null,
+      "step_id": "ID:1001",
+      "step_correlation_id": "CID:2",
+      "logical_flow_path": "Demo Assembly/1",
+      "component_flow_name": "Demo Assembly",
+      "hierarchy_depth": 0
+    }
+  ]
+}
