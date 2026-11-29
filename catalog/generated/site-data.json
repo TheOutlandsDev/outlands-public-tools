@@ -13775,7 +13775,17 @@
       "released": false,
       "standalone_release": {
         "version": "0.1.0",
-        "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/product-mapping-review-queue-builder-v0.1.0"
+        "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/product-mapping-review-queue-builder-v0.1.0",
+        "download": {
+          "tag": "product-mapping-review-queue-builder-v0.1.0",
+          "filename": "product-mapping-review-queue-builder-0.1.0.zip",
+          "kind": "source",
+          "sha256": "d21dcdef341a9cd39d788e9683990c07c639add9b159152176eef66f4395851f",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/product-mapping-review-queue-builder-v0.1.0/product-mapping-review-queue-builder-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/product-mapping-review-queue-builder-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/product-mapping-review-queue-builder-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/product-mapping-review-queue-builder-v0.1.0/VALIDATION.json"
+        }
       },
       "source_bundle": null,
       "wheel_package": null,
