@@ -1,0 +1,11 @@
+{
+  "host": "db.example.invalid",
+  "port": 8123,
+  "attempts": [
+    {"tcp": {"error": "unavailable"}},
+    {"tcp": {"peer": "198.51.100.44"}, "http": {"status": 200, "body": "1\n"}},
+    {"tcp": {"peer": "198.51.100.45"}, "http": {"status": 503, "body": "PRIVATE-BODY-SENTINEL"}},
+    {"tcp": {"error": "unavailable"}},
+    {"tcp": {"peer": "198.51.100.45"}, "http": {"status": 200, "body": "PRIVATE-BODY-SENTINEL"}}
+  ]
+}

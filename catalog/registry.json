@@ -7783,6 +7783,20 @@
         "tools/sql-query-window-validator/SETUP.md"
       ],
       "validation": "tools/sql-query-window-validator/README.md"
+    },
+    {
+      "id": "clickhouse-health-check-replay",
+      "path": "tools/clickhouse-health-check-replay",
+      "title": "Offline ClickHouse Health Check Replay",
+      "purpose": "Replay saved TCP preflight and HTTP outcomes, including numeric peer reuse, without network connections.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2. Standard library runtime. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/clickhouse-health-check-replay/SETUP.md"
+      ],
+      "validation": "tools/clickhouse-health-check-replay/README.md"
     }
   ],
   "projects": [
