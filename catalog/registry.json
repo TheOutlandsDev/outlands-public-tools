@@ -7723,6 +7723,20 @@
         "tools/equipment-state-matrix-builder/SETUP.md"
       ],
       "validation": "tools/equipment-state-matrix-builder/README.md"
+    },
+    {
+      "id": "product-mapping-review-queue-builder",
+      "path": "tools/product-mapping-review-queue-builder",
+      "title": "Offline Product Mapping Review Queue Builder",
+      "purpose": "Build a ranked product mapping review queue from saved progression and unresolved-name CSVs.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2. Standard library runtime. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/product-mapping-review-queue-builder/SETUP.md"
+      ],
+      "validation": "tools/product-mapping-review-queue-builder/README.md"
     }
   ],
   "projects": [

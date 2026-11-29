@@ -1,0 +1,3 @@
+bridge_key,bridge_family,fe_product_name,be_product_name,candidate_materials,backend_product_history_rows,review_status
+GAMMA|DEMO-UP-03|DEMO-DOWN-03,GAMMA,DEMO-UP-03,DEMO-DOWN-03,0,0,unresolved_backend_product_name
+BETA|DEMO-UP-02|DEMO-DOWN-02,BETA,DEMO-UP-02,DEMO-DOWN-02,25,0,no_same_material_backend_product_in_lookback

@@ -1,0 +1,3 @@
+bridge_key,bridge_family,fe_product_name,be_product_name,candidate_material_rows,progression_found_rows,not_found_rows,validation_status
+ALPHA|DEMO-UP-01|DEMO-DOWN-01,ALPHA,DEMO-UP-01,DEMO-DOWN-01,25,8,17,live_progression_found
+BETA|DEMO-UP-02|DEMO-DOWN-02,BETA,DEMO-UP-02,DEMO-DOWN-02,25,0,25,no_same_material_backend_product_in_lookback
