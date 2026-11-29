@@ -7763,6 +7763,20 @@
         "tools/product-mapping-evidence-report-builder/SETUP.md"
       ],
       "validation": "tools/product-mapping-evidence-report-builder/README.md"
+    },
+    {
+      "id": "sql-query-window-validator",
+      "path": "tools/sql-query-window-validator",
+      "title": "Offline SQL Query Window Validator",
+      "purpose": "Validate a proposed SQL datetime window with canonical timestamps and an inclusive one-day duration limit.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2. Standard library runtime. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/sql-query-window-validator/SETUP.md"
+      ],
+      "validation": "tools/sql-query-window-validator/README.md"
     }
   ],
   "projects": [

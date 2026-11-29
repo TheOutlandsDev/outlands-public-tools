@@ -13826,6 +13826,31 @@
       "wheel_package": null,
       "install_bundle": null,
       "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/product-mapping-evidence-report-builder/README.md"
+    },
+    {
+      "id": "sql-query-window-validator",
+      "path": "tools/sql-query-window-validator",
+      "title": "Offline SQL Query Window Validator",
+      "purpose": "Validate a proposed SQL datetime window with canonical timestamps and an inclusive one-day duration limit.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2. Standard library runtime. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/sql-query-window-validator/SETUP.md"
+      ],
+      "validation": "tools/sql-query-window-validator/README.md",
+      "summary": "Validate a proposed SQL datetime window with canonical timestamps and an inclusive one-day duration limit.",
+      "family": "data-ai",
+      "released": false,
+      "standalone_release": {
+        "version": "0.1.0",
+        "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-query-window-validator-v0.1.0"
+      },
+      "source_bundle": null,
+      "wheel_package": null,
+      "install_bundle": null,
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/sql-query-window-validator/README.md"
     }
   ],
   "projects": [
@@ -13956,17 +13981,17 @@
     }
   ],
   "overview": {
-    "tools": 374,
+    "tools": 375,
     "systems": 19,
-    "standalone_releases": 215,
+    "standalone_releases": 216,
     "individual_wheels": 81,
-    "entries_with_downloads": 373,
+    "entries_with_downloads": 374,
     "recent_releases": [
+      "sql-query-window-validator",
       "product-mapping-evidence-report-builder",
       "product-mapping-review-queue-builder",
       "equipment-state-matrix-builder",
-      "ordered-query-result-comparator",
-      "rdl-query-source-verifier"
+      "ordered-query-result-comparator"
     ]
   },
   "pending_packaging": [
@@ -14235,6 +14260,7 @@
     "tools/ordered-query-result-comparator",
     "tools/equipment-state-matrix-builder",
     "tools/product-mapping-review-queue-builder",
-    "tools/product-mapping-evidence-report-builder"
+    "tools/product-mapping-evidence-report-builder",
+    "tools/sql-query-window-validator"
   ]
 }
