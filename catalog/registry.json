@@ -7,6 +7,12 @@
     "source_revision": "75c65911953af8eb4319f734471dddc9ca256ccd"
   },
   "standalone_downloads": {
+    "clickhouse-planning-case-query-replay": {
+      "version": "0.1.0",
+      "filename": "clickhouse-planning-case-query-replay-0.1.0.zip",
+      "sha256": "e68f5a4fcb346453da94a1bc1913247038d788b2d798e53c8cf9a7c556296c95",
+      "guide": "SETUP.md"
+    },
     "clickhouse-health-check-replay": {
       "version": "0.1.0",
       "filename": "clickhouse-health-check-replay-0.1.0.zip",
