@@ -83,8 +83,8 @@
     },
     {
       "path": "SETUP.md",
-      "bytes": 2423,
-      "sha256": "4306a1c1983b1c94380659416223c1db1de089ab322d39040e1aee4f33f9ccbd"
+      "bytes": 2523,
+      "sha256": "5beab806983c3701acdb96df930035f82b6bcff9781b2dedc2add418796c596b"
     },
     {
       "path": "source_check.py",
@@ -93,8 +93,8 @@
     },
     {
       "path": "sql_bigint_capture_archive.py",
-      "bytes": 13470,
-      "sha256": "aa3e9ab963c9f4b684a2b34eafd9e37518d6e52e8680b7f724c8873db5241b0d"
+      "bytes": 13418,
+      "sha256": "3c4051d489bb5485d25dde4af423b140390a5ef5af656d3e576493ae91e43717"
     },
     {
       "path": "tests/test_bigint_archive.py",

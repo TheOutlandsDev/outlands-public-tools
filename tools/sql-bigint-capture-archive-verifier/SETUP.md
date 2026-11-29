@@ -11,7 +11,7 @@ The example reports nine rows, one restored SQL NULL, and the verified CSV SHA-2
 ## Input files
 
 - Supply a separately reviewed contract and its three pinned local source files. The contract specifies the report, recorded server and database, date window, expected row count, and SHA-256 of the expected material/value pair multiset. Source paths are relative to the contract. The verifier reads and checks the source bytes without executing SQL.
-- Place `manifest.json` and `raw.csv` together in a directory named `prior_capture`. For `adapter_capture`, pass `--mode adapter`. The manifest uses schema `sql_bigint_capture.validation.v1` and records the adjacent CSV as `raw.csv`. It carries the CSV hash, expected source pins, row count, and zero-based null coordinates that exclude the header.
+- Place `manifest.json` and `raw.csv` together in a directory named `prior_capture`. For `adapter_capture`, pass `--mode adapter`. Use ordinary local files. The reader rejects links and Windows reparse points in the archive paths. The manifest uses schema `sql_bigint_capture.validation.v1` and records the adjacent CSV as `raw.csv`. It carries the CSV hash, expected source pins, row count, and zero-based null coordinates that exclude the header.
 - The CSV header is `Name,TargetEntityId,MaterialName,Value`. TargetEntityId must be a canonical decimal in the signed 64-bit range or a declared NULL. A null coordinate can only replace an empty cell. The other fields retain their text exactly.
 
 The contract and fixture must come from trusted local sources. A successful result confirms that the saved evidence matches the reviewed contract. The JSON summary includes counts and hashes. The Python API `load_previous` returns the restored rows with local provenance.

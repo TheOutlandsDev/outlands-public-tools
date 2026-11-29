@@ -201,8 +201,7 @@ def load_previous(
             raise ValueError()
         stage = "raw_path"
         raw_path = path.parent / "raw.csv"
-        if (raw_path.resolve() != raw_path or
-                manifest.get("raw_csv_path") != "raw.csv"):
+        if manifest.get("raw_csv_path") != "raw.csv":
             raise ValueError()
         stage = "raw_read"
         raw_bytes = _bounded_bytes(raw_path, MAX_CSV_BYTES)
