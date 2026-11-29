@@ -28,15 +28,15 @@ Search by task or category, download an individual tool, or build an offline ZIP
 [Plain-language terms](methodology/TERMS.md) · [Tools and their related systems](docs/TOOL-TO-SYSTEM-MAP.md) · [Machine-readable install plan](integrations/install-plan.json)
 
 <!-- CATALOG-OVERVIEW:BEGIN -->
-**371 tools and 19 application systems** in the public catalog. 369 of 390 entries have a download, including 211 standalone releases and 81 individual Python wheels.
+**371 tools and 19 application systems** in the public catalog. 370 of 390 entries have a download, including 212 standalone releases and 81 individual Python wheels.
 
 ### Recent standalone releases
 
+- [Offline Ordered Query Result Comparator](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/ordered-query-result-comparator-v0.1.0)
 - [Offline RDL Query Source Verifier](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/rdl-query-source-verifier-v0.1.0)
 - [Offline SQL Result Metadata Validator](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-result-metadata-validator-v0.1.0)
 - [Offline Query Capture Archive Verifier](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/query-capture-archive-verifier-v0.1.0)
 - [Offline SQL Driver Diagnostic Classifier](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-driver-diagnostic-classifier-v0.1.0)
-- [Offline Query Capture Result Verifier](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/query-capture-result-verifier-v0.1.0)
 <!-- CATALOG-OVERVIEW:END -->
 
 ## Install seventy-six reviewed Python tools

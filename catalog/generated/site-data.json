@@ -13703,7 +13703,20 @@
       "summary": "Compare exact typed query rows and duplicate counts, then check the saved sort-key sequence.",
       "family": "data-ai",
       "released": false,
-      "standalone_release": null,
+      "standalone_release": {
+        "version": "0.1.0",
+        "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/ordered-query-result-comparator-v0.1.0",
+        "download": {
+          "tag": "ordered-query-result-comparator-v0.1.0",
+          "filename": "ordered-query-result-comparator-0.1.0.zip",
+          "kind": "source",
+          "sha256": "70446220aa51d30e8daa5a8d540534fafa386b0fed818080059d40085d0e8f11",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/ordered-query-result-comparator-v0.1.0/ordered-query-result-comparator-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/ordered-query-result-comparator-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/ordered-query-result-comparator-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/ordered-query-result-comparator-v0.1.0/VALIDATION.json"
+        }
+      },
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
@@ -13840,15 +13853,15 @@
   "overview": {
     "tools": 371,
     "systems": 19,
-    "standalone_releases": 211,
+    "standalone_releases": 212,
     "individual_wheels": 81,
-    "entries_with_downloads": 369,
+    "entries_with_downloads": 370,
     "recent_releases": [
+      "ordered-query-result-comparator",
       "rdl-query-source-verifier",
       "sql-result-metadata-validator",
       "query-capture-archive-verifier",
-      "sql-driver-diagnostic-classifier",
-      "query-capture-result-verifier"
+      "sql-driver-diagnostic-classifier"
     ]
   },
   "pending_packaging": [
