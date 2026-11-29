@@ -14088,7 +14088,20 @@
       "summary": "Evaluate saved primary and boundary SQL capture verdicts with strict aggregate checks and field allowlisting.",
       "family": "data-ai",
       "released": false,
-      "standalone_release": null,
+      "standalone_release": {
+        "version": "0.1.0",
+        "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-capture-batch-verdict-reporter-v0.1.0",
+        "download": {
+          "tag": "sql-capture-batch-verdict-reporter-v0.1.0",
+          "filename": "sql-capture-batch-verdict-reporter-0.1.0.zip",
+          "kind": "source",
+          "sha256": "809c68b3cff0bcbbacc5cfdac1d75047a92b06d95c54be8a6364a9d6f0a1957e",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-capture-batch-verdict-reporter-v0.1.0/sql-capture-batch-verdict-reporter-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-capture-batch-verdict-reporter-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-capture-batch-verdict-reporter-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-capture-batch-verdict-reporter-v0.1.0/VALIDATION.json"
+        }
+      },
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
@@ -14225,15 +14238,15 @@
   "overview": {
     "tools": 382,
     "systems": 19,
-    "standalone_releases": 222,
+    "standalone_releases": 223,
     "individual_wheels": 81,
-    "entries_with_downloads": 380,
+    "entries_with_downloads": 381,
     "recent_releases": [
+      "sql-capture-batch-verdict-reporter",
       "sql-row-capture-replay",
       "sql-product-option-validator",
       "clickhouse-ingestion-timestamp-replay",
-      "clickhouse-route-query-replay",
-      "clickhouse-planning-case-query-replay"
+      "clickhouse-route-query-replay"
     ]
   },
   "pending_packaging": [

@@ -11579,7 +11579,22 @@
       "example_input": null,
       "example_guide": "tools/sql-capture-batch-verdict-reporter/SETUP.md",
       "result_meaning_guide": "tools/sql-capture-batch-verdict-reporter/README.md",
-      "install_options": [],
+      "install_options": [
+        {
+          "tag": "sql-capture-batch-verdict-reporter-v0.1.0",
+          "filename": "sql-capture-batch-verdict-reporter-0.1.0.zip",
+          "kind": "standalone_source_zip",
+          "sha256": "809c68b3cff0bcbbacc5cfdac1d75047a92b06d95c54be8a6364a9d6f0a1957e",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-capture-batch-verdict-reporter-v0.1.0/sql-capture-batch-verdict-reporter-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-capture-batch-verdict-reporter-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-capture-batch-verdict-reporter-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-capture-batch-verdict-reporter-v0.1.0/VALIDATION.json"
+        },
+        {
+          "kind": "standalone_release",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-capture-batch-verdict-reporter-v0.1.0"
+        }
+      ],
       "individual_install_status": "needs_package_review",
       "related_systems": [],
       "relationship_status": "needs_mapping",
