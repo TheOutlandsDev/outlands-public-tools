@@ -1,0 +1,10 @@
+{
+  "options": [
+    null,
+    "DEMO-A",
+    "DEMO-B"
+  ],
+  "requested_products": [
+    "DEMO-A"
+  ]
+}
