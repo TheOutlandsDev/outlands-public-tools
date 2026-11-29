@@ -7943,6 +7943,20 @@
         "tools/sql-bigint-capture-archive-verifier/SETUP.md"
       ],
       "validation": "tools/sql-bigint-capture-archive-verifier/README.md"
+    },
+    {
+      "id": "sql-capture-worker-recovery-replay",
+      "path": "tools/sql-capture-worker-recovery-replay",
+      "title": "Offline SQL Capture Worker Recovery Replay",
+      "purpose": "Replay SQL capture worker deadlines, interruption recovery, and evidence preservation with a fictional worker.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2. Standard library runtime. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/sql-capture-worker-recovery-replay/SETUP.md"
+      ],
+      "validation": "tools/sql-capture-worker-recovery-replay/README.md"
     }
   ],
   "projects": [
