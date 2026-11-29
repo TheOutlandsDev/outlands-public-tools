@@ -7863,6 +7863,20 @@
         "tools/clickhouse-ingestion-timestamp-replay/SETUP.md"
       ],
       "validation": "tools/clickhouse-ingestion-timestamp-replay/README.md"
+    },
+    {
+      "id": "sql-product-option-validator",
+      "path": "tools/sql-product-option-validator",
+      "title": "Offline SQL Product Option Validator",
+      "purpose": "Archive saved SQL product options with null coordinates and verify exact requested membership offline.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2. Standard library runtime. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/sql-product-option-validator/SETUP.md"
+      ],
+      "validation": "tools/sql-product-option-validator/README.md"
     }
   ],
   "projects": [
