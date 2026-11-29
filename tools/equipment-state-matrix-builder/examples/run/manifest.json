@@ -1,0 +1,14 @@
+{
+  "result_sets": [
+    {
+      "index": 1,
+      "rows": 2,
+      "csv_path": "01_active.csv"
+    },
+    {
+      "index": 2,
+      "rows": 9,
+      "csv_path": "02_shell.csv"
+    }
+  ]
+}

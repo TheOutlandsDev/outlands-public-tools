@@ -1,0 +1,10 @@
+refresh_timestamp_utc,tool_family,tool_id,chamber_number,chamber_id,chamber_label,lot,material_name,modality,step_name,recipe,required_temp_c,current_temp_c,state,process_start_utc,process_time_hr,buffer_hr,planned_time_hr,projected_complete_utc,source_report,validation_status
+2020-04-02 14:36:06.921168,ALPHA,CELL01,,CELL_01,CELL01,,,,,,,,running,,,1.0000,,,STATE_SHELL: Example roster,state_only_shell
+2020-04-02 14:36:06.921168,ALPHA,CELL02,,CELL_02,CELL02,,,,,,,,idle,,,1.0000,,,STATE_SHELL: Example roster,state_only_shell
+2020-04-02 14:36:06.921168,ALPHA,CELL03,,CELL_03,CELL03,,,,,,,,running,,,1.0000,,,STATE_SHELL: Example roster,state_only_shell
+2020-04-02 14:36:06.921168,ALPHA,CELL04,,CELL_04,CELL04,,,,,,,,idle,,,1.0000,,,STATE_SHELL: Example roster,state_only_shell
+2020-04-02 14:36:06.921168,ALPHA,CELL05,,CELL_05,CELL05,,,,,,,,idle,,,1.0000,,,STATE_SHELL: Example roster,state_only_shell
+2020-04-02 14:36:06.921168,BETA,CELL06,A,CELL_06_Chamber_A,CELL06-A,,,,,,,,idle,,,1.0000,,,STATE_SHELL: Example roster,state_only_shell
+2020-04-02 14:36:06.921168,BETA,CELL06,B,CELL_06_Chamber_B,CELL06-B,,,,,,,,idle,,,1.0000,,,STATE_SHELL: Example roster,state_only_shell
+2020-04-02 14:36:06.921168,BETA,CELL06,C,CELL_06_Chamber_C,CELL06-C,,,,,,,,down,,,1.0000,,,STATE_SHELL: Example roster,ok_down
+2020-04-02 14:36:06.921168,BETA,CELL06,D,CELL_06_Chamber_D,CELL06-D,,,,,,,,idle,,,1.0000,,,STATE_SHELL: Example roster,state_only_shell
