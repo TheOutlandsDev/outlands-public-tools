@@ -1,0 +1,14 @@
+{
+  "columns": [
+    "ItemName",
+    "ServiceLabel",
+    "ServiceEndedAt",
+    "StepEnteredAt",
+    "StepLabel",
+    "NoteText",
+    "CategoryName",
+    "RecordedBy"
+  ],
+  "source_rdl_sha256": "C9778A7D6101B2147E7CC3691CBEABA21571AFD227AAB4B57C0D39800EE1C1A0",
+  "source_sql_sha256": "F009B481FD6888D095A40963E9ED679907364AC9F7ACB7788103824A9C24007F"
+}

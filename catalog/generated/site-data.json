@@ -13651,6 +13651,28 @@
       "wheel_package": null,
       "install_bundle": null,
       "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/sql-result-metadata-validator/README.md"
+    },
+    {
+      "id": "rdl-query-source-verifier",
+      "path": "tools/rdl-query-source-verifier",
+      "title": "Offline RDL Query Source Verifier",
+      "purpose": "Verify reviewed RDL and SQL source pins, exact command bytes, parameter bindings, and field types.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2. Standard library runtime. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/rdl-query-source-verifier/SETUP.md"
+      ],
+      "validation": "tools/rdl-query-source-verifier/README.md",
+      "summary": "Verify reviewed RDL and SQL source pins, exact command bytes, parameter bindings, and field types.",
+      "family": "data-ai",
+      "released": false,
+      "standalone_release": null,
+      "source_bundle": null,
+      "wheel_package": null,
+      "install_bundle": null,
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/rdl-query-source-verifier/README.md"
     }
   ],
   "projects": [
@@ -13781,7 +13803,7 @@
     }
   ],
   "overview": {
-    "tools": 369,
+    "tools": 370,
     "systems": 19,
     "standalone_releases": 210,
     "individual_wheels": 81,
@@ -14055,6 +14077,7 @@
     "tools/query-capture-result-verifier",
     "tools/sql-driver-diagnostic-classifier",
     "tools/query-capture-archive-verifier",
-    "tools/sql-result-metadata-validator"
+    "tools/sql-result-metadata-validator",
+    "tools/rdl-query-source-verifier"
   ]
 }
