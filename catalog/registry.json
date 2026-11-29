@@ -7,6 +7,12 @@
     "source_revision": "75c65911953af8eb4319f734471dddc9ca256ccd"
   },
   "standalone_downloads": {
+    "sql-bigint-capture-archive-verifier": {
+      "version": "0.1.0",
+      "filename": "sql-bigint-capture-archive-verifier-0.1.0.zip",
+      "sha256": "f48b5cac01fd69e8f2069d450a9c512e4c9b52117e4d7ef2a8f9183c53d9e25a",
+      "guide": "SETUP.md"
+    },
     "sql-capture-batch-verdict-reporter": {
       "version": "0.1.0",
       "filename": "sql-capture-batch-verdict-reporter-0.1.0.zip",
