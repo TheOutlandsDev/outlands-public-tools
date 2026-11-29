@@ -13738,7 +13738,20 @@
       "summary": "Overlay saved active-run records on a chamber roster and export the loader matrix, family views, and process-time reference.",
       "family": "data-ai",
       "released": false,
-      "standalone_release": null,
+      "standalone_release": {
+        "version": "0.1.0",
+        "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/equipment-state-matrix-builder-v0.1.0",
+        "download": {
+          "tag": "equipment-state-matrix-builder-v0.1.0",
+          "filename": "equipment-state-matrix-builder-0.1.0.zip",
+          "kind": "source",
+          "sha256": "8d996c49984bee57d15b9f48925c2abf689900529c4a381acbe3275ae06d1300",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/equipment-state-matrix-builder-v0.1.0/equipment-state-matrix-builder-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/equipment-state-matrix-builder-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/equipment-state-matrix-builder-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/equipment-state-matrix-builder-v0.1.0/VALIDATION.json"
+        }
+      },
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
@@ -13875,15 +13888,15 @@
   "overview": {
     "tools": 372,
     "systems": 19,
-    "standalone_releases": 212,
+    "standalone_releases": 213,
     "individual_wheels": 81,
-    "entries_with_downloads": 370,
+    "entries_with_downloads": 371,
     "recent_releases": [
+      "equipment-state-matrix-builder",
       "ordered-query-result-comparator",
       "rdl-query-source-verifier",
       "sql-result-metadata-validator",
-      "query-capture-archive-verifier",
-      "sql-driver-diagnostic-classifier"
+      "query-capture-archive-verifier"
     ]
   },
   "pending_packaging": [
