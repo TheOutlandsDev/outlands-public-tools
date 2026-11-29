@@ -7,6 +7,12 @@
     "source_revision": "75c65911953af8eb4319f734471dddc9ca256ccd"
   },
   "standalone_downloads": {
+    "clickhouse-route-query-replay": {
+      "version": "0.1.0",
+      "filename": "clickhouse-route-query-replay-0.1.0.zip",
+      "sha256": "44e5a5c4d6b722dfb78a258e02195ce34c1d0b1f9a63a278be65e3e37d9080da",
+      "guide": "SETUP.md"
+    },
     "clickhouse-planning-case-query-replay": {
       "version": "0.1.0",
       "filename": "clickhouse-planning-case-query-replay-0.1.0.zip",
