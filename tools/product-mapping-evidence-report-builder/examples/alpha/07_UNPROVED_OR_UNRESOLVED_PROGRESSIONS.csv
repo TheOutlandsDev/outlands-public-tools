@@ -1,0 +1,2 @@
+result_set,bridge_key,bridge_family,fe_product_name,be_product_name,fe_definition_id,be_definition_id,candidate_materials,backend_product_history_rows,review_status
+UNPROVED_OR_UNRESOLVED_PROGRESSIONS,ALPHA|DEMO-UP-01|DEMO-UNKNOWN,ALPHA,DEMO-UP-01,DEMO-UNKNOWN,,,0,0,unresolved_backend_product_name

@@ -13791,6 +13791,31 @@
       "wheel_package": null,
       "install_bundle": null,
       "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/product-mapping-review-queue-builder/README.md"
+    },
+    {
+      "id": "product-mapping-evidence-report-builder",
+      "path": "tools/product-mapping-evidence-report-builder",
+      "title": "Offline Product Mapping Evidence Report Builder",
+      "purpose": "Summarize saved product mapping captures, export positive events and unresolved names, and feed the review queue.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2. Standard library runtime. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/product-mapping-evidence-report-builder/SETUP.md"
+      ],
+      "validation": "tools/product-mapping-evidence-report-builder/README.md",
+      "summary": "Summarize saved product mapping captures, export positive events and unresolved names, and feed the review queue.",
+      "family": "data-ai",
+      "released": false,
+      "standalone_release": {
+        "version": "0.1.0",
+        "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/product-mapping-evidence-report-builder-v0.1.0"
+      },
+      "source_bundle": null,
+      "wheel_package": null,
+      "install_bundle": null,
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/product-mapping-evidence-report-builder/README.md"
     }
   ],
   "projects": [
@@ -13921,17 +13946,17 @@
     }
   ],
   "overview": {
-    "tools": 373,
+    "tools": 374,
     "systems": 19,
-    "standalone_releases": 214,
+    "standalone_releases": 215,
     "individual_wheels": 81,
-    "entries_with_downloads": 372,
+    "entries_with_downloads": 373,
     "recent_releases": [
+      "product-mapping-evidence-report-builder",
       "product-mapping-review-queue-builder",
       "equipment-state-matrix-builder",
       "ordered-query-result-comparator",
-      "rdl-query-source-verifier",
-      "sql-result-metadata-validator"
+      "rdl-query-source-verifier"
     ]
   },
   "pending_packaging": [
@@ -14199,6 +14224,7 @@
     "tools/rdl-query-source-verifier",
     "tools/ordered-query-result-comparator",
     "tools/equipment-state-matrix-builder",
-    "tools/product-mapping-review-queue-builder"
+    "tools/product-mapping-review-queue-builder",
+    "tools/product-mapping-evidence-report-builder"
   ]
 }

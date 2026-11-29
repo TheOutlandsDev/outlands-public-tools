@@ -7743,6 +7743,20 @@
         "tools/product-mapping-review-queue-builder/SETUP.md"
       ],
       "validation": "tools/product-mapping-review-queue-builder/README.md"
+    },
+    {
+      "id": "product-mapping-evidence-report-builder",
+      "path": "tools/product-mapping-evidence-report-builder",
+      "title": "Offline Product Mapping Evidence Report Builder",
+      "purpose": "Summarize saved product mapping captures, export positive events and unresolved names, and feed the review queue.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2. Standard library runtime. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/product-mapping-evidence-report-builder/SETUP.md"
+      ],
+      "validation": "tools/product-mapping-evidence-report-builder/README.md"
     }
   ],
   "projects": [
