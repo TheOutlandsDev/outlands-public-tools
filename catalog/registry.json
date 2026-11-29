@@ -7663,6 +7663,20 @@
         "tools/sql-result-metadata-validator/SETUP.md"
       ],
       "validation": "tools/sql-result-metadata-validator/README.md"
+    },
+    {
+      "id": "rdl-query-source-verifier",
+      "path": "tools/rdl-query-source-verifier",
+      "title": "Offline RDL Query Source Verifier",
+      "purpose": "Verify reviewed RDL and SQL source pins, exact command bytes, parameter bindings, and field types.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2. Standard library runtime. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/rdl-query-source-verifier/SETUP.md"
+      ],
+      "validation": "tools/rdl-query-source-verifier/README.md"
     }
   ],
   "projects": [
