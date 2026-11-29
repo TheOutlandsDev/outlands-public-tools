@@ -11259,7 +11259,22 @@
       "example_input": null,
       "example_guide": "tools/equipment-state-matrix-builder/SETUP.md",
       "result_meaning_guide": "tools/equipment-state-matrix-builder/README.md",
-      "install_options": [],
+      "install_options": [
+        {
+          "tag": "equipment-state-matrix-builder-v0.1.0",
+          "filename": "equipment-state-matrix-builder-0.1.0.zip",
+          "kind": "standalone_source_zip",
+          "sha256": "8d996c49984bee57d15b9f48925c2abf689900529c4a381acbe3275ae06d1300",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/equipment-state-matrix-builder-v0.1.0/equipment-state-matrix-builder-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/equipment-state-matrix-builder-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/equipment-state-matrix-builder-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/equipment-state-matrix-builder-v0.1.0/VALIDATION.json"
+        },
+        {
+          "kind": "standalone_release",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/equipment-state-matrix-builder-v0.1.0"
+        }
+      ],
       "individual_install_status": "needs_package_review",
       "related_systems": [],
       "relationship_status": "needs_mapping",

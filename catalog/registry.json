@@ -7,6 +7,12 @@
     "source_revision": "75c65911953af8eb4319f734471dddc9ca256ccd"
   },
   "standalone_downloads": {
+    "equipment-state-matrix-builder": {
+      "version": "0.1.0",
+      "filename": "equipment-state-matrix-builder-0.1.0.zip",
+      "sha256": "8d996c49984bee57d15b9f48925c2abf689900529c4a381acbe3275ae06d1300",
+      "guide": "SETUP.md"
+    },
     "ordered-query-result-comparator": {
       "version": "0.1.0",
       "filename": "ordered-query-result-comparator-0.1.0.zip",
