@@ -7683,6 +7683,20 @@
         "tools/rdl-query-source-verifier/SETUP.md"
       ],
       "validation": "tools/rdl-query-source-verifier/README.md"
+    },
+    {
+      "id": "ordered-query-result-comparator",
+      "path": "tools/ordered-query-result-comparator",
+      "title": "Offline Ordered Query Result Comparator",
+      "purpose": "Compare exact typed query rows and duplicate counts, then check the saved sort-key sequence.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2. Standard library runtime. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/ordered-query-result-comparator/SETUP.md"
+      ],
+      "validation": "tools/ordered-query-result-comparator/README.md"
     }
   ],
   "projects": [
