@@ -14123,7 +14123,20 @@
       "summary": "Verify saved SQL capture evidence against reviewed pins and restore exact signed BIGINT and SQL NULL values.",
       "family": "data-ai",
       "released": false,
-      "standalone_release": null,
+      "standalone_release": {
+        "version": "0.1.0",
+        "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-bigint-capture-archive-verifier-v0.1.0",
+        "download": {
+          "tag": "sql-bigint-capture-archive-verifier-v0.1.0",
+          "filename": "sql-bigint-capture-archive-verifier-0.1.0.zip",
+          "kind": "source",
+          "sha256": "f48b5cac01fd69e8f2069d450a9c512e4c9b52117e4d7ef2a8f9183c53d9e25a",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-bigint-capture-archive-verifier-v0.1.0/sql-bigint-capture-archive-verifier-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-bigint-capture-archive-verifier-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-bigint-capture-archive-verifier-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-bigint-capture-archive-verifier-v0.1.0/VALIDATION.json"
+        }
+      },
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
@@ -14260,15 +14273,15 @@
   "overview": {
     "tools": 383,
     "systems": 19,
-    "standalone_releases": 223,
+    "standalone_releases": 224,
     "individual_wheels": 81,
-    "entries_with_downloads": 381,
+    "entries_with_downloads": 382,
     "recent_releases": [
+      "sql-bigint-capture-archive-verifier",
       "sql-capture-batch-verdict-reporter",
       "sql-row-capture-replay",
       "sql-product-option-validator",
-      "clickhouse-ingestion-timestamp-replay",
-      "clickhouse-route-query-replay"
+      "clickhouse-ingestion-timestamp-replay"
     ]
   },
   "pending_packaging": [

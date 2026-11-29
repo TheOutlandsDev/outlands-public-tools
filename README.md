@@ -28,15 +28,15 @@ Search by task or category, download an individual tool, or build an offline ZIP
 [Plain-language terms](methodology/TERMS.md) · [Tools and their related systems](docs/TOOL-TO-SYSTEM-MAP.md) · [Machine-readable install plan](integrations/install-plan.json)
 
 <!-- CATALOG-OVERVIEW:BEGIN -->
-**383 tools and 19 application systems** in the public catalog. 381 of 402 entries have a download, including 223 standalone releases and 81 individual Python wheels.
+**383 tools and 19 application systems** in the public catalog. 382 of 402 entries have a download, including 224 standalone releases and 81 individual Python wheels.
 
 ### Recent standalone releases
 
+- [Offline SQL BIGINT Capture Archive Verifier](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-bigint-capture-archive-verifier-v0.1.0)
 - [Offline SQL Capture Batch Verdict Reporter](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-capture-batch-verdict-reporter-v0.1.0)
 - [Offline SQL Row Capture Replay](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-row-capture-replay-v0.1.0)
 - [Offline SQL Product Option Validator](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-product-option-validator-v0.1.0)
 - [Offline ClickHouse Ingestion Timestamp Replay](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/clickhouse-ingestion-timestamp-replay-v0.1.0)
-- [Offline ClickHouse Route Query Replay](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/clickhouse-route-query-replay-v0.1.0)
 <!-- CATALOG-OVERVIEW:END -->
 
 ## Install seventy-six reviewed Python tools
