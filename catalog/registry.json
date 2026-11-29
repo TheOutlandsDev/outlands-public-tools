@@ -7,6 +7,12 @@
     "source_revision": "75c65911953af8eb4319f734471dddc9ca256ccd"
   },
   "standalone_downloads": {
+    "product-mapping-evidence-report-builder": {
+      "version": "0.1.0",
+      "filename": "product-mapping-evidence-report-builder-0.1.0.zip",
+      "sha256": "2a42c32401eac84c779e3b65fd6db48b85507f202b4603ac13dcf120f3cfe206",
+      "guide": "SETUP.md"
+    },
     "product-mapping-review-queue-builder": {
       "version": "0.1.0",
       "filename": "product-mapping-review-queue-builder-0.1.0.zip",
