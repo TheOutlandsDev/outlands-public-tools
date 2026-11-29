@@ -13861,6 +13861,31 @@
       "wheel_package": null,
       "install_bundle": null,
       "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/sql-query-window-validator/README.md"
+    },
+    {
+      "id": "clickhouse-health-check-replay",
+      "path": "tools/clickhouse-health-check-replay",
+      "title": "Offline ClickHouse Health Check Replay",
+      "purpose": "Replay saved TCP preflight and HTTP outcomes, including numeric peer reuse, without network connections.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2. Standard library runtime. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/clickhouse-health-check-replay/SETUP.md"
+      ],
+      "validation": "tools/clickhouse-health-check-replay/README.md",
+      "summary": "Replay saved TCP preflight and HTTP outcomes, including numeric peer reuse, without network connections.",
+      "family": "data-ai",
+      "released": false,
+      "standalone_release": {
+        "version": "0.1.0",
+        "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/clickhouse-health-check-replay-v0.1.0"
+      },
+      "source_bundle": null,
+      "wheel_package": null,
+      "install_bundle": null,
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/clickhouse-health-check-replay/README.md"
     }
   ],
   "projects": [
@@ -13991,17 +14016,17 @@
     }
   ],
   "overview": {
-    "tools": 375,
+    "tools": 376,
     "systems": 19,
-    "standalone_releases": 216,
+    "standalone_releases": 217,
     "individual_wheels": 81,
-    "entries_with_downloads": 374,
+    "entries_with_downloads": 375,
     "recent_releases": [
+      "clickhouse-health-check-replay",
       "sql-query-window-validator",
       "product-mapping-evidence-report-builder",
       "product-mapping-review-queue-builder",
-      "equipment-state-matrix-builder",
-      "ordered-query-result-comparator"
+      "equipment-state-matrix-builder"
     ]
   },
   "pending_packaging": [
@@ -14271,6 +14296,7 @@
     "tools/equipment-state-matrix-builder",
     "tools/product-mapping-review-queue-builder",
     "tools/product-mapping-evidence-report-builder",
-    "tools/sql-query-window-validator"
+    "tools/sql-query-window-validator",
+    "tools/clickhouse-health-check-replay"
   ]
 }
