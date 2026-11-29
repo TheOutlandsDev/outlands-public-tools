@@ -7803,6 +7803,20 @@
         "tools/clickhouse-health-check-replay/SETUP.md"
       ],
       "validation": "tools/clickhouse-health-check-replay/README.md"
+    },
+    {
+      "id": "clickhouse-planning-case-query-replay",
+      "path": "tools/clickhouse-planning-case-query-replay",
+      "title": "Offline ClickHouse Planning Case Query Replay",
+      "purpose": "Replay a bounded, parameterized planning-case lookup from saved case, order, and work-in-progress response rows.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2 with pinned Pydantic 2.14.3. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/clickhouse-planning-case-query-replay/SETUP.md"
+      ],
+      "validation": "tools/clickhouse-planning-case-query-replay/README.md"
     }
   ],
   "projects": [
