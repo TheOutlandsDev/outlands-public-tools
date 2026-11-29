@@ -13721,6 +13721,28 @@
       "wheel_package": null,
       "install_bundle": null,
       "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/ordered-query-result-comparator/README.md"
+    },
+    {
+      "id": "equipment-state-matrix-builder",
+      "path": "tools/equipment-state-matrix-builder",
+      "title": "Offline Equipment State Matrix Builder",
+      "purpose": "Overlay saved active-run records on a chamber roster and export the loader matrix, family views, and process-time reference.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2. Standard library runtime. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/equipment-state-matrix-builder/SETUP.md"
+      ],
+      "validation": "tools/equipment-state-matrix-builder/README.md",
+      "summary": "Overlay saved active-run records on a chamber roster and export the loader matrix, family views, and process-time reference.",
+      "family": "data-ai",
+      "released": false,
+      "standalone_release": null,
+      "source_bundle": null,
+      "wheel_package": null,
+      "install_bundle": null,
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/equipment-state-matrix-builder/README.md"
     }
   ],
   "projects": [
@@ -13851,7 +13873,7 @@
     }
   ],
   "overview": {
-    "tools": 371,
+    "tools": 372,
     "systems": 19,
     "standalone_releases": 212,
     "individual_wheels": 81,
@@ -14127,6 +14149,7 @@
     "tools/query-capture-archive-verifier",
     "tools/sql-result-metadata-validator",
     "tools/rdl-query-source-verifier",
-    "tools/ordered-query-result-comparator"
+    "tools/ordered-query-result-comparator",
+    "tools/equipment-state-matrix-builder"
   ]
 }

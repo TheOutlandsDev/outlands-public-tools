@@ -7703,6 +7703,20 @@
         "tools/ordered-query-result-comparator/SETUP.md"
       ],
       "validation": "tools/ordered-query-result-comparator/README.md"
+    },
+    {
+      "id": "equipment-state-matrix-builder",
+      "path": "tools/equipment-state-matrix-builder",
+      "title": "Offline Equipment State Matrix Builder",
+      "purpose": "Overlay saved active-run records on a chamber roster and export the loader matrix, family views, and process-time reference.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2. Standard library runtime. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/equipment-state-matrix-builder/SETUP.md"
+      ],
+      "validation": "tools/equipment-state-matrix-builder/README.md"
     }
   ],
   "projects": [
