@@ -13810,7 +13810,17 @@
       "released": false,
       "standalone_release": {
         "version": "0.1.0",
-        "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/product-mapping-evidence-report-builder-v0.1.0"
+        "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/product-mapping-evidence-report-builder-v0.1.0",
+        "download": {
+          "tag": "product-mapping-evidence-report-builder-v0.1.0",
+          "filename": "product-mapping-evidence-report-builder-0.1.0.zip",
+          "kind": "source",
+          "sha256": "2a42c32401eac84c779e3b65fd6db48b85507f202b4603ac13dcf120f3cfe206",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/product-mapping-evidence-report-builder-v0.1.0/product-mapping-evidence-report-builder-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/product-mapping-evidence-report-builder-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/product-mapping-evidence-report-builder-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/product-mapping-evidence-report-builder-v0.1.0/VALIDATION.json"
+        }
       },
       "source_bundle": null,
       "wheel_package": null,
