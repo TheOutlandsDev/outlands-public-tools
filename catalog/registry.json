@@ -7823,6 +7823,20 @@
         "tools/clickhouse-planning-case-query-replay/SETUP.md"
       ],
       "validation": "tools/clickhouse-planning-case-query-replay/README.md"
+    },
+    {
+      "id": "clickhouse-route-query-replay",
+      "path": "tools/clickhouse-route-query-replay",
+      "title": "Offline ClickHouse Route Query Replay",
+      "purpose": "Replay bounded route-source, summary, and detail lookups with saved response rows and no database connection.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2 with pinned Pydantic 2.14.3. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/clickhouse-route-query-replay/SETUP.md"
+      ],
+      "validation": "tools/clickhouse-route-query-replay/README.md"
     }
   ],
   "projects": [

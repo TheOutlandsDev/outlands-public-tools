@@ -28,15 +28,15 @@ Search by task or category, download an individual tool, or build an offline ZIP
 [Plain-language terms](methodology/TERMS.md) · [Tools and their related systems](docs/TOOL-TO-SYSTEM-MAP.md) · [Machine-readable install plan](integrations/install-plan.json)
 
 <!-- CATALOG-OVERVIEW:BEGIN -->
-**377 tools and 19 application systems** in the public catalog. 376 of 396 entries have a download, including 218 standalone releases and 81 individual Python wheels.
+**378 tools and 19 application systems** in the public catalog. 377 of 397 entries have a download, including 219 standalone releases and 81 individual Python wheels.
 
 ### Recent standalone releases
 
+- [Offline ClickHouse Route Query Replay](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/clickhouse-route-query-replay-v0.1.0)
 - [Offline ClickHouse Planning Case Query Replay](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/clickhouse-planning-case-query-replay-v0.1.0)
 - [Offline ClickHouse Health Check Replay](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/clickhouse-health-check-replay-v0.1.0)
 - [Offline SQL Query Window Validator](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-query-window-validator-v0.1.0)
 - [Offline Product Mapping Evidence Report Builder](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/product-mapping-evidence-report-builder-v0.1.0)
-- [Offline Product Mapping Review Queue Builder](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/product-mapping-review-queue-builder-v0.1.0)
 <!-- CATALOG-OVERVIEW:END -->
 
 ## Install seventy-six reviewed Python tools
