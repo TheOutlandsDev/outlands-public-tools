@@ -7,6 +7,12 @@
     "source_revision": "75c65911953af8eb4319f734471dddc9ca256ccd"
   },
   "standalone_downloads": {
+    "sql-capture-batch-verdict-reporter": {
+      "version": "0.1.0",
+      "filename": "sql-capture-batch-verdict-reporter-0.1.0.zip",
+      "sha256": "809c68b3cff0bcbbacc5cfdac1d75047a92b06d95c54be8a6364a9d6f0a1957e",
+      "guide": "SETUP.md"
+    },
     "sql-row-capture-replay": {
       "version": "0.1.0",
       "filename": "sql-row-capture-replay-0.1.0.zip",
