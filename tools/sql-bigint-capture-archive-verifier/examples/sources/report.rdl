@@ -1,0 +1,4 @@
+<Report><DataSets><DataSet Name="FictionalCapture"><Query><CommandText>SELECT Name, TargetEntityId, MaterialName, Value
+FROM FictionalCapture
+WHERE CapturedAt &gt;= @startdate AND CapturedAt &lt;= @enddate;
+</CommandText></Query></DataSet></DataSets></Report>

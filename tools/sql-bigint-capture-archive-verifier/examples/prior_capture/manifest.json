@@ -1,0 +1,42 @@
+{
+  "schema_version": "sql_bigint_capture.validation.v1",
+  "report": "Fictional Material Capture",
+  "status": "captured_not_validated",
+  "parity_status": "not_established",
+  "source_rdl": "sources/report.rdl",
+  "source_sql": "sources/query.sql",
+  "source_rdl_sha256": "946477C9AEC84FF4C0E50ED139B972705266FFB4A707CC46EAF14985F2DC3A5D",
+  "source_sql_sha256": "35F07016CA4079B5D04875328839C571E6537AF1A9B1EEC6F372846BB28BA9EA",
+  "bound_sql_sha256": "1DA1837A511C0A27138FBF1274010A959FCF6782FCE8CF5DB76EF1F1D1231992",
+  "parameters": {
+    "startdate": "2025-02-01T00:00:00",
+    "enddate": "2025-02-02T00:00:00"
+  },
+  "actual_connection": {
+    "server_instance": "demo-server",
+    "database": "demo-database"
+  },
+  "row_cap": 10000,
+  "expected_count": 9,
+  "row_count": 9,
+  "fixture_count_match": true,
+  "fixture_pair_match": true,
+  "expected_pair_multiset_sha256": "9129B8C3E1B4954A5DC679F8760CBEC03DF10D1B83C829643927965ABFDF56CD",
+  "pair_multiset_sha256": "9129B8C3E1B4954A5DC679F8760CBEC03DF10D1B83C829643927965ABFDF56CD",
+  "columns": [
+    "Name",
+    "TargetEntityId",
+    "MaterialName",
+    "Value"
+  ],
+  "raw_csv_path": "raw.csv",
+  "raw_csv_sha256": "D350EACF7E61DA0C34BC8830C4691BC3B809E3D0F3C06CA5F2EFC954C7F534FE",
+  "null_cells_index_base": 0,
+  "null_cells_data_rows_exclude_header": true,
+  "null_cells": [
+    [
+      0,
+      3
+    ]
+  ]
+}

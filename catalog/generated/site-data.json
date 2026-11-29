@@ -14106,6 +14106,28 @@
       "wheel_package": null,
       "install_bundle": null,
       "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/sql-capture-batch-verdict-reporter/README.md"
+    },
+    {
+      "id": "sql-bigint-capture-archive-verifier",
+      "path": "tools/sql-bigint-capture-archive-verifier",
+      "title": "Offline SQL BIGINT Capture Archive Verifier",
+      "purpose": "Verify saved SQL capture evidence against reviewed pins and restore exact signed BIGINT and SQL NULL values.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2. Standard library runtime. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/sql-bigint-capture-archive-verifier/SETUP.md"
+      ],
+      "validation": "tools/sql-bigint-capture-archive-verifier/README.md",
+      "summary": "Verify saved SQL capture evidence against reviewed pins and restore exact signed BIGINT and SQL NULL values.",
+      "family": "data-ai",
+      "released": false,
+      "standalone_release": null,
+      "source_bundle": null,
+      "wheel_package": null,
+      "install_bundle": null,
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/sql-bigint-capture-archive-verifier/README.md"
     }
   ],
   "projects": [
@@ -14236,7 +14258,7 @@
     }
   ],
   "overview": {
-    "tools": 382,
+    "tools": 383,
     "systems": 19,
     "standalone_releases": 223,
     "individual_wheels": 81,
@@ -14523,6 +14545,7 @@
     "tools/clickhouse-ingestion-timestamp-replay",
     "tools/sql-product-option-validator",
     "tools/sql-row-capture-replay",
-    "tools/sql-capture-batch-verdict-reporter"
+    "tools/sql-capture-batch-verdict-reporter",
+    "tools/sql-bigint-capture-archive-verifier"
   ]
 }
