@@ -7,6 +7,12 @@
     "source_revision": "75c65911953af8eb4319f734471dddc9ca256ccd"
   },
   "standalone_downloads": {
+    "sql-row-capture-replay": {
+      "version": "0.1.0",
+      "filename": "sql-row-capture-replay-0.1.0.zip",
+      "sha256": "64205104699383829fa6e820a33ba7e5201b9dfc4d88201a33e3b4a429178d47",
+      "guide": "SETUP.md"
+    },
     "sql-product-option-validator": {
       "version": "0.1.0",
       "filename": "sql-product-option-validator-0.1.0.zip",

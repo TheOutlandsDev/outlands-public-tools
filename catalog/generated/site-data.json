@@ -14053,7 +14053,20 @@
       "summary": "Replay saved SQL option or detail rows through a bounded reader to check column order, cell types, and cap overflow.",
       "family": "data-ai",
       "released": false,
-      "standalone_release": null,
+      "standalone_release": {
+        "version": "0.1.0",
+        "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-row-capture-replay-v0.1.0",
+        "download": {
+          "tag": "sql-row-capture-replay-v0.1.0",
+          "filename": "sql-row-capture-replay-0.1.0.zip",
+          "kind": "source",
+          "sha256": "64205104699383829fa6e820a33ba7e5201b9dfc4d88201a33e3b4a429178d47",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-row-capture-replay-v0.1.0/sql-row-capture-replay-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-row-capture-replay-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-row-capture-replay-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-row-capture-replay-v0.1.0/VALIDATION.json"
+        }
+      },
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
@@ -14190,15 +14203,15 @@
   "overview": {
     "tools": 381,
     "systems": 19,
-    "standalone_releases": 221,
+    "standalone_releases": 222,
     "individual_wheels": 81,
-    "entries_with_downloads": 379,
+    "entries_with_downloads": 380,
     "recent_releases": [
+      "sql-row-capture-replay",
       "sql-product-option-validator",
       "clickhouse-ingestion-timestamp-replay",
       "clickhouse-route-query-replay",
-      "clickhouse-planning-case-query-replay",
-      "clickhouse-health-check-replay"
+      "clickhouse-planning-case-query-replay"
     ]
   },
   "pending_packaging": [
