@@ -13966,6 +13966,31 @@
       "wheel_package": null,
       "install_bundle": null,
       "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/clickhouse-route-query-replay/README.md"
+    },
+    {
+      "id": "clickhouse-ingestion-timestamp-replay",
+      "path": "tools/clickhouse-ingestion-timestamp-replay",
+      "title": "Offline ClickHouse Ingestion Timestamp Replay",
+      "purpose": "Replay the latest-load timestamp lookup across four core datasets from a saved response without a database connection.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2. Standard library runtime. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/clickhouse-ingestion-timestamp-replay/SETUP.md"
+      ],
+      "validation": "tools/clickhouse-ingestion-timestamp-replay/README.md",
+      "summary": "Replay the latest-load timestamp lookup across four core datasets from a saved response without a database connection.",
+      "family": "data-ai",
+      "released": false,
+      "standalone_release": {
+        "version": "0.1.0",
+        "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/clickhouse-ingestion-timestamp-replay-v0.1.0"
+      },
+      "source_bundle": null,
+      "wheel_package": null,
+      "install_bundle": null,
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/clickhouse-ingestion-timestamp-replay/README.md"
     }
   ],
   "projects": [
@@ -14096,17 +14121,17 @@
     }
   ],
   "overview": {
-    "tools": 378,
+    "tools": 379,
     "systems": 19,
-    "standalone_releases": 219,
+    "standalone_releases": 220,
     "individual_wheels": 81,
-    "entries_with_downloads": 377,
+    "entries_with_downloads": 378,
     "recent_releases": [
+      "clickhouse-ingestion-timestamp-replay",
       "clickhouse-route-query-replay",
       "clickhouse-planning-case-query-replay",
       "clickhouse-health-check-replay",
-      "sql-query-window-validator",
-      "product-mapping-evidence-report-builder"
+      "sql-query-window-validator"
     ]
   },
   "pending_packaging": [
@@ -14379,6 +14404,7 @@
     "tools/sql-query-window-validator",
     "tools/clickhouse-health-check-replay",
     "tools/clickhouse-planning-case-query-replay",
-    "tools/clickhouse-route-query-replay"
+    "tools/clickhouse-route-query-replay",
+    "tools/clickhouse-ingestion-timestamp-replay"
   ]
 }
