@@ -7883,6 +7883,20 @@
         "tools/sql-product-option-validator/SETUP.md"
       ],
       "validation": "tools/sql-product-option-validator/README.md"
+    },
+    {
+      "id": "sql-row-capture-replay",
+      "path": "tools/sql-row-capture-replay",
+      "title": "Offline SQL Row Capture Replay",
+      "purpose": "Replay saved SQL option or detail rows through a bounded reader to check column order, cell types, and cap overflow.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2. Standard library runtime. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/sql-row-capture-replay/SETUP.md"
+      ],
+      "validation": "tools/sql-row-capture-replay/README.md"
     }
   ],
   "projects": [

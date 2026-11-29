@@ -14036,6 +14036,28 @@
       "wheel_package": null,
       "install_bundle": null,
       "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/sql-product-option-validator/README.md"
+    },
+    {
+      "id": "sql-row-capture-replay",
+      "path": "tools/sql-row-capture-replay",
+      "title": "Offline SQL Row Capture Replay",
+      "purpose": "Replay saved SQL option or detail rows through a bounded reader to check column order, cell types, and cap overflow.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2. Standard library runtime. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/sql-row-capture-replay/SETUP.md"
+      ],
+      "validation": "tools/sql-row-capture-replay/README.md",
+      "summary": "Replay saved SQL option or detail rows through a bounded reader to check column order, cell types, and cap overflow.",
+      "family": "data-ai",
+      "released": false,
+      "standalone_release": null,
+      "source_bundle": null,
+      "wheel_package": null,
+      "install_bundle": null,
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/sql-row-capture-replay/README.md"
     }
   ],
   "projects": [
@@ -14166,7 +14188,7 @@
     }
   ],
   "overview": {
-    "tools": 380,
+    "tools": 381,
     "systems": 19,
     "standalone_releases": 221,
     "individual_wheels": 81,
@@ -14451,6 +14473,7 @@
     "tools/clickhouse-planning-case-query-replay",
     "tools/clickhouse-route-query-replay",
     "tools/clickhouse-ingestion-timestamp-replay",
-    "tools/sql-product-option-validator"
+    "tools/sql-product-option-validator",
+    "tools/sql-row-capture-replay"
   ]
 }
