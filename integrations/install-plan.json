@@ -11357,6 +11357,16 @@
       "result_meaning_guide": "tools/sql-query-window-validator/README.md",
       "install_options": [
         {
+          "tag": "sql-query-window-validator-v0.1.0",
+          "filename": "sql-query-window-validator-0.1.0.zip",
+          "kind": "standalone_source_zip",
+          "sha256": "26e4e9715c0360bd2ace8ce1b957dad9ccb72bd3a30f97a5a44a46a31bcad3f3",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-query-window-validator-v0.1.0/sql-query-window-validator-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-query-window-validator-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-query-window-validator-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-query-window-validator-v0.1.0/VALIDATION.json"
+        },
+        {
           "kind": "standalone_release",
           "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-query-window-validator-v0.1.0"
         }
