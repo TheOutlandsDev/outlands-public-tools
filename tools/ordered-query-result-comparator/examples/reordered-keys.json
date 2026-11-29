@@ -1,0 +1,42 @@
+[
+  [
+    "001-synthetic-material",
+    "Synthetic service",
+    "2020-04-02T12:30:40.456000",
+    "2020-04-02T13:00:00",
+    "QA",
+    "Synthetic comment\nwith a comma, and \"quotes\"",
+    "Synthetic product",
+    "synthetic-user"
+  ],
+  [
+    "001-synthetic-material",
+    "Synthetic service",
+    "2020-04-02T12:30:40.456000",
+    "2020-04-02T10:20:30.123000",
+    "QA",
+    null,
+    "Synthetic product",
+    "synthetic-user"
+  ],
+  [
+    "001-synthetic-material",
+    "Synthetic service",
+    "2020-04-02T12:30:40.456000",
+    "2020-04-02T10:20:30.123000",
+    "QA",
+    "Synthetic comment\nwith a comma, and \"quotes\"",
+    "Synthetic product",
+    "synthetic-user"
+  ],
+  [
+    "001-synthetic-material",
+    "Synthetic service",
+    "2020-04-02T12:30:40.456000",
+    "2020-04-02T10:20:30.123000",
+    "QA",
+    "Synthetic comment\nwith a comma, and \"quotes\"",
+    "Synthetic product",
+    "synthetic-user"
+  ]
+]

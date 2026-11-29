@@ -13686,6 +13686,28 @@
       "wheel_package": null,
       "install_bundle": null,
       "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/rdl-query-source-verifier/README.md"
+    },
+    {
+      "id": "ordered-query-result-comparator",
+      "path": "tools/ordered-query-result-comparator",
+      "title": "Offline Ordered Query Result Comparator",
+      "purpose": "Compare exact typed query rows and duplicate counts, then check the saved sort-key sequence.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2. Standard library runtime. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/ordered-query-result-comparator/SETUP.md"
+      ],
+      "validation": "tools/ordered-query-result-comparator/README.md",
+      "summary": "Compare exact typed query rows and duplicate counts, then check the saved sort-key sequence.",
+      "family": "data-ai",
+      "released": false,
+      "standalone_release": null,
+      "source_bundle": null,
+      "wheel_package": null,
+      "install_bundle": null,
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/ordered-query-result-comparator/README.md"
     }
   ],
   "projects": [
@@ -13816,7 +13838,7 @@
     }
   ],
   "overview": {
-    "tools": 370,
+    "tools": 371,
     "systems": 19,
     "standalone_releases": 211,
     "individual_wheels": 81,
@@ -14091,6 +14113,7 @@
     "tools/sql-driver-diagnostic-classifier",
     "tools/query-capture-archive-verifier",
     "tools/sql-result-metadata-validator",
-    "tools/rdl-query-source-verifier"
+    "tools/rdl-query-source-verifier",
+    "tools/ordered-query-result-comparator"
   ]
 }
