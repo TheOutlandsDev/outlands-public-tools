@@ -13880,7 +13880,17 @@
       "released": false,
       "standalone_release": {
         "version": "0.1.0",
-        "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/clickhouse-health-check-replay-v0.1.0"
+        "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/clickhouse-health-check-replay-v0.1.0",
+        "download": {
+          "tag": "clickhouse-health-check-replay-v0.1.0",
+          "filename": "clickhouse-health-check-replay-0.1.0.zip",
+          "kind": "source",
+          "sha256": "57b7564f8fbcdc24f3d473eeba43e3d753795cb376ecf72bc6308f1088ec42be",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/clickhouse-health-check-replay-v0.1.0/clickhouse-health-check-replay-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/clickhouse-health-check-replay-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/clickhouse-health-check-replay-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/clickhouse-health-check-replay-v0.1.0/VALIDATION.json"
+        }
       },
       "source_bundle": null,
       "wheel_package": null,

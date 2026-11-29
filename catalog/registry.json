@@ -7,6 +7,12 @@
     "source_revision": "75c65911953af8eb4319f734471dddc9ca256ccd"
   },
   "standalone_downloads": {
+    "clickhouse-health-check-replay": {
+      "version": "0.1.0",
+      "filename": "clickhouse-health-check-replay-0.1.0.zip",
+      "sha256": "57b7564f8fbcdc24f3d473eeba43e3d753795cb376ecf72bc6308f1088ec42be",
+      "guide": "SETUP.md"
+    },
     "sql-query-window-validator": {
       "version": "0.1.0",
       "filename": "sql-query-window-validator-0.1.0.zip",
