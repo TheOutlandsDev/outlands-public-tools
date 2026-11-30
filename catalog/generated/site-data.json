@@ -7343,7 +7343,65 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/configuration-overlay-planner/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/configuration-overlay-planner/README.md",
+      "project_quickstart": {
+        "tag": "configuration-review-wheels-v1.0.0",
+        "workflow_guide": "integrations/configuration-review/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-configuration-overlay-planner",
+        "interface": {
+          "cli": "outlands-configuration-overlay-planner",
+          "python_api": "outlands_configuration_overlay_planner.overlays.check(raw_json_bytes)",
+          "input": "outlands-config-overlays-v1 JSON",
+          "output": "outlands-config-overlays-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_configuration_overlay_planner.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-config-overlays-report-v1",
+              "execution_authorized": false
+            }
+          }
+        },
+        "effects": "The demo reviews bundled set and delete declarations with explicit override rules. It prints a report about effective field metadata.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_configuration_overlay_planner-1.0.0-py3-none-any.whl",
+          "sha256": "e677522dc5abaf7b4c6b42787909f65b2a714c9b4a8f12bbbd2bfce97435446c",
+          "tag": "configuration-review-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/configuration-review-wheels-v1.0.0/outlands_configuration_overlay_planner-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/configuration-review-wheels-v1.0.0/integrations/configuration-review/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/configuration-review-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/configuration-review-wheels-v1.0.0/tools/configuration-overlay-planner/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-configuration-overlay-planner @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/configuration-review-wheels-v1.0.0/outlands_configuration_overlay_planner-1.0.0-py3-none-any.whl --hash=sha256:e677522dc5abaf7b4c6b42787909f65b2a714c9b4a8f12bbbd2bfce97435446c",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/configuration-review/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "configuration-contract-diff",
@@ -7380,7 +7438,65 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/configuration-contract-diff/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/configuration-contract-diff/README.md",
+      "project_quickstart": {
+        "tag": "configuration-review-wheels-v1.0.0",
+        "workflow_guide": "integrations/configuration-review/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-configuration-contract-diff",
+        "interface": {
+          "cli": "outlands-configuration-contract-diff",
+          "python_api": "outlands_configuration_contract_diff.contracts.check(raw_json_bytes)",
+          "input": "outlands-config-contract-diff-v1 JSON",
+          "output": "outlands-config-contract-diff-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_configuration_contract_diff.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-config-contract-diff-report-v1",
+              "execution_authorized": false
+            }
+          }
+        },
+        "effects": "The demo compares two bundled configuration contracts and reports header and field metadata differences.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_configuration_contract_diff-1.0.0-py3-none-any.whl",
+          "sha256": "f560244b3dfc5ec933433daf63da483216f203581c8fbd21c0787550ce59b2bc",
+          "tag": "configuration-review-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/configuration-review-wheels-v1.0.0/outlands_configuration_contract_diff-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/configuration-review-wheels-v1.0.0/integrations/configuration-review/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/configuration-review-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/configuration-review-wheels-v1.0.0/tools/configuration-contract-diff/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-configuration-contract-diff @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/configuration-review-wheels-v1.0.0/outlands_configuration_contract_diff-1.0.0-py3-none-any.whl --hash=sha256:f560244b3dfc5ec933433daf63da483216f203581c8fbd21c0787550ce59b2bc",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/configuration-review/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "compatibility-matrix-checker",
@@ -7417,7 +7533,65 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/compatibility-matrix-checker/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/compatibility-matrix-checker/README.md",
+      "project_quickstart": {
+        "tag": "configuration-review-wheels-v1.0.0",
+        "workflow_guide": "integrations/configuration-review/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-compatibility-matrix-checker",
+        "interface": {
+          "cli": "outlands-compatibility-matrix-checker",
+          "python_api": "outlands_compatibility_matrix_checker.matrix.check(raw_json_bytes)",
+          "input": "outlands-compatibility-matrix-v1 JSON",
+          "output": "outlands-compatibility-matrix-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_compatibility_matrix_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-compatibility-matrix-report-v1",
+              "execution_authorized": false
+            }
+          }
+        },
+        "effects": "The demo checks requested fictional component pairs against declared support rules and prints their review states.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_compatibility_matrix_checker-1.0.0-py3-none-any.whl",
+          "sha256": "2eeffaf2b292172ae3e7b71d34e759c64062e8c8d6bd96c839c13234e6325aed",
+          "tag": "configuration-review-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/configuration-review-wheels-v1.0.0/outlands_compatibility_matrix_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/configuration-review-wheels-v1.0.0/integrations/configuration-review/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/configuration-review-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/configuration-review-wheels-v1.0.0/tools/compatibility-matrix-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-compatibility-matrix-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/configuration-review-wheels-v1.0.0/outlands_compatibility_matrix_checker-1.0.0-py3-none-any.whl --hash=sha256:2eeffaf2b292172ae3e7b71d34e759c64062e8c8d6bd96c839c13234e6325aed",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/configuration-review/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "configuration-migration-path-checker",
@@ -7454,7 +7628,65 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/configuration-migration-path-checker/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/configuration-migration-path-checker/README.md",
+      "project_quickstart": {
+        "tag": "configuration-review-wheels-v1.0.0",
+        "workflow_guide": "integrations/configuration-review/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-configuration-migration-path-checker",
+        "interface": {
+          "cli": "outlands-configuration-migration-path-checker",
+          "python_api": "outlands_configuration_migration_path_checker.migrations.check(raw_json_bytes)",
+          "input": "outlands-config-migration-path-v1 JSON",
+          "output": "outlands-config-migration-path-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_configuration_migration_path_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-config-migration-path-report-v1",
+              "execution_authorized": false
+            }
+          }
+        },
+        "effects": "The demo checks bundled contract references and step order, then reports whether the declared path reaches its target.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_configuration_migration_path_checker-1.0.0-py3-none-any.whl",
+          "sha256": "1955d371fbca8caae539b31104f7a2d019804c54a6de8856dc4a4a71325e2d93",
+          "tag": "configuration-review-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/configuration-review-wheels-v1.0.0/outlands_configuration_migration_path_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/configuration-review-wheels-v1.0.0/integrations/configuration-review/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/configuration-review-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/configuration-review-wheels-v1.0.0/tools/configuration-migration-path-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-configuration-migration-path-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/configuration-review-wheels-v1.0.0/outlands_configuration_migration_path_checker-1.0.0-py3-none-any.whl --hash=sha256:1955d371fbca8caae539b31104f7a2d019804c54a6de8856dc4a4a71325e2d93",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/configuration-review/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "work-item-contract-checker",

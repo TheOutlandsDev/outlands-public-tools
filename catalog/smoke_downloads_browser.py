@@ -56,7 +56,8 @@ def check_paths(page, url, data):
     expect(page.locator('#project-quickstart-list > li')).to_have_count(
         sum('project_quickstart' in tool for tool in tools.values()))
     for tool_id in ('request-routing-checker', 'query-result-contract-checker',
-                    'checkpoint-progression-checker', 'worker-result-commit-checker'):
+                    'checkpoint-progression-checker', 'worker-result-commit-checker',
+                    'configuration-migration-path-checker'):
         quickstart = tools[tool_id]
         page.locator('#project-quickstart-list').get_by_role('link', name=quickstart['title'], exact=True).click()
         expect(page.locator(f'#tool-{tool_id} .project-quickstart')

@@ -6,6 +6,9 @@ and [machine-readable component guide](components.json). Each independent MIT
 wheel provides a CLI, an embedded fictional demo and its actual Python API.
 Supply Python 3.12 or 3.13; runtime dependencies are standard library only.
 
+Use the [project quickstart](PROJECT-QUICKSTART.md) for a pinned install and an
+offline rollout review with a denied override and an incomplete migration path.
+
 | Tool | When to use it | Fictional input and expected output | What the result establishes |
 | --- | --- | --- | --- |
 | [Configuration Overlay Planner](../../tools/configuration-overlay-planner/README.md) | Explain ordered set/delete proposals and explicit replacement permission. | Two invented layers set three keys and explicitly replace queue_limit: PASS with three effective-field descriptors. Deny that replacement: REVIEW_REQUIRED with no effective fingerprint. | A consistent metadata proposal, not valid values or a generated settings file. |
