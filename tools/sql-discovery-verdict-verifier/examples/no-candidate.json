@@ -1,0 +1,11 @@
+{
+  "report_id": "demo-discovery",
+  "search_window": {
+    "start_inclusive": "2025-02-01T00:00:00",
+    "end_exclusive": "2025-03-01T00:00:00"
+  },
+  "status": "no_candidate_in_window",
+  "sampled_timestamp_rows": 0,
+  "selected_case": null,
+  "elapsed_seconds": 0.25
+}

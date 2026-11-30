@@ -1,0 +1,33 @@
+{
+  "report_id": "demo-discovery",
+  "search_window": {
+    "start_inclusive": "2025-02-01T00:00:00",
+    "end_exclusive": "2025-03-01T00:00:00"
+  },
+  "status": "completed",
+  "sampled_timestamp_rows": 3,
+  "selected_case": {
+    "StartDate": "2025-02-28T00:00:00",
+    "EndDate": "2025-03-01T00:00:00"
+  },
+  "elapsed_seconds": 0.5,
+  "comparison_summary": {
+    "report": "Fictional Activity Discovery",
+    "parameters": {
+      "StartDate": "2025-02-28T00:00:00",
+      "EndDate": "2025-03-01T00:00:00"
+    },
+    "status": "matched",
+    "columns_compared": 8,
+    "expected_rows": 2,
+    "actual_rows": 2,
+    "matched_rows": 2,
+    "expected_only_rows": 0,
+    "actual_only_rows": 0,
+    "all_values_match": true,
+    "ordered_group_keys_match": true,
+    "order_check_applicable": true,
+    "sql_metadata_match": true,
+    "elapsed_seconds": 0.25
+  }
+}
