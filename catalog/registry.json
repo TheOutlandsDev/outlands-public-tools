@@ -7,6 +7,12 @@
     "source_revision": "75c65911953af8eb4319f734471dddc9ca256ccd"
   },
   "standalone_downloads": {
+    "sql-discovery-verdict-verifier": {
+      "version": "0.1.0",
+      "filename": "sql-discovery-verdict-verifier-0.1.0.zip",
+      "sha256": "dd50968925d74c44f3bcf14b0bef25e898fdbf43d08da862f503cdd7dfa95605",
+      "guide": "SETUP.md"
+    },
     "sql-dual-capture-comparison-replay": {
       "version": "0.1.0",
       "filename": "sql-dual-capture-comparison-replay-0.1.0.zip",
