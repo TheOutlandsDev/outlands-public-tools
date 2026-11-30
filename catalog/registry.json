@@ -146,6 +146,78 @@
       },
       "effects": "The demo checks a saved fictional result against its declared shape, input hashes and completeness policy. It prints JSON without executing SQL."
     },
+    "intake-mapping-diff": {
+      "tag": "ingestion-control-wheels-v1.0.0",
+      "workflow_guide": "integrations/ingestion-control/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-intake-mapping-diff",
+      "interface": {
+        "cli": "outlands-intake-mapping-diff",
+        "python_api": "outlands_intake_mapping_diff.mapping_diff.compare(raw_json_bytes)",
+        "input": "outlands-intake-mapping-diff-v1 JSON",
+        "output": "outlands-intake-mapping-diff-review-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_intake_mapping_diff.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-intake-mapping-diff-review-v1", "changes": []}}
+      },
+      "effects": "The demo compares two bundled fictional mapping declarations and reports any differences as JSON."
+    },
+    "batch-replay-planner": {
+      "tag": "ingestion-control-wheels-v1.0.0",
+      "workflow_guide": "integrations/ingestion-control/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-batch-replay-planner",
+      "interface": {
+        "cli": "outlands-batch-replay-planner",
+        "python_api": "outlands_batch_replay_planner.replay.plan(raw_json_bytes)",
+        "input": "outlands-batch-replay-v1 JSON",
+        "output": "outlands-batch-replay-plan-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_batch_replay_planner.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-batch-replay-plan-v1", "execution_authorized": false}}
+      },
+      "effects": "The demo reads bundled fictional batch and receipt declarations and prints advisory skip or review decisions. It never retries a batch."
+    },
+    "checkpoint-progression-checker": {
+      "tag": "ingestion-control-wheels-v1.0.0",
+      "workflow_guide": "integrations/ingestion-control/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-checkpoint-progression-checker",
+      "interface": {
+        "cli": "outlands-checkpoint-progression-checker",
+        "python_api": "outlands_checkpoint_progression_checker.checkpoints.check(raw_json_bytes)",
+        "input": "outlands-checkpoint-progression-v1 JSON",
+        "output": "outlands-checkpoint-progression-review-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_checkpoint_progression_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-checkpoint-progression-review-v1", "suggested_checkpoint": 2, "checkpoint_written": false}}
+      },
+      "effects": "The demo reviews a proposed position against bundled fictional receipts and prints a recommendation. It never writes a checkpoint."
+    },
+    "ingestion-run-coverage-checker": {
+      "tag": "ingestion-control-wheels-v1.0.0",
+      "workflow_guide": "integrations/ingestion-control/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-ingestion-run-coverage-checker",
+      "interface": {
+        "cli": "outlands-ingestion-run-coverage-checker",
+        "python_api": "outlands_ingestion_run_coverage_checker.coverage.check(raw_json_bytes)",
+        "input": "outlands-ingestion-run-coverage-v1 JSON",
+        "output": "outlands-ingestion-run-coverage-review-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_ingestion_run_coverage_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-ingestion-run-coverage-review-v1", "cohort_complete": true}}
+      },
+      "effects": "The demo reconciles a bundled fictional batch selection and its receipt declarations. It prints declared totals without importing data."
+    },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",
       "runtime": "Python >=3.12.7,<3.16",

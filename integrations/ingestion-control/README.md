@@ -6,6 +6,9 @@ and [machine-readable component guide](components.json). Each independent MIT
 wheel provides a CLI, embedded fictional demo and actual documented Python API.
 Supply Python 3.12 or 3.13; runtime code uses only the standard library.
 
+Use the [project quickstart](PROJECT-QUICKSTART.md) for a pinned install and a
+two-batch example that explains coverage and checkpoint gaps.
+
 | Tool | When to use it | Fictional input and expected output | What the result establishes |
 | --- | --- | --- | --- |
 | [Intake Mapping Diff](../../tools/intake-mapping-diff/README.md) | Explain field, identity and unknown-column policy changes. | Identical mappings PASS; a units field changing header/type/required flag returns three descriptive changes with REVIEW_REQUIRED. | Differences between valid supported mapping declarations. |

@@ -44,6 +44,21 @@ WORKFLOWS = {
             'sql_executed': False,
         },
     },
+    'ingestion-control-wheels-v1.0.0': {
+        'directory': 'ingestion-control',
+        'script': 'exercise.py',
+        'expected': {
+            'status': 'PASS',
+            'replay': ['skip declared match', 'manual review missing receipt'],
+            'suggested_ordinal': 2,
+            'declared_input_rows': 6,
+            'declared_accepted_records': 4,
+            'checkpoint_gap': 'suggestion withheld',
+            'selected_coverage': 'PASS',
+            'execution_authorized': False,
+            'exactly_once_verified': False,
+        },
+    },
 }
 
 
