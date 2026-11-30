@@ -218,6 +218,78 @@
       },
       "effects": "The demo reconciles a bundled fictional batch selection and its receipt declarations. It prints declared totals without importing data."
     },
+    "work-item-contract-checker": {
+      "tag": "worker-queue-wheels-v1.0.0",
+      "workflow_guide": "integrations/worker-queue/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-work-item-contract-checker",
+      "interface": {
+        "cli": "outlands-work-item-contract-checker",
+        "python_api": "outlands_work_item_contract_checker.items.check(raw_json_bytes)",
+        "input": "outlands-work-items-v1 JSON",
+        "output": "outlands-work-items-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_work_item_contract_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-work-items-report-v1", "execution_authorized": false}}
+      },
+      "effects": "The demo checks a bundled job declaration against its handler and required metadata names. It prints JSON without opening a payload."
+    },
+    "worker-lease-history-checker": {
+      "tag": "worker-queue-wheels-v1.0.0",
+      "workflow_guide": "integrations/worker-queue/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-worker-lease-history-checker",
+      "interface": {
+        "cli": "outlands-worker-lease-history-checker",
+        "python_api": "outlands_worker_lease_history_checker.leases.check(raw_json_bytes)",
+        "input": "outlands-worker-leases-v1 JSON",
+        "output": "outlands-worker-leases-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_worker_lease_history_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-worker-leases-report-v1", "execution_authorized": false}}
+      },
+      "effects": "The demo reviews bundled lease events at a supplied ordinal. It prints who the records say held the lease without contacting a worker."
+    },
+    "queue-acknowledgement-reconciler": {
+      "tag": "worker-queue-wheels-v1.0.0",
+      "workflow_guide": "integrations/worker-queue/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-queue-acknowledgement-reconciler",
+      "interface": {
+        "cli": "outlands-queue-acknowledgement-reconciler",
+        "python_api": "outlands_queue_acknowledgement_reconciler.acks.check(raw_json_bytes)",
+        "input": "outlands-queue-acknowledgements-v1 JSON",
+        "output": "outlands-queue-acknowledgements-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_queue_acknowledgement_reconciler.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-queue-acknowledgements-report-v1", "execution_authorized": false}}
+      },
+      "effects": "The demo checks bundled deliveries and acknowledgement claims against declared lease history. It prints JSON without contacting a broker."
+    },
+    "worker-result-commit-checker": {
+      "tag": "worker-queue-wheels-v1.0.0",
+      "workflow_guide": "integrations/worker-queue/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-worker-result-commit-checker",
+      "interface": {
+        "cli": "outlands-worker-result-commit-checker",
+        "python_api": "outlands_worker_result_commit_checker.commits.check(raw_json_bytes)",
+        "input": "outlands-worker-result-commits-v1 JSON",
+        "output": "outlands-worker-result-commits-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_worker_result_commit_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-worker-result-commits-report-v1", "execution_authorized": false}}
+      },
+      "effects": "The demo checks bundled result and commit declarations against a lease history. It reads no artifact bytes and writes no results."
+    },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",
       "runtime": "Python >=3.12.7,<3.16",

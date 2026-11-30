@@ -59,6 +59,20 @@ WORKFLOWS = {
             'exactly_once_verified': False,
         },
     },
+    'worker-queue-wheels-v1.0.0': {
+        'directory': 'worker-queue',
+        'script': 'exercise.py',
+        'expected': {
+            'status': 'PASS',
+            'current_owner': 'worker-beta',
+            'shared_item_lease_delivery_pins': 'matched',
+            'expiry': 'acknowledgement and commit unqualified',
+            'late_old_owner': 'finding retained beside current claim',
+            'execution_authorized': False,
+            'ownership_enforced': False,
+            'results_committed': False,
+        },
+    },
 }
 
 

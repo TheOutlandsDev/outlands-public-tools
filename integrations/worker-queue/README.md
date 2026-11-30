@@ -6,6 +6,9 @@ Start with the [definitions and method](../../methodology/WORKER-QUEUE.md) and
 provides a CLI, an embedded fictional demo and its actual Python API. Supply
 Python 3.12 or 3.13; runtime dependencies are standard library only.
 
+Use the [project quickstart](PROJECT-QUICKSTART.md) for a pinned install and an
+offline handoff exercise with a late acknowledgement and an expired commit.
+
 | Tool | When to use it | Fictional input and expected output | What the result establishes |
 | --- | --- | --- | --- |
 | [Work Item Contract Checker](../../tools/work-item-contract-checker/README.md) | Review a job's declared interface and metadata presence. | One service-summary job references an exact handler and two required labels: PASS. Remove review-scope: REVIEW_REQUIRED with the missing ID. | Exact selected handler binding and declared label presence, not payload/schema/value correctness. |
