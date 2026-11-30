@@ -8,6 +8,7 @@ on:
       - 'tools/*/README.md'
       - 'systems/*/README.md'
       - 'integrations/**/release.json'
+      - 'integrations/model-routing/**'
       - 'systems/import-migration-workbench/requirements-browser.txt'
       - 'tools/sql-discovery-capture-replay/PYTHON-LOCK.json'
       - 'tools/sql-discovery-capture-replay/packaging/prepare_python.py'
@@ -19,6 +20,7 @@ on:
       - 'tools/*/README.md'
       - 'systems/*/README.md'
       - 'integrations/**/release.json'
+      - 'integrations/model-routing/**'
       - 'systems/import-migration-workbench/requirements-browser.txt'
       - 'tools/sql-discovery-capture-replay/PYTHON-LOCK.json'
       - 'tools/sql-discovery-capture-replay/packaging/prepare_python.py'
@@ -94,9 +96,25 @@ jobs:
           subprocess.run([os.environ['OUTLANDS_SQL_DISCOVERY_CAPTURE_PYTHON'], '-B', '-W', 'error',
                           'catalog/smoke_project_quickstarts.py'], check=True)
 
+  model-routing-python-313:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa415a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.13'
+      - run: python -B -W error catalog/smoke_project_quickstarts.py --model-routing-only
+
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: [build, project-quickstarts]
+    needs: [build, project-quickstarts, model-routing-python-313]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

@@ -5,6 +5,9 @@ wheel](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/mode
 The source implementations remain in `tools/` and the published Model Routing 4
 source ZIP remains available separately. Python 3.12 or 3.13 is required.
 
+Use the [project quickstart](PROJECT-QUICKSTART.md) to install the published
+wheels in a fresh environment and check one fictional workflow end to end.
+
 Start with [the terms](../../methodology/TERMS.md), then choose the task below.
 The [machine-readable guide](components.json) supplies stable IDs, entry points,
 input formats, examples and boundaries for an AI assistant or project indexer.

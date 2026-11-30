@@ -5513,6 +5513,7 @@
       "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/model-capability-checker/README.md",
       "project_quickstart": {
         "tag": "model-routing-wheels-v1.0.0",
+        "workflow_guide": "integrations/model-routing/PROJECT-QUICKSTART.md",
         "runtime": "Python 3.12 or 3.13",
         "platforms": [
           "Windows",
@@ -5534,7 +5535,8 @@
           "expected": {
             "exit_code": 0,
             "stdout_json": {
-              "status": "PASS"
+              "status": "PASS",
+              "format": "outlands-model-capability-report-v1"
             }
           }
         },
@@ -5563,7 +5565,8 @@
             "-r",
             "requirements-outlands.txt"
           ]
-        }
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/model-routing/PROJECT-QUICKSTART.md"
       }
     },
     {
@@ -5606,7 +5609,64 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/request-routing-checker/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/request-routing-checker/README.md",
+      "project_quickstart": {
+        "tag": "model-routing-wheels-v1.0.0",
+        "workflow_guide": "integrations/model-routing/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-request-routing-checker",
+        "interface": {
+          "cli": "outlands-request-routing-checker",
+          "python_api": "outlands_request_routing_checker.routes.check(raw_json_bytes)",
+          "input": "outlands-request-routing-v1 JSON",
+          "output": "outlands-request-routing-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_request_routing_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-request-routing-report-v1"
+            }
+          }
+        },
+        "effects": "The demo checks a fictional proposed route against a supplied policy and capability records. It reads the bundled fixture and prints JSON without dispatching a request.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_request_routing_checker-1.0.0-py3-none-any.whl",
+          "sha256": "d775ea6f50f6328349fe58030f0e89620b5f1cb354e9918fe98996b8294eb049",
+          "tag": "model-routing-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/model-routing-wheels-v1.0.0/outlands_request_routing_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/model-routing-wheels-v1.0.0/integrations/model-routing/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/model-routing-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/model-routing-wheels-v1.0.0/tools/request-routing-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-request-routing-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/model-routing-wheels-v1.0.0/outlands_request_routing_checker-1.0.0-py3-none-any.whl --hash=sha256:d775ea6f50f6328349fe58030f0e89620b5f1cb354e9918fe98996b8294eb049",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/model-routing/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "fallback-chain-checker",
@@ -5648,7 +5708,64 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/fallback-chain-checker/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/fallback-chain-checker/README.md",
+      "project_quickstart": {
+        "tag": "model-routing-wheels-v1.0.0",
+        "workflow_guide": "integrations/model-routing/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-fallback-chain-checker",
+        "interface": {
+          "cli": "outlands-fallback-chain-checker",
+          "python_api": "outlands_fallback_chain_checker.fallbacks.check(raw_json_bytes)",
+          "input": "outlands-fallback-chain-v1 JSON",
+          "output": "outlands-fallback-chain-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_fallback_chain_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-fallback-chain-report-v1"
+            }
+          }
+        },
+        "effects": "The demo reads a bundled fictional plan and checks its step order, conditions and attempt limit offline. It prints JSON.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_fallback_chain_checker-1.0.0-py3-none-any.whl",
+          "sha256": "ea0875c0c598b3f0dc33473302b935c41d11d337c97d56960ae633d2ecaceb92",
+          "tag": "model-routing-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/model-routing-wheels-v1.0.0/outlands_fallback_chain_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/model-routing-wheels-v1.0.0/integrations/model-routing/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/model-routing-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/model-routing-wheels-v1.0.0/tools/fallback-chain-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-fallback-chain-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/model-routing-wheels-v1.0.0/outlands_fallback_chain_checker-1.0.0-py3-none-any.whl --hash=sha256:ea0875c0c598b3f0dc33473302b935c41d11d337c97d56960ae633d2ecaceb92",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/model-routing/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "inference-receipt-reconciler",
@@ -5690,7 +5807,64 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/inference-receipt-reconciler/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/inference-receipt-reconciler/README.md",
+      "project_quickstart": {
+        "tag": "model-routing-wheels-v1.0.0",
+        "workflow_guide": "integrations/model-routing/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-inference-receipt-reconciler",
+        "interface": {
+          "cli": "outlands-inference-receipt-reconciler",
+          "python_api": "outlands_inference_receipt_reconciler.receipts.check(raw_json_bytes)",
+          "input": "outlands-inference-receipts-v1 JSON",
+          "output": "outlands-inference-receipts-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_inference_receipt_reconciler.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-inference-receipts-report-v1"
+            }
+          }
+        },
+        "effects": "The demo prints whether bundled fictional attempts agree with their declared plan. It uses saved records entirely offline.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_inference_receipt_reconciler-1.0.0-py3-none-any.whl",
+          "sha256": "cf271a12d00c46644f971c4643a324f942912ff37f43d1aa9babd223d721700e",
+          "tag": "model-routing-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/model-routing-wheels-v1.0.0/outlands_inference_receipt_reconciler-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/model-routing-wheels-v1.0.0/integrations/model-routing/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/model-routing-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/model-routing-wheels-v1.0.0/tools/inference-receipt-reconciler/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-inference-receipt-reconciler @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/model-routing-wheels-v1.0.0/outlands_inference_receipt_reconciler-1.0.0-py3-none-any.whl --hash=sha256:cf271a12d00c46644f971c4643a324f942912ff37f43d1aa9babd223d721700e",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/model-routing/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "probability-vector-checker",
