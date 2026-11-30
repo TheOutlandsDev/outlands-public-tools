@@ -4,6 +4,7 @@
   "project_quickstarts": {
     "model-capability-checker": {
       "tag": "model-routing-wheels-v1.0.0",
+      "workflow_guide": "integrations/model-routing/PROJECT-QUICKSTART.md",
       "runtime": "Python 3.12 or 3.13",
       "platforms": ["Windows", "Ubuntu"],
       "distribution": "outlands-model-capability-checker",
@@ -15,9 +16,63 @@
       },
       "example": {
         "argv": ["python", "-c", "from outlands_model_capability_checker.demo import main; raise SystemExit(main())"],
-        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS"}}
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-model-capability-report-v1"}}
       },
       "effects": "The demo reads a fictional fixture embedded in the wheel and prints JSON. It makes no file changes or network calls."
+    },
+    "request-routing-checker": {
+      "tag": "model-routing-wheels-v1.0.0",
+      "workflow_guide": "integrations/model-routing/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-request-routing-checker",
+      "interface": {
+        "cli": "outlands-request-routing-checker",
+        "python_api": "outlands_request_routing_checker.routes.check(raw_json_bytes)",
+        "input": "outlands-request-routing-v1 JSON",
+        "output": "outlands-request-routing-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_request_routing_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-request-routing-report-v1"}}
+      },
+      "effects": "The demo checks a fictional proposed route against a supplied policy and capability records. It reads the bundled fixture and prints JSON without dispatching a request."
+    },
+    "fallback-chain-checker": {
+      "tag": "model-routing-wheels-v1.0.0",
+      "workflow_guide": "integrations/model-routing/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-fallback-chain-checker",
+      "interface": {
+        "cli": "outlands-fallback-chain-checker",
+        "python_api": "outlands_fallback_chain_checker.fallbacks.check(raw_json_bytes)",
+        "input": "outlands-fallback-chain-v1 JSON",
+        "output": "outlands-fallback-chain-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_fallback_chain_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-fallback-chain-report-v1"}}
+      },
+      "effects": "The demo reads a bundled fictional plan and checks its step order, conditions and attempt limit offline. It prints JSON."
+    },
+    "inference-receipt-reconciler": {
+      "tag": "model-routing-wheels-v1.0.0",
+      "workflow_guide": "integrations/model-routing/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-inference-receipt-reconciler",
+      "interface": {
+        "cli": "outlands-inference-receipt-reconciler",
+        "python_api": "outlands_inference_receipt_reconciler.receipts.check(raw_json_bytes)",
+        "input": "outlands-inference-receipts-v1 JSON",
+        "output": "outlands-inference-receipts-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_inference_receipt_reconciler.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-inference-receipts-report-v1"}}
+      },
+      "effects": "The demo prints whether bundled fictional attempts agree with their declared plan. It uses saved records entirely offline."
     },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",

@@ -384,7 +384,12 @@ def project_quickstart(record, recipe):
         }
     else:
         setup = {'archive': 'zip', 'working_directory': asset['filename'].removesuffix('.zip')}
-    return {**recipe, 'asset': asset, 'setup': setup}
+    quickstart = {**recipe, 'asset': asset, 'setup': setup}
+    if guide := recipe.get('workflow_guide'):
+        if not re.fullmatch(r'integrations/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.md', guide) or not (ROOT / guide).is_file():
+            raise ValueError(f"Project workflow guide missing or invalid for {record['id']}")
+        quickstart['workflow_url'] = f'{base}/blob/main/{guide}'
+    return quickstart
 
 
 def has_download(component):

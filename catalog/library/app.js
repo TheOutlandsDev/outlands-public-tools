@@ -117,6 +117,7 @@ function appendProjectQuickstart(article, tool) {
     link("SHA-256 checksums", asset.checksums_url),
     link("Validation", asset.validation_url),
   );
+  if (quickstart.workflow_url) refs.append(link("Project workflow guide", quickstart.workflow_url));
   details.append(element("summary", "Use in a project"),
     element("p", `v${asset.version} · ${quickstart.runtime} · ${quickstart.platforms.join(" / ")}`), refs);
   if (asset.kind === "wheel") {

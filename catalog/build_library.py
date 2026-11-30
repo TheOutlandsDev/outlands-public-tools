@@ -125,6 +125,7 @@ def llm_index(data, bundle, base):
         'It includes a SHA-256 digest and links to its checksums, guide and validation.',
         'For a reviewed project example, use `project_quickstart` for the exact artifact, setup,',
         'interface, example arguments, expected results and effects. Run examples in a fresh project.',
+        'When present, `project_quickstart.workflow_url` links to a guide combining related tools.',
         'See `source_bundle`, `focused_release`, `windows_release` and `downloads` for additional archives.',
         '',
         '## Python packages',
