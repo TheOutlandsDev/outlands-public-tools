@@ -7,6 +7,12 @@
     "source_revision": "75c65911953af8eb4319f734471dddc9ca256ccd"
   },
   "standalone_downloads": {
+    "sql-dual-capture-comparison-replay": {
+      "version": "0.1.0",
+      "filename": "sql-dual-capture-comparison-replay-0.1.0.zip",
+      "sha256": "b1037f731bdb26f465c8d145100cd582e81a49fca0d69dab8eb8dbff110c9c3a",
+      "guide": "SETUP.md"
+    },
     "sql-connection-probe-replay": {
       "version": "0.1.0",
       "filename": "sql-connection-probe-replay-0.1.0.zip",
