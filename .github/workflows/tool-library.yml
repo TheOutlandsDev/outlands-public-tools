@@ -37,7 +37,7 @@ jobs:
   build:
     outputs:
       smoke-manifest: ${{ steps.assets.outputs.manifest }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -52,7 +52,7 @@ jobs:
       - name: Install pinned browser smoke dependencies
         run: |
           python -m pip install --require-hashes --only-binary=:all: -r systems/import-migration-workbench/requirements-browser.txt
-          python -m playwright install --with-deps chromium
+          python -m playwright install --only-shell chromium
       - run: python -B -W error catalog/smoke_downloads_browser.py _site
       - name: Record expected live catalog files
         id: assets
