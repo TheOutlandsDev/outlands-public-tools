@@ -14176,6 +14176,28 @@
       "wheel_package": null,
       "install_bundle": null,
       "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/sql-capture-worker-recovery-replay/README.md"
+    },
+    {
+      "id": "sql-connection-probe-replay",
+      "path": "tools/sql-connection-probe-replay",
+      "title": "Offline SQL Connection Probe Replay",
+      "purpose": "Replay a fixed SQL metadata probe and its connection cleanup outcomes with a fictional driver and sanitized diagnostics.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2. Standard library runtime. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/sql-connection-probe-replay/SETUP.md"
+      ],
+      "validation": "tools/sql-connection-probe-replay/README.md",
+      "summary": "Replay a fixed SQL metadata probe and its connection cleanup outcomes with a fictional driver and sanitized diagnostics.",
+      "family": "data-ai",
+      "released": false,
+      "standalone_release": null,
+      "source_bundle": null,
+      "wheel_package": null,
+      "install_bundle": null,
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/sql-connection-probe-replay/README.md"
     }
   ],
   "projects": [
@@ -14306,7 +14328,7 @@
     }
   ],
   "overview": {
-    "tools": 384,
+    "tools": 385,
     "systems": 19,
     "standalone_releases": 225,
     "individual_wheels": 81,
@@ -14595,6 +14617,7 @@
     "tools/sql-row-capture-replay",
     "tools/sql-capture-batch-verdict-reporter",
     "tools/sql-bigint-capture-archive-verifier",
-    "tools/sql-capture-worker-recovery-replay"
+    "tools/sql-capture-worker-recovery-replay",
+    "tools/sql-connection-probe-replay"
   ]
 }

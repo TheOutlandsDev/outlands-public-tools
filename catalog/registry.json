@@ -7963,6 +7963,20 @@
         "tools/sql-capture-worker-recovery-replay/SETUP.md"
       ],
       "validation": "tools/sql-capture-worker-recovery-replay/README.md"
+    },
+    {
+      "id": "sql-connection-probe-replay",
+      "path": "tools/sql-connection-probe-replay",
+      "title": "Offline SQL Connection Probe Replay",
+      "purpose": "Replay a fixed SQL metadata probe and its connection cleanup outcomes with a fictional driver and sanitized diagnostics.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2. Standard library runtime. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/sql-connection-probe-replay/SETUP.md"
+      ],
+      "validation": "tools/sql-connection-probe-replay/README.md"
     }
   ],
   "projects": [
