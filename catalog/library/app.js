@@ -78,6 +78,61 @@ function sourceLabel(tool) {
   return "Public source";
 }
 
+function commandText(argv) {
+  return argv.map((argument) => /\s/.test(argument) ? JSON.stringify(argument) : argument).join(" ");
+}
+
+function appendProjectQuickstart(article, tool) {
+  const quickstart = tool.project_quickstart;
+  const { asset, setup, example } = quickstart;
+  const details = element("details", null, "tool-details project-quickstart");
+  const copyStatus = element("p");
+  copyStatus.setAttribute("role", "status");
+  const copy = (label, value) => button(label, "button button-secondary", async () => {
+    try {
+      await navigator.clipboard.writeText(value);
+      copyStatus.textContent = "Copied.";
+    } catch {
+      copyStatus.textContent = "Select and copy the displayed text.";
+    }
+  });
+  const refs = element("div", null, "tool-references");
+  refs.append(
+    link(asset.kind === "wheel" ? "Download wheel" : "Download source ZIP", asset.url),
+    link("Setup guide", asset.guide_url),
+    link("SHA-256 checksums", asset.checksums_url),
+    link("Validation", asset.validation_url),
+  );
+  details.append(element("summary", "Use in a project"),
+    element("p", `v${asset.version} · ${quickstart.runtime} · ${quickstart.platforms.join(" / ")}`), refs);
+  if (asset.kind === "wheel") {
+    details.append(
+      element("p", `Save this line as ${setup.requirements_file} in a fresh project.`),
+      element("pre", setup.requirement),
+      copy("Copy pinned requirement", setup.requirement),
+      element("p", "Run the install and example in the project’s activated virtual environment."),
+      element("pre", commandText(setup.argv)),
+      copy("Copy install command", commandText(setup.argv)),
+    );
+  } else {
+    details.append(element("p", `Verify and extract the ZIP into a new directory. Run the example from ${setup.working_directory} inside it.`));
+  }
+  const command = [example.prepare_argv, example.argv].filter(Boolean).map(commandText).join("\n");
+  const expected = example.expected.stdout_contains || JSON.stringify(example.expected.stdout_json);
+  details.append(
+    element("pre", command),
+    copy("Copy example", command),
+    element("p", `Expected exit code ${example.expected.exit_code}. Output includes ${expected}`),
+    element("p", quickstart.effects),
+  );
+  if (quickstart.interface.python_api) {
+    details.append(element("p", `Python API  ${quickstart.interface.python_api}`));
+  }
+  details.append(copyStatus);
+  details.open = directTool === tool.id;
+  article.append(details);
+}
+
 function appendDetails(article, tool) {
   const details = element("details", null, "tool-details");
   const summary = element("summary", "Requirements, examples and source");
@@ -164,6 +219,7 @@ function renderCard(tool) {
     actions.append(link("View source", `${github}/tree/main/${tool.path}`, primary));
   }
   article.append(meta, element("h3", tool.title), element("p", tool.purpose, "tool-description"), actions);
+  if (tool.project_quickstart) appendProjectQuickstart(article, tool);
   appendDetails(article, tool);
   card.append(article);
   return card;
@@ -412,6 +468,19 @@ function renderReleaseOverview() {
   recent.closest("section").hidden = false;
 }
 
+function renderProjectQuickstarts() {
+  const list = byId("project-quickstart-list");
+  const entries = tools.filter((tool) => tool.project_quickstart);
+  list.replaceChildren(...entries.map((tool) => {
+    const item = element("li");
+    const url = new URL(window.location.pathname, window.location.href);
+    url.searchParams.set("tool", tool.id);
+    item.append(link(tool.title, url), element("span", sourceLabel(tool)));
+    return item;
+  }));
+  list.closest("section").hidden = entries.length === 0;
+}
+
 async function init() {
   try {
     const response = await fetch("tool-catalog.json");
@@ -429,6 +498,7 @@ async function init() {
     const format = params.get("availability");
     availability.value = ["wheel", "download", "source"].includes(format) ? format : "all";
     readSelection();
+    renderProjectQuickstarts();
     renderReleaseOverview();
     renderCatalog();
     renderBundle();

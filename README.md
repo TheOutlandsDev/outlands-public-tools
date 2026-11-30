@@ -19,6 +19,7 @@ Start with a fictional example, compare its result and inspect the source and li
 
 Search by task or category, download an individual tool, or build an offline ZIP with the Python wheels you choose.
 
+- **Use a tool in a project:** [open the project quickstarts](https://theoutlandsdev.github.io/outlands-public-tools/#project-quickstarts) for pinned downloads, copyable commands, and fictional examples with expected results.
 - **Add a Python tool to your project:** [browse wheel collections and install guides](integrations/README.md) or [download the 76-tool offline bundle](integrations/public-tools-bundle-76/START-HERE.md).
 - **Try a complete local application:** [choose a guided workflow](docs/START-HERE.md), with Windows runtime-included downloads where available.
 - **Find a tool for another task:** [browse the complete catalog](catalog/generated/INDEX.md) for purposes, requirements, examples and validation.

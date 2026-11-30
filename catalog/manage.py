@@ -351,6 +351,42 @@ def download_label(download):
     return 'Python wheel' if download['kind'] == 'wheel' else 'Source ZIP'
 
 
+def project_quickstart(record, recipe):
+    """Resolve a reviewed example against the exact registered release it uses."""
+    base = f'https://github.com/{OWNER}'
+    wheel = record['wheel_package']
+    standalone = record['standalone_release'] or {}
+    download = standalone.get('download')
+    tag = recipe['tag']
+    if wheel and wheel['tag'] == tag:
+        release_base = f'{base}/releases/download/{tag}'
+        asset = {key: wheel[key] for key in ('version', 'filename', 'sha256')}
+        asset.update(tag=tag, kind='wheel', url=f"{release_base}/{wheel['filename']}",
+                     guide_url=f"{base}/blob/{tag}/{wheel['guide']}",
+                     checksums_url=f'{release_base}/SHA256SUMS.txt',
+                     validation_url=f"{base}/blob/{tag}/{record['validation']}")
+    elif download and download['tag'] == tag:
+        asset = dict(download, version=standalone['version'])
+    else:
+        raise ValueError(f"Project quickstart has no matching release for {record['id']}: {tag}")
+
+    if asset['kind'] == 'wheel':
+        distribution = recipe['distribution']
+        if not re.fullmatch(r'[a-z0-9-]+', distribution) or not asset['filename'].startswith(
+            f"{distribution.replace('-', '_')}-{asset['version']}-"
+        ):
+            raise ValueError(f"Project quickstart has the wrong distribution for {record['id']}")
+        setup = {
+            'requirements_file': 'requirements-outlands.txt',
+            'requirement': f"{distribution} @ {asset['url']} --hash=sha256:{asset['sha256']}",
+            'argv': ['python', '-m', 'pip', 'install', '--require-hashes', '--only-binary=:all:',
+                     '-r', 'requirements-outlands.txt'],
+        }
+    else:
+        setup = {'archive': 'zip', 'working_directory': asset['filename'].removesuffix('.zip')}
+    return {**recipe, 'asset': asset, 'setup': setup}
+
+
 def has_download(component):
     return any(component.get(key) for key in (
         'released', 'standalone_release', 'source_bundle', 'focused_release',
@@ -389,6 +425,9 @@ def model(registry):
     install_bundles = {tool_id: {key: registry['installable_bundles'][0][key] for key in ('title', 'tag', 'filename', 'sha256', 'guide')}
                        for tool_id in registry['installable_bundles'][0]['tools']}
     records = []
+    quickstarts = registry.get('project_quickstarts', {})
+    if not quickstarts.keys() <= {c['id'] for c in registry['components'] if c['kind'] == 'tool'}:
+        raise ValueError('PROJECT_QUICKSTART_TOOL_UNKNOWN')
     for c in registry['components']:
         released = c['path'] in covered
         revision = c['focused_release']['tag'] if c.get('focused_release') else release['source_revision'] if released else 'main'
@@ -398,6 +437,8 @@ def model(registry):
                             source_bundle=source_bundles.get(c['id']), wheel_package=wheels.get(c['id']),
                             install_bundle=install_bundles.get(c['id']),
                             guide='https://github.com/' + OWNER + '/blob/' + revision + '/' + c['path'] + '/README.md'))
+        if c['id'] in quickstarts:
+            records[-1]['project_quickstart'] = project_quickstart(records[-1], quickstarts[c['id']])
     groups = registry['groups']; version = release['version']
     downloads = [{'id': 'complete', 'title': 'Complete source collection', 'components': len(covered),
                   'filename': 'outlands-complete-' + version + '.zip'}]

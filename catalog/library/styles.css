@@ -400,6 +400,15 @@ button:disabled { cursor: default; }
 .tool-details dd { margin-inline-start: 0; }
 .tool-details dt { color: var(--ink); font-weight: 650; }
 .tool-details code { overflow-wrap: anywhere; }
+.project-quickstart pre {
+  padding: 0.65rem;
+  overflow-x: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  background: var(--panel-hover);
+  border-radius: 0.4rem;
+  user-select: all;
+}
 .empty-state {
   padding: 0.85rem 1rem;
   border: 1px solid var(--line);
