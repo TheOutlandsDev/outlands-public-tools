@@ -28,15 +28,15 @@ Search by task or category, download an individual tool, or build an offline ZIP
 [Plain-language terms](methodology/TERMS.md) · [Tools and their related systems](docs/TOOL-TO-SYSTEM-MAP.md) · [Machine-readable install plan](integrations/install-plan.json)
 
 <!-- CATALOG-OVERVIEW:BEGIN -->
-**385 tools and 19 application systems** in the public catalog. 383 of 404 entries have a download, including 225 standalone releases and 81 individual Python wheels.
+**385 tools and 19 application systems** in the public catalog. 384 of 404 entries have a download, including 226 standalone releases and 81 individual Python wheels.
 
 ### Recent standalone releases
 
+- [Offline SQL Connection Probe Replay](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-connection-probe-replay-v0.1.0)
 - [Offline SQL Capture Worker Recovery Replay](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-capture-worker-recovery-replay-v0.1.0)
 - [Offline SQL BIGINT Capture Archive Verifier](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-bigint-capture-archive-verifier-v0.1.0)
 - [Offline SQL Capture Batch Verdict Reporter](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-capture-batch-verdict-reporter-v0.1.0)
 - [Offline SQL Row Capture Replay](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-row-capture-replay-v0.1.0)
-- [Offline SQL Product Option Validator](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-product-option-validator-v0.1.0)
 <!-- CATALOG-OVERVIEW:END -->
 
 ## Install seventy-six reviewed Python tools
