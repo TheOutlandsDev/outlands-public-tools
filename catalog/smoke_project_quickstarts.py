@@ -16,6 +16,35 @@ from manage import GENERATED, ROOT, fetch
 
 
 MODEL_ROUTING_TAG = 'model-routing-wheels-v1.0.0'
+WORKFLOWS = {
+    MODEL_ROUTING_TAG: {
+        'directory': 'model-routing',
+        'script': 'workflow_example.py',
+        'expected': {
+            'status': 'PASS',
+            'stages': dict.fromkeys(('capabilities', 'route', 'fallback', 'receipts'), 'PASS'),
+            'consistent_models': 2,
+            'eligible_proposals': 1,
+            'maximum_attempts': 2,
+            'recorded_attempts': 2,
+            'recorded_terminal_status': 'succeeded',
+            'plan_sha256': '163715c5b2ffb54fed520ff02e1f63feea0988beec67f9845b3eb25c0179b3cb',
+        },
+    },
+    'relational-review-wheels-v1.0.0': {
+        'directory': 'relational-review',
+        'script': 'exercise.py',
+        'expected': {
+            'status': 'PASS',
+            'shared_inner_rows': 2,
+            'duplicate_key_check': 'REVIEW_REQUIRED',
+            'duplicate_join_rows': 4,
+            'required_truncation': 'summary withheld',
+            'allowed_truncation': 'incomplete PASS',
+            'sql_executed': False,
+        },
+    },
+}
 
 
 def run(argv, folder, scripts=None, expected_code=0):
@@ -62,7 +91,7 @@ def verify_example(tool_id, quickstart, folder):
     elif expected['stdout_contains'] not in stdout:
         raise ValueError(f'Expected preview message from {tool_id}')
 
-    if asset['tag'] == MODEL_ROUTING_TAG:
+    if asset['tag'] in WORKFLOWS:
         api = quickstart['interface']['python_api']
         module, function = api.split('(', 1)[0].rsplit('.', 1)
         package = module.rsplit('.', 1)[0]
@@ -90,31 +119,30 @@ def verify_example(tool_id, quickstart, folder):
             raise ValueError('SQL Discovery replay did not preserve its reported exit behavior')
 
 
-def verify_model_routing_workflow(quickstarts, folder):
-    source = ROOT / 'integrations/model-routing'
+def verify_workflow(workflow, quickstarts, folder):
+    source = ROOT / 'integrations' / workflow['directory']
     requirements = 'requirements-project.txt'
-    script = 'workflow_example.py'
+    script = workflow['script']
     pins = (source / requirements).read_text(encoding='utf-8').splitlines()
     reviewed_pins = {entry['setup']['requirement'] for entry in quickstarts.values()}
     if len(pins) != 4 or set(pins) != reviewed_pins:
-        raise ValueError('Model Routing project pins differ from the four catalog quickstarts')
+        raise ValueError(f"{workflow['directory']} project pins differ from the four catalog quickstarts")
     for filename in (requirements, script):
         shutil.copyfile(source / filename, folder / filename)
     run(['python', '-m', 'venv', '.venv'], folder)
     scripts = folder / '.venv' / ('Scripts' if os.name == 'nt' else 'bin')
     run(['python', '-m', 'pip', 'install', '--require-hashes', '--only-binary=:all:',
          '-r', requirements], folder, scripts)
-    result = json.loads(run(['python', script], folder, scripts))
-    expected = dict(status='PASS', stages=dict.fromkeys(('capabilities', 'route', 'fallback', 'receipts'), 'PASS'),
-                    consistent_models=2, eligible_proposals=1, maximum_attempts=2,
-                    recorded_attempts=2, recorded_terminal_status='succeeded')
-    if any(result.get(key) != value for key, value in expected.items()) or len(result['plan_sha256']) != 64:
-        raise ValueError(f'Unexpected Model Routing workflow report: {result}')
+    result = json.loads(run(['python', '-B', script], folder, scripts))
+    if any(result.get(key) != value for key, value in workflow['expected'].items()):
+        raise ValueError(f"Unexpected {workflow['directory']} workflow report: {result}")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--model-routing-only', action='store_true')
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument('--model-routing-only', action='store_true')
+    scope.add_argument('--workflows-only', action='store_true')
     opts = parser.parse_args()
     catalog = json.loads((GENERATED / 'site-data.json').read_bytes())
     install_plan = json.loads((ROOT / 'integrations/install-plan.json').read_bytes())
@@ -124,18 +152,21 @@ def main():
                         if 'project_quickstart' in tool}
     if not quickstarts or quickstarts != plan_quickstarts:
         raise ValueError('Install plan and catalog quickstarts differ')
-    model_routing = {tool_id: entry for tool_id, entry in quickstarts.items()
-                     if entry['asset']['tag'] == MODEL_ROUTING_TAG}
-    selected = model_routing if opts.model_routing_only else quickstarts
+    tags = (MODEL_ROUTING_TAG,) if opts.model_routing_only else WORKFLOWS
+    selected = quickstarts
+    if opts.workflows_only or opts.model_routing_only:
+        selected = {tool_id: entry for tool_id, entry in quickstarts.items() if entry['asset']['tag'] in tags}
     # The mover refuses Windows short-name aliases and redirected path components.
     work_root = Path(gettempdir()).resolve(strict=True)
     for tool_id, quickstart in selected.items():
         with TemporaryDirectory(prefix='outlands-quickstart-', dir=work_root) as directory:
             verify_example(tool_id, quickstart, Path(directory))
         print(f'PASS {tool_id}', flush=True)
-    with TemporaryDirectory(prefix='outlands-routing-project-', dir=work_root) as directory:
-        verify_model_routing_workflow(model_routing, Path(directory))
-    print('PASS Model Routing project workflow', flush=True)
+    for tag in tags:
+        members = {tool_id: entry for tool_id, entry in selected.items() if entry['asset']['tag'] == tag}
+        with TemporaryDirectory(prefix='outlands-workflow-', dir=work_root) as directory:
+            verify_workflow(WORKFLOWS[tag], members, Path(directory))
+        print(f"PASS {WORKFLOWS[tag]['directory']} project workflow", flush=True)
 
 
 if __name__ == '__main__':

@@ -55,11 +55,12 @@ def check_paths(page, url, data):
     expect(mover.get_by_role('button', name=re.compile('Add .* to bundle'))).to_have_count(0)
     expect(page.locator('#project-quickstart-list > li')).to_have_count(
         sum('project_quickstart' in tool for tool in tools.values()))
-    routing = tools['request-routing-checker']
-    page.locator('#project-quickstart-list').get_by_role('link', name=routing['title'], exact=True).click()
-    expect(page.locator('#tool-request-routing-checker .project-quickstart')
-           .get_by_role('link', name='Project workflow guide')).to_have_attribute(
-        'href', routing['project_quickstart']['workflow_url'])
+    for tool_id in ('request-routing-checker', 'query-result-contract-checker'):
+        quickstart = tools[tool_id]
+        page.locator('#project-quickstart-list').get_by_role('link', name=quickstart['title'], exact=True).click()
+        expect(page.locator(f'#tool-{tool_id} .project-quickstart')
+               .get_by_role('link', name='Project workflow guide')).to_have_attribute(
+            'href', quickstart['project_quickstart']['workflow_url'])
 
     navigation.get_by_role('link', name=re.compile('^Build a bundle')).click()
     expect(page.get_by_role('heading', name='Build a bundle')).to_be_in_viewport()
