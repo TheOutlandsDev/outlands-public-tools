@@ -14193,7 +14193,20 @@
       "summary": "Replay a fixed SQL metadata probe and its connection cleanup outcomes with a fictional driver and sanitized diagnostics.",
       "family": "data-ai",
       "released": false,
-      "standalone_release": null,
+      "standalone_release": {
+        "version": "0.1.0",
+        "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-connection-probe-replay-v0.1.0",
+        "download": {
+          "tag": "sql-connection-probe-replay-v0.1.0",
+          "filename": "sql-connection-probe-replay-0.1.0.zip",
+          "kind": "source",
+          "sha256": "6445bd5afb955b8d9cb1dd612f9608ed936f8c47a18f8aeac0a3bff890180969",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-connection-probe-replay-v0.1.0/sql-connection-probe-replay-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-connection-probe-replay-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-connection-probe-replay-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-connection-probe-replay-v0.1.0/VALIDATION.json"
+        }
+      },
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
@@ -14330,15 +14343,15 @@
   "overview": {
     "tools": 385,
     "systems": 19,
-    "standalone_releases": 225,
+    "standalone_releases": 226,
     "individual_wheels": 81,
-    "entries_with_downloads": 383,
+    "entries_with_downloads": 384,
     "recent_releases": [
+      "sql-connection-probe-replay",
       "sql-capture-worker-recovery-replay",
       "sql-bigint-capture-archive-verifier",
       "sql-capture-batch-verdict-reporter",
-      "sql-row-capture-replay",
-      "sql-product-option-validator"
+      "sql-row-capture-replay"
     ]
   },
   "pending_packaging": [
