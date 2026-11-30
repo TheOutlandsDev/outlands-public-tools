@@ -73,6 +73,21 @@ WORKFLOWS = {
             'results_committed': False,
         },
     },
+    'configuration-review-wheels-v1.0.0': {
+        'directory': 'configuration-review',
+        'script': 'exercise.py',
+        'expected': {
+            'status': 'PASS',
+            'effective_fields': 3,
+            'shared_contract_pins': 'matched',
+            'pair_states': ['supported', 'unsupported', 'unlisted'],
+            'migration': ['short reviewed', 'no-op passed', 'gap/cycle withheld'],
+            'adapter_bytes_verified': False,
+            'settings_values_validated': False,
+            'migration_executed': False,
+            'configuration_changed': False,
+        },
+    },
 }
 
 
