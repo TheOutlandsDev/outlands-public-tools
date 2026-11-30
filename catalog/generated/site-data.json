@@ -14263,7 +14263,20 @@
       "summary": "Verify a saved SQL discovery scope and recompute the selected comparison verdict from its counts and flags.",
       "family": "data-ai",
       "released": false,
-      "standalone_release": null,
+      "standalone_release": {
+        "version": "0.1.0",
+        "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-discovery-verdict-verifier-v0.1.0",
+        "download": {
+          "tag": "sql-discovery-verdict-verifier-v0.1.0",
+          "filename": "sql-discovery-verdict-verifier-0.1.0.zip",
+          "kind": "source",
+          "sha256": "dd50968925d74c44f3bcf14b0bef25e898fdbf43d08da862f503cdd7dfa95605",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-discovery-verdict-verifier-v0.1.0/sql-discovery-verdict-verifier-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-discovery-verdict-verifier-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-discovery-verdict-verifier-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-discovery-verdict-verifier-v0.1.0/VALIDATION.json"
+        }
+      },
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
@@ -14400,15 +14413,15 @@
   "overview": {
     "tools": 387,
     "systems": 19,
-    "standalone_releases": 227,
+    "standalone_releases": 228,
     "individual_wheels": 81,
-    "entries_with_downloads": 385,
+    "entries_with_downloads": 386,
     "recent_releases": [
+      "sql-discovery-verdict-verifier",
       "sql-dual-capture-comparison-replay",
       "sql-connection-probe-replay",
       "sql-capture-worker-recovery-replay",
-      "sql-bigint-capture-archive-verifier",
-      "sql-capture-batch-verdict-reporter"
+      "sql-bigint-capture-archive-verifier"
     ]
   },
   "pending_packaging": [
