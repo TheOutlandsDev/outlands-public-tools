@@ -96,7 +96,7 @@ report does not authorize import, replay, checkpoint advancement or publication.
 ## Build and qualification
 
 Supply Python 3.12/3.13, setuptools 80.9.0 and wheel 0.45.1. Create an empty absolute
-output directory outside the repository, then run
+output directory outside the repository. From the [v1.0.0 release source](https://github.com/TheOutlandsDev/outlands-public-tools/tree/50b33f2bdf7ec5a8b6f75404d860df1bfb14ee71), run
 `python -B integrations/ingestion-control/build_wheels.py --output DIRECTORY` and
 `python -B integrations/ingestion-control/verify_wheels.py --wheels DIRECTORY`.
 The builder verifies exact public source manifests and isolates package imports.
