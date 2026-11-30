@@ -74,6 +74,78 @@
       },
       "effects": "The demo prints whether bundled fictional attempts agree with their declared plan. It uses saved records entirely offline."
     },
+    "relational-schema-diff": {
+      "tag": "relational-review-wheels-v1.0.0",
+      "workflow_guide": "integrations/relational-review/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-relational-schema-diff",
+      "interface": {
+        "cli": "outlands-relational-schema-diff",
+        "python_api": "outlands_relational_schema_diff.schema_diff.compare(raw_json_bytes)",
+        "input": "outlands-relational-schema-diff-v1 JSON",
+        "output": "outlands-relational-schema-diff-review-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_relational_schema_diff.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-relational-schema-diff-review-v1", "changes": [], "sql_executed": false}}
+      },
+      "effects": "The demo compares bundled fictional table declarations and prints JSON. It makes no database or file changes."
+    },
+    "key-reference-checker": {
+      "tag": "relational-review-wheels-v1.0.0",
+      "workflow_guide": "integrations/relational-review/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-key-reference-checker",
+      "interface": {
+        "cli": "outlands-key-reference-checker",
+        "python_api": "outlands_key_reference_checker.keys.check(raw_json_bytes)",
+        "input": "outlands-key-reference-check-v1 JSON",
+        "output": "outlands-key-reference-review-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_key_reference_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-key-reference-review-v1", "sql_executed": false}}
+      },
+      "effects": "The demo checks primary keys and references in bundled fictional rows and prints JSON. It leaves the records untouched."
+    },
+    "join-cardinality-analyzer": {
+      "tag": "relational-review-wheels-v1.0.0",
+      "workflow_guide": "integrations/relational-review/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-join-cardinality-analyzer",
+      "interface": {
+        "cli": "outlands-join-cardinality-analyzer",
+        "python_api": "outlands_join_cardinality_analyzer.joins.analyze(raw_json_bytes)",
+        "input": "outlands-join-cardinality-v1 JSON",
+        "output": "outlands-join-cardinality-review-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_join_cardinality_analyzer.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-join-cardinality-review-v1", "sql_executed": false}}
+      },
+      "effects": "The demo counts join matches and unmatched rows from a bundled fictional fixture, then prints JSON. It creates no joined records."
+    },
+    "query-result-contract-checker": {
+      "tag": "relational-review-wheels-v1.0.0",
+      "workflow_guide": "integrations/relational-review/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-query-result-contract-checker",
+      "interface": {
+        "cli": "outlands-query-result-contract-checker",
+        "python_api": "outlands_query_result_contract_checker.results.check(raw_json_bytes)",
+        "input": "outlands-query-result-contract-v1 JSON",
+        "output": "outlands-query-result-contract-review-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_query_result_contract_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-query-result-contract-review-v1", "sql_executed": false}}
+      },
+      "effects": "The demo checks a saved fictional result against its declared shape, input hashes and completeness policy. It prints JSON without executing SQL."
+    },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",
       "runtime": "Python >=3.12.7,<3.16",

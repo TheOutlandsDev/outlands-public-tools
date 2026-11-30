@@ -6,6 +6,9 @@ and [machine-readable component guide](components.json). Each independent MIT
 wheel provides a CLI, embedded fictional demo and actual documented Python API.
 Supply Python 3.12 or 3.13; runtime code uses only the standard library.
 
+Use the [project quickstart](PROJECT-QUICKSTART.md) for a pinned install and a
+saved-inventory example with a passing result and a truncation review case.
+
 | Tool | When to use it | Fictional input and expected output | What the result establishes |
 | --- | --- | --- | --- |
 | [Relational Schema Diff](../../tools/relational-schema-diff/README.md) | Explain selected table/column/key declaration changes. | Identical schemas PASS; one label changing to nullable returns REVIEW_REQUIRED with that change retained. | Descriptive differences between valid declarations. |

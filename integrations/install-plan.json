@@ -2739,7 +2739,66 @@
         "sql-report-workbench"
       ],
       "relationship_status": "documented_use_case_only",
-      "source_guide": "tools/relational-schema-diff/README.md"
+      "source_guide": "tools/relational-schema-diff/README.md",
+      "project_quickstart": {
+        "tag": "relational-review-wheels-v1.0.0",
+        "workflow_guide": "integrations/relational-review/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-relational-schema-diff",
+        "interface": {
+          "cli": "outlands-relational-schema-diff",
+          "python_api": "outlands_relational_schema_diff.schema_diff.compare(raw_json_bytes)",
+          "input": "outlands-relational-schema-diff-v1 JSON",
+          "output": "outlands-relational-schema-diff-review-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_relational_schema_diff.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-relational-schema-diff-review-v1",
+              "changes": [],
+              "sql_executed": false
+            }
+          }
+        },
+        "effects": "The demo compares bundled fictional table declarations and prints JSON. It makes no database or file changes.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_relational_schema_diff-1.0.0-py3-none-any.whl",
+          "sha256": "e788e57e862f95ffd05c6b4026df5cd39f645f5406f67b6daee31a32c7a0e0cb",
+          "tag": "relational-review-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/relational-review-wheels-v1.0.0/outlands_relational_schema_diff-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/relational-review-wheels-v1.0.0/integrations/relational-review/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/relational-review-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/relational-review-wheels-v1.0.0/tools/relational-schema-diff/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-relational-schema-diff @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/relational-review-wheels-v1.0.0/outlands_relational_schema_diff-1.0.0-py3-none-any.whl --hash=sha256:e788e57e862f95ffd05c6b4026df5cd39f645f5406f67b6daee31a32c7a0e0cb",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/relational-review/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "key-reference-checker",
@@ -2775,7 +2834,65 @@
         "sql-report-workbench"
       ],
       "relationship_status": "documented_use_case_only",
-      "source_guide": "tools/key-reference-checker/README.md"
+      "source_guide": "tools/key-reference-checker/README.md",
+      "project_quickstart": {
+        "tag": "relational-review-wheels-v1.0.0",
+        "workflow_guide": "integrations/relational-review/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-key-reference-checker",
+        "interface": {
+          "cli": "outlands-key-reference-checker",
+          "python_api": "outlands_key_reference_checker.keys.check(raw_json_bytes)",
+          "input": "outlands-key-reference-check-v1 JSON",
+          "output": "outlands-key-reference-review-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_key_reference_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-key-reference-review-v1",
+              "sql_executed": false
+            }
+          }
+        },
+        "effects": "The demo checks primary keys and references in bundled fictional rows and prints JSON. It leaves the records untouched.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_key_reference_checker-1.0.0-py3-none-any.whl",
+          "sha256": "62f42899010bcc9b97a0b8c2170f9cff6e30b642e8f75d14925bf18887f73a93",
+          "tag": "relational-review-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/relational-review-wheels-v1.0.0/outlands_key_reference_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/relational-review-wheels-v1.0.0/integrations/relational-review/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/relational-review-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/relational-review-wheels-v1.0.0/tools/key-reference-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-key-reference-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/relational-review-wheels-v1.0.0/outlands_key_reference_checker-1.0.0-py3-none-any.whl --hash=sha256:62f42899010bcc9b97a0b8c2170f9cff6e30b642e8f75d14925bf18887f73a93",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/relational-review/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "join-cardinality-analyzer",
@@ -2811,7 +2928,65 @@
         "sql-report-workbench"
       ],
       "relationship_status": "documented_use_case_only",
-      "source_guide": "tools/join-cardinality-analyzer/README.md"
+      "source_guide": "tools/join-cardinality-analyzer/README.md",
+      "project_quickstart": {
+        "tag": "relational-review-wheels-v1.0.0",
+        "workflow_guide": "integrations/relational-review/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-join-cardinality-analyzer",
+        "interface": {
+          "cli": "outlands-join-cardinality-analyzer",
+          "python_api": "outlands_join_cardinality_analyzer.joins.analyze(raw_json_bytes)",
+          "input": "outlands-join-cardinality-v1 JSON",
+          "output": "outlands-join-cardinality-review-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_join_cardinality_analyzer.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-join-cardinality-review-v1",
+              "sql_executed": false
+            }
+          }
+        },
+        "effects": "The demo counts join matches and unmatched rows from a bundled fictional fixture, then prints JSON. It creates no joined records.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_join_cardinality_analyzer-1.0.0-py3-none-any.whl",
+          "sha256": "d719a9c9607eb3ad9bcdee7fd1670a46982b11f6b6cd9720766d3467ebe5485c",
+          "tag": "relational-review-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/relational-review-wheels-v1.0.0/outlands_join_cardinality_analyzer-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/relational-review-wheels-v1.0.0/integrations/relational-review/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/relational-review-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/relational-review-wheels-v1.0.0/tools/join-cardinality-analyzer/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-join-cardinality-analyzer @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/relational-review-wheels-v1.0.0/outlands_join_cardinality_analyzer-1.0.0-py3-none-any.whl --hash=sha256:d719a9c9607eb3ad9bcdee7fd1670a46982b11f6b6cd9720766d3467ebe5485c",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/relational-review/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "query-result-contract-checker",
@@ -2847,7 +3022,65 @@
         "sql-report-workbench"
       ],
       "relationship_status": "documented_use_case_only",
-      "source_guide": "tools/query-result-contract-checker/README.md"
+      "source_guide": "tools/query-result-contract-checker/README.md",
+      "project_quickstart": {
+        "tag": "relational-review-wheels-v1.0.0",
+        "workflow_guide": "integrations/relational-review/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-query-result-contract-checker",
+        "interface": {
+          "cli": "outlands-query-result-contract-checker",
+          "python_api": "outlands_query_result_contract_checker.results.check(raw_json_bytes)",
+          "input": "outlands-query-result-contract-v1 JSON",
+          "output": "outlands-query-result-contract-review-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_query_result_contract_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-query-result-contract-review-v1",
+              "sql_executed": false
+            }
+          }
+        },
+        "effects": "The demo checks a saved fictional result against its declared shape, input hashes and completeness policy. It prints JSON without executing SQL.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_query_result_contract_checker-1.0.0-py3-none-any.whl",
+          "sha256": "7d44b0a7e91f99dfac4aaee45d036d8fb202e65ef1d840765e11bdae8ba36c63",
+          "tag": "relational-review-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/relational-review-wheels-v1.0.0/outlands_query_result_contract_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/relational-review-wheels-v1.0.0/integrations/relational-review/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/relational-review-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/relational-review-wheels-v1.0.0/tools/query-result-contract-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-query-result-contract-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/relational-review-wheels-v1.0.0/outlands_query_result_contract_checker-1.0.0-py3-none-any.whl --hash=sha256:7d44b0a7e91f99dfac4aaee45d036d8fb202e65ef1d840765e11bdae8ba36c63",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/relational-review/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "time-series-grid-checker",
