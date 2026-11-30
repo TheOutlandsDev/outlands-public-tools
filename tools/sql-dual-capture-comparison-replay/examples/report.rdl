@@ -1,0 +1,4 @@
+<Report><DataSets><DataSet Name="DataSet1"><Query><CommandText>SELECT OwnerRole, PlanName, Contact, ModifiedOn, ActivityName, Description, Resource, Reference, ScheduleType
+FROM FictionalActivities
+WHERE ModifiedOn &gt;= @StartDate AND ModifiedOn &lt; @EndDate;
+</CommandText></Query></DataSet></DataSets></Report>
