@@ -8023,6 +8023,20 @@
         "tools/sql-discovery-verdict-verifier/SETUP.md"
       ],
       "validation": "tools/sql-discovery-verdict-verifier/README.md"
+    },
+    {
+      "id": "sql-discovery-capture-replay",
+      "path": "tools/sql-discovery-capture-replay",
+      "title": "Offline SQL Discovery Capture Replay",
+      "purpose": "Archive a fictional SQL timestamp sample before selecting and comparing one day, preserving completed evidence on failure.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2. Standard library runtime. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/sql-discovery-capture-replay/SETUP.md"
+      ],
+      "validation": "tools/sql-discovery-capture-replay/README.md"
     }
   ],
   "projects": [
