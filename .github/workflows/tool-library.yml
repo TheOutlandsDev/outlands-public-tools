@@ -8,6 +8,8 @@ on:
       - 'tools/*/README.md'
       - 'systems/*/README.md'
       - 'integrations/**/release.json'
+      - 'tools/sql-discovery-capture-replay/PYTHON-LOCK.json'
+      - 'tools/sql-discovery-capture-replay/packaging/prepare_python.py'
       - 'LICENSE'
       - '.github/workflows/tool-library.yml'
   pull_request:
@@ -16,6 +18,8 @@ on:
       - 'tools/*/README.md'
       - 'systems/*/README.md'
       - 'integrations/**/release.json'
+      - 'tools/sql-discovery-capture-replay/PYTHON-LOCK.json'
+      - 'tools/sql-discovery-capture-replay/packaging/prepare_python.py'
       - 'LICENSE'
       - '.github/workflows/tool-library.yml'
   workflow_dispatch:
@@ -55,6 +59,7 @@ jobs:
 
   project-quickstarts:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
@@ -63,10 +68,21 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
-          python-version: '3.12.16'
-      - run: python -B -W error catalog/smoke_project_quickstarts.py
+          python-version: '3.15.2'
+      - name: Prepare hash-pinned Python 3.12.16
+        run: >-
+          python -I -B tools/sql-discovery-capture-replay/packaging/prepare_python.py
+          --version 3.12.16 --out "${{ runner.temp }}/project-quickstart-python"
+          --report "${{ runner.temp }}/project-quickstart-python.json" --github-env
+      - name: Run the published project examples
+        shell: python
+        run: |
+          import os
+          import subprocess
+          subprocess.run([os.environ['OUTLANDS_SQL_DISCOVERY_CAPTURE_PYTHON'], '-B', '-W', 'error',
+                          'catalog/smoke_project_quickstarts.py'], check=True)
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
