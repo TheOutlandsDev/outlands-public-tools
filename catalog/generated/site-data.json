@@ -14246,6 +14246,28 @@
       "wheel_package": null,
       "install_bundle": null,
       "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/sql-dual-capture-comparison-replay/README.md"
+    },
+    {
+      "id": "sql-discovery-verdict-verifier",
+      "path": "tools/sql-discovery-verdict-verifier",
+      "title": "Offline SQL Discovery Verdict Verifier",
+      "purpose": "Verify a saved SQL discovery scope and recompute the selected comparison verdict from its counts and flags.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2. Standard library runtime. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/sql-discovery-verdict-verifier/SETUP.md"
+      ],
+      "validation": "tools/sql-discovery-verdict-verifier/README.md",
+      "summary": "Verify a saved SQL discovery scope and recompute the selected comparison verdict from its counts and flags.",
+      "family": "data-ai",
+      "released": false,
+      "standalone_release": null,
+      "source_bundle": null,
+      "wheel_package": null,
+      "install_bundle": null,
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/sql-discovery-verdict-verifier/README.md"
     }
   ],
   "projects": [
@@ -14376,7 +14398,7 @@
     }
   ],
   "overview": {
-    "tools": 386,
+    "tools": 387,
     "systems": 19,
     "standalone_releases": 227,
     "individual_wheels": 81,
@@ -14667,6 +14689,7 @@
     "tools/sql-bigint-capture-archive-verifier",
     "tools/sql-capture-worker-recovery-replay",
     "tools/sql-connection-probe-replay",
-    "tools/sql-dual-capture-comparison-replay"
+    "tools/sql-dual-capture-comparison-replay",
+    "tools/sql-discovery-verdict-verifier"
   ]
 }

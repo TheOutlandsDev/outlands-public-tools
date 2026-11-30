@@ -8003,6 +8003,20 @@
         "tools/sql-dual-capture-comparison-replay/SETUP.md"
       ],
       "validation": "tools/sql-dual-capture-comparison-replay/README.md"
+    },
+    {
+      "id": "sql-discovery-verdict-verifier",
+      "path": "tools/sql-discovery-verdict-verifier",
+      "title": "Offline SQL Discovery Verdict Verifier",
+      "purpose": "Verify a saved SQL discovery scope and recompute the selected comparison verdict from its counts and flags.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2. Standard library runtime. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/sql-discovery-verdict-verifier/SETUP.md"
+      ],
+      "validation": "tools/sql-discovery-verdict-verifier/README.md"
     }
   ],
   "projects": [

@@ -35,28 +35,47 @@ jobs:
       - run: python -B -W error -m unittest discover -s catalog/tests -v
       - run: python -B packages/build.py --output "${{ runner.temp }}/toolkit-output"
       - run: python -B packages/release_check.py --output "${{ runner.temp }}/toolkit-output"
-      - name: Use the primary Ubuntu archive for runner dependencies
+      - name: Select a reachable Ubuntu archive for runner dependencies
         if: runner.os == 'Linux'
         shell: bash
         run: |
-          sudo python3 - <<'PY'
+          set -euo pipefail
+          primary=https://archive.ubuntu.com/ubuntu
+          fallback=https://azure.archive.ubuntu.com/ubuntu
+          reachable() {
+            for suite in noble noble-updates noble-backports noble-security; do
+              curl --fail --silent --show-error --connect-timeout 5 --max-time 10 \
+                --output /dev/null "$1/dists/$suite/InRelease" || return 1
+            done
+          }
+          archive=$primary
+          if ! reachable "$archive"; then
+            archive=$fallback
+            reachable "$archive"
+          fi
+          sudo python3 - "$archive" <<'PY'
           from pathlib import Path
+          import sys
+
+          archive = sys.argv[1].encode('ascii')
+          assert archive in (b'https://archive.ubuntu.com/ubuntu', b'https://azure.archive.ubuntu.com/ubuntu')
           source = Path('/etc/apt/sources.list.d/ubuntu.sources')
           before = source.read_bytes()
           assert b'Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg' in before
           lines = before.splitlines(keepends=True)
           after = b''.join(
-              line.replace(b'http://azure.archive.ubuntu.com/ubuntu', b'https://archive.ubuntu.com/ubuntu')
-                  .replace(b'https://azure.archive.ubuntu.com/ubuntu', b'https://archive.ubuntu.com/ubuntu')
-                  .replace(b'mirror+file:/etc/apt/apt-mirrors.txt', b'https://archive.ubuntu.com/ubuntu')
+              line.replace(b'http://azure.archive.ubuntu.com/ubuntu', archive)
+                  .replace(b'https://azure.archive.ubuntu.com/ubuntu', archive)
+                  .replace(b'http://archive.ubuntu.com/ubuntu', archive)
+                  .replace(b'https://archive.ubuntu.com/ubuntu', archive)
+                  .replace(b'mirror+file:/etc/apt/apt-mirrors.txt', archive)
               if line.startswith(b'URIs:') else line for line in lines)
           assert [line for line in after.splitlines() if not line.startswith(b'URIs:')] == [
               line for line in before.splitlines() if not line.startswith(b'URIs:')]
-          assert any(line.startswith(b'URIs:') and b'https://archive.ubuntu.com/ubuntu' in line
-                     for line in after.splitlines())
+          assert any(line.startswith(b'URIs:') and archive in line for line in after.splitlines())
           if after != before:
               source.write_bytes(after)
-          print('Ubuntu archive URI checked; suites, components and signing keys preserved.')
+          print(f'Using {sys.argv[1]} with the existing suites, components and signing keys.')
           PY
       - name: Install separately pinned browser qualification tools
         run: |

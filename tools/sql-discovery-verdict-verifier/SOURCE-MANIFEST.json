@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 35,
+      "sha256": "00420cdb4388920d750efcc59f8f5106cc24b41d75e90a1fb094b45270c27bf5"
+    },
+    {
+      "path": "examples/contract.json",
+      "bytes": 195,
+      "sha256": "a4715884142e8aa9df5471ba414e1d3405fb3090920443be95a61120a0d8f090"
+    },
+    {
+      "path": "examples/matched.json",
+      "bytes": 862,
+      "sha256": "26db1f8381ec7f616a434e4eeab59d1aa8a563e08a3f07a01974c5234488e069"
+    },
+    {
+      "path": "examples/no-candidate.json",
+      "bytes": 272,
+      "sha256": "770dd7d3d5dae21d2bc809be3cfe6c9bcf3f269ae7156ef593ff2c810187766d"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1071,
+      "sha256": "59e2d0804192a0babd2b1ea9b00162bf12a8400f940717c0ecbbc186d6511614"
+    },
+    {
+      "path": "packaging/build.py",
+      "bytes": 2912,
+      "sha256": "1a8f729b5e77d7473bcd8963b45c71d6d677f9f19d9a9727941e095a05f25a8e"
+    },
+    {
+      "path": "packaging/prepare_python.py",
+      "bytes": 5558,
+      "sha256": "e9cd189a5c8c82fdbda506c2610903f642235090b7c852df411d6cc20940f11d"
+    },
+    {
+      "path": "packaging/prepare_wheels.py",
+      "bytes": 3453,
+      "sha256": "7794d43c087ccd4ff159747b86733f7d8ebf8a43ef3f1da5b8da902945092803"
+    },
+    {
+      "path": "packaging/qualify.py",
+      "bytes": 15987,
+      "sha256": "9139e9554680360d70a13ff7887d202c9bf7947f0acf293b89c8dfb08035dcbc"
+    },
+    {
+      "path": "PYTHON-LOCK.json",
+      "bytes": 1971,
+      "sha256": "137cbb601428066b1f064e3bdb1542168ff644fc0c226b8f40c53b2d0701c095"
+    },
+    {
+      "path": "README.md",
+      "bytes": 326,
+      "sha256": "058ccb9788d6d83302fe841860e4b8ef386a920b7891a22a5b7aad98a3934f4e"
+    },
+    {
+      "path": "requirements-test.txt",
+      "bytes": 594,
+      "sha256": "a02dff6612c564af9d96765f8076fac1ee704857836a4852a9ed8419f299ba3e"
+    },
+    {
+      "path": "SETUP.md",
+      "bytes": 1833,
+      "sha256": "49d3f62111c70abec674fca520edadec8189af8ca5fb40388dd94cd1d6163ba5"
+    },
+    {
+      "path": "source_check.py",
+      "bytes": 854,
+      "sha256": "99466a38718435c0b236b1fb405bef6f49295ee9724fa4efe87a577cc47a67b0"
+    },
+    {
+      "path": "sql_discovery_verdict.py",
+      "bytes": 11911,
+      "sha256": "2ef12ac9875641508518cdd0d4d29e236b6f0cadc39f9a1b8b041cec76055694"
+    },
+    {
+      "path": "tests/test_discovery_summary.py",
+      "bytes": 2395,
+      "sha256": "6c25492e6912bb74e41ddd9fd79e0fe31c8fc5cdb0622c0996f2bccbaa504778"
+    },
+    {
+      "path": "VERSION",
+      "bytes": 6,
+      "sha256": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67"
+    },
+    {
+      "path": "WHEEL-LOCK.json",
+      "bytes": 2637,
+      "sha256": "917c8e31edc9931ef3b033d997425c20c9593754d261eb246b93eb994eb6f558"
+    }
+  ]
+}
