@@ -7491,7 +7491,65 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/work-item-contract-checker/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/work-item-contract-checker/README.md",
+      "project_quickstart": {
+        "tag": "worker-queue-wheels-v1.0.0",
+        "workflow_guide": "integrations/worker-queue/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-work-item-contract-checker",
+        "interface": {
+          "cli": "outlands-work-item-contract-checker",
+          "python_api": "outlands_work_item_contract_checker.items.check(raw_json_bytes)",
+          "input": "outlands-work-items-v1 JSON",
+          "output": "outlands-work-items-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_work_item_contract_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-work-items-report-v1",
+              "execution_authorized": false
+            }
+          }
+        },
+        "effects": "The demo checks a bundled job declaration against its handler and required metadata names. It prints JSON without opening a payload.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_work_item_contract_checker-1.0.0-py3-none-any.whl",
+          "sha256": "9b5396f3208ddc763f74a7bb52cac6239d8156365e46861a5b6522a4c473e5a2",
+          "tag": "worker-queue-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/worker-queue-wheels-v1.0.0/outlands_work_item_contract_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/worker-queue-wheels-v1.0.0/integrations/worker-queue/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/worker-queue-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/worker-queue-wheels-v1.0.0/tools/work-item-contract-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-work-item-contract-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/worker-queue-wheels-v1.0.0/outlands_work_item_contract_checker-1.0.0-py3-none-any.whl --hash=sha256:9b5396f3208ddc763f74a7bb52cac6239d8156365e46861a5b6522a4c473e5a2",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/worker-queue/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "worker-lease-history-checker",
@@ -7528,7 +7586,65 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/worker-lease-history-checker/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/worker-lease-history-checker/README.md",
+      "project_quickstart": {
+        "tag": "worker-queue-wheels-v1.0.0",
+        "workflow_guide": "integrations/worker-queue/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-worker-lease-history-checker",
+        "interface": {
+          "cli": "outlands-worker-lease-history-checker",
+          "python_api": "outlands_worker_lease_history_checker.leases.check(raw_json_bytes)",
+          "input": "outlands-worker-leases-v1 JSON",
+          "output": "outlands-worker-leases-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_worker_lease_history_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-worker-leases-report-v1",
+              "execution_authorized": false
+            }
+          }
+        },
+        "effects": "The demo reviews bundled lease events at a supplied ordinal. It prints who the records say held the lease without contacting a worker.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_worker_lease_history_checker-1.0.0-py3-none-any.whl",
+          "sha256": "09b36c0a92c36312ded6516affcda929e240188fb969a6eed69a807e6a13376c",
+          "tag": "worker-queue-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/worker-queue-wheels-v1.0.0/outlands_worker_lease_history_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/worker-queue-wheels-v1.0.0/integrations/worker-queue/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/worker-queue-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/worker-queue-wheels-v1.0.0/tools/worker-lease-history-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-worker-lease-history-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/worker-queue-wheels-v1.0.0/outlands_worker_lease_history_checker-1.0.0-py3-none-any.whl --hash=sha256:09b36c0a92c36312ded6516affcda929e240188fb969a6eed69a807e6a13376c",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/worker-queue/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "queue-acknowledgement-reconciler",
@@ -7565,7 +7681,65 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/queue-acknowledgement-reconciler/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/queue-acknowledgement-reconciler/README.md",
+      "project_quickstart": {
+        "tag": "worker-queue-wheels-v1.0.0",
+        "workflow_guide": "integrations/worker-queue/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-queue-acknowledgement-reconciler",
+        "interface": {
+          "cli": "outlands-queue-acknowledgement-reconciler",
+          "python_api": "outlands_queue_acknowledgement_reconciler.acks.check(raw_json_bytes)",
+          "input": "outlands-queue-acknowledgements-v1 JSON",
+          "output": "outlands-queue-acknowledgements-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_queue_acknowledgement_reconciler.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-queue-acknowledgements-report-v1",
+              "execution_authorized": false
+            }
+          }
+        },
+        "effects": "The demo checks bundled deliveries and acknowledgement claims against declared lease history. It prints JSON without contacting a broker.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_queue_acknowledgement_reconciler-1.0.0-py3-none-any.whl",
+          "sha256": "fda3773467ae3fc2f36e5e5548e3ec0cc38ff8f15d4996bf7b0026fb3d508a3e",
+          "tag": "worker-queue-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/worker-queue-wheels-v1.0.0/outlands_queue_acknowledgement_reconciler-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/worker-queue-wheels-v1.0.0/integrations/worker-queue/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/worker-queue-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/worker-queue-wheels-v1.0.0/tools/queue-acknowledgement-reconciler/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-queue-acknowledgement-reconciler @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/worker-queue-wheels-v1.0.0/outlands_queue_acknowledgement_reconciler-1.0.0-py3-none-any.whl --hash=sha256:fda3773467ae3fc2f36e5e5548e3ec0cc38ff8f15d4996bf7b0026fb3d508a3e",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/worker-queue/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "worker-result-commit-checker",
@@ -7602,7 +7776,65 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/worker-result-commit-checker/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/worker-result-commit-checker/README.md",
+      "project_quickstart": {
+        "tag": "worker-queue-wheels-v1.0.0",
+        "workflow_guide": "integrations/worker-queue/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-worker-result-commit-checker",
+        "interface": {
+          "cli": "outlands-worker-result-commit-checker",
+          "python_api": "outlands_worker_result_commit_checker.commits.check(raw_json_bytes)",
+          "input": "outlands-worker-result-commits-v1 JSON",
+          "output": "outlands-worker-result-commits-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_worker_result_commit_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-worker-result-commits-report-v1",
+              "execution_authorized": false
+            }
+          }
+        },
+        "effects": "The demo checks bundled result and commit declarations against a lease history. It reads no artifact bytes and writes no results.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_worker_result_commit_checker-1.0.0-py3-none-any.whl",
+          "sha256": "724c622d0b17f034863815ef613da5e0bc4ee4665a85621440a5c90cee8db727",
+          "tag": "worker-queue-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/worker-queue-wheels-v1.0.0/outlands_worker_result_commit_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/worker-queue-wheels-v1.0.0/integrations/worker-queue/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/worker-queue-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/worker-queue-wheels-v1.0.0/tools/worker-result-commit-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-worker-result-commit-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/worker-queue-wheels-v1.0.0/outlands_worker_result_commit_checker-1.0.0-py3-none-any.whl --hash=sha256:724c622d0b17f034863815ef613da5e0bc4ee4665a85621440a5c90cee8db727",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/worker-queue/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "role-permission-contract-checker",
