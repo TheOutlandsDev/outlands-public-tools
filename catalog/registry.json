@@ -7983,6 +7983,20 @@
         "tools/sql-connection-probe-replay/SETUP.md"
       ],
       "validation": "tools/sql-connection-probe-replay/README.md"
+    },
+    {
+      "id": "sql-dual-capture-comparison-replay",
+      "path": "tools/sql-dual-capture-comparison-replay",
+      "title": "Offline SQL Dual Capture Comparison Replay",
+      "purpose": "Replay two fictional SQL captures and archive both CSVs and NULL maps before comparing typed row counts and values.",
+      "kind": "tool",
+      "group": "data-ai",
+      "package": "data-ai",
+      "requirements": "Python 3.12.16 or 3.15.2. Standard library runtime. Windows and Ubuntu x64 qualification.",
+      "examples": [
+        "tools/sql-dual-capture-comparison-replay/SETUP.md"
+      ],
+      "validation": "tools/sql-dual-capture-comparison-replay/README.md"
     }
   ],
   "projects": [
