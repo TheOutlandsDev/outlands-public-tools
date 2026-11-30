@@ -42,6 +42,8 @@ def generate():
     projection = json.loads((ROOT / 'catalog/generated/site-data.json').read_text(encoding='utf-8'))
     standalone_releases = {c['id']: c['standalone_release'] for c in projection['tools']
                            if c.get('standalone_release')}
+    quickstarts = {c['id']: c['project_quickstart'] for c in projection['tools']
+                   if 'project_quickstart' in c}
     components = [c for c in registry['components'] if c['kind'] == 'tool']
     source_bundles = {tool: bundle for bundle in registry['source_bundles'] for tool in bundle['tools']}
     wheels = {tool['id']: (collection, tool) for collection in registry.get('installable_collections', [])
@@ -93,6 +95,8 @@ def generate():
             'relationship_status': 'documented_use_case_only' if tool in related else 'needs_mapping',
             'source_guide': c['path'] + '/README.md',
         })
+        if tool in quickstarts:
+            records[-1]['project_quickstart'] = quickstarts[tool]
     if len(records) != len({r['id'] for r in records}) or len(records) != len(components):
         raise ValueError('TOOL_COVERAGE_DRIFT')
     if any(not (ROOT / r['example_guide']).is_file() or not (ROOT / r['result_meaning_guide']).is_file()

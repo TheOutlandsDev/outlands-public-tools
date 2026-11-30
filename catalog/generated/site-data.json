@@ -1325,7 +1325,68 @@
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/75c65911953af8eb4319f734471dddc9ca256ccd/tools/safe-file-mover/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/75c65911953af8eb4319f734471dddc9ca256ccd/tools/safe-file-mover/README.md",
+      "project_quickstart": {
+        "tag": "safe-file-mover-v0.2.1",
+        "runtime": "Python >=3.12.7,<3.16",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "safe-file-mover",
+        "interface": {
+          "cli": "safe-move",
+          "input": "Source path and destination directory",
+          "output": "Plain-text preview with file counts and warnings"
+        },
+        "example": {
+          "prepare_argv": [
+            "python",
+            "-c",
+            "from pathlib import Path; root = Path('mover-demo'); root.mkdir(); (root / 'destination').mkdir(); (root / 'fictional.txt').write_text('Fictional sample', encoding='utf-8')"
+          ],
+          "argv": [
+            "python",
+            "-m",
+            "safe_file_mover",
+            "--state-dir",
+            "mover-demo/state",
+            "plan",
+            "mover-demo/fictional.txt",
+            "mover-demo/destination"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_contains": "No files or journal records were changed."
+          }
+        },
+        "effects": "Preparation creates a disposable local fixture. The plan reads and hashes it without moving files or writing a journal. Separate move, restore and purge commands change files.",
+        "asset": {
+          "tag": "safe-file-mover-v0.2.1",
+          "filename": "safe_file_mover-0.2.1-py3-none-any.whl",
+          "kind": "wheel",
+          "sha256": "795a4a27cfe6c6a72a4ec036878b113ea6a5969a6a3bbe80270332573b1ec1cd",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/safe-file-mover-v0.2.1/safe_file_mover-0.2.1-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/safe-file-mover-v0.2.1/USAGE.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/safe-file-mover-v0.2.1/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/safe-file-mover-v0.2.1/VALIDATION.json",
+          "version": "0.2.1"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "safe-file-mover @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/safe-file-mover-v0.2.1/safe_file_mover-0.2.1-py3-none-any.whl --hash=sha256:795a4a27cfe6c6a72a4ec036878b113ea6a5969a6a3bbe80270332573b1ec1cd",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        }
+      }
     },
     {
       "id": "backup-retention-planner",
@@ -5449,7 +5510,61 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/model-capability-checker/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/model-capability-checker/README.md",
+      "project_quickstart": {
+        "tag": "model-routing-wheels-v1.0.0",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-model-capability-checker",
+        "interface": {
+          "cli": "outlands-model-capability-checker",
+          "python_api": "outlands_model_capability_checker.models.check(raw_json_bytes)",
+          "input": "outlands-model-capability-v1 JSON",
+          "output": "outlands-model-capability-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_model_capability_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS"
+            }
+          }
+        },
+        "effects": "The demo reads a fictional fixture embedded in the wheel and prints JSON. It makes no file changes or network calls.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_model_capability_checker-1.0.0-py3-none-any.whl",
+          "sha256": "db294d509018dfb209c57d8fd55be2d7ea0a4621ba8594a0e245450cd2af71d7",
+          "tag": "model-routing-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/model-routing-wheels-v1.0.0/outlands_model_capability_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/model-routing-wheels-v1.0.0/integrations/model-routing/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/model-routing-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/model-routing-wheels-v1.0.0/tools/model-capability-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-model-capability-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/model-routing-wheels-v1.0.0/outlands_model_capability_checker-1.0.0-py3-none-any.whl --hash=sha256:db294d509018dfb209c57d8fd55be2d7ea0a4621ba8594a0e245450cd2af71d7",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        }
+      }
     },
     {
       "id": "request-routing-checker",
@@ -14315,7 +14430,53 @@
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/sql-discovery-capture-replay/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/sql-discovery-capture-replay/README.md",
+      "project_quickstart": {
+        "tag": "sql-discovery-capture-replay-v0.1.0",
+        "runtime": "Python 3.12.16 or 3.15.2",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "cli": "sql_discovery_capture_replay.py",
+          "input": "Fictional scenario name and a new output directory",
+          "output": "JSON on stdout and CSV/JSON evidence in the output directory"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "sql_discovery_capture_replay.py",
+            "matched",
+            "--output-dir",
+            "matched-evidence"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "completed",
+              "comparison_status": "matched"
+            }
+          }
+        },
+        "effects": "Writes fictional evidence to a new directory. Exit 1 means the replay rejected a scenario, and exit 2 means invalid invocation or unavailable output. No database or network connection is made.",
+        "asset": {
+          "tag": "sql-discovery-capture-replay-v0.1.0",
+          "filename": "sql-discovery-capture-replay-0.1.0.zip",
+          "kind": "source",
+          "sha256": "bd2e7067432715452aa9a71ff68c985cd94a0089811db25a99205cd9a091fbc7",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-discovery-capture-replay-v0.1.0/sql-discovery-capture-replay-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-discovery-capture-replay-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-discovery-capture-replay-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-discovery-capture-replay-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "sql-discovery-capture-replay-0.1.0"
+        }
+      }
     }
   ],
   "projects": [
