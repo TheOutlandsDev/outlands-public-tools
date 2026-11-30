@@ -14298,7 +14298,20 @@
       "summary": "Archive a fictional SQL timestamp sample before selecting and comparing one day, preserving completed evidence on failure.",
       "family": "data-ai",
       "released": false,
-      "standalone_release": null,
+      "standalone_release": {
+        "version": "0.1.0",
+        "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-discovery-capture-replay-v0.1.0",
+        "download": {
+          "tag": "sql-discovery-capture-replay-v0.1.0",
+          "filename": "sql-discovery-capture-replay-0.1.0.zip",
+          "kind": "source",
+          "sha256": "bd2e7067432715452aa9a71ff68c985cd94a0089811db25a99205cd9a091fbc7",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-discovery-capture-replay-v0.1.0/sql-discovery-capture-replay-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-discovery-capture-replay-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-discovery-capture-replay-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-discovery-capture-replay-v0.1.0/VALIDATION.json"
+        }
+      },
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
@@ -14435,15 +14448,15 @@
   "overview": {
     "tools": 388,
     "systems": 19,
-    "standalone_releases": 228,
+    "standalone_releases": 229,
     "individual_wheels": 81,
-    "entries_with_downloads": 386,
+    "entries_with_downloads": 387,
     "recent_releases": [
+      "sql-discovery-capture-replay",
       "sql-discovery-verdict-verifier",
       "sql-dual-capture-comparison-replay",
       "sql-connection-probe-replay",
-      "sql-capture-worker-recovery-replay",
-      "sql-bigint-capture-archive-verifier"
+      "sql-capture-worker-recovery-replay"
     ]
   },
   "pending_packaging": [
