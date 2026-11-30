@@ -28,15 +28,15 @@ Search by task or category, download an individual tool, or build an offline ZIP
 [Plain-language terms](methodology/TERMS.md) · [Tools and their related systems](docs/TOOL-TO-SYSTEM-MAP.md) · [Machine-readable install plan](integrations/install-plan.json)
 
 <!-- CATALOG-OVERVIEW:BEGIN -->
-**388 tools and 19 application systems** in the public catalog. 386 of 407 entries have a download, including 228 standalone releases and 81 individual Python wheels.
+**388 tools and 19 application systems** in the public catalog. 387 of 407 entries have a download, including 229 standalone releases and 81 individual Python wheels.
 
 ### Recent standalone releases
 
+- [Offline SQL Discovery Capture Replay](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-discovery-capture-replay-v0.1.0)
 - [Offline SQL Discovery Verdict Verifier](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-discovery-verdict-verifier-v0.1.0)
 - [Offline SQL Dual Capture Comparison Replay](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-dual-capture-comparison-replay-v0.1.0)
 - [Offline SQL Connection Probe Replay](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-connection-probe-replay-v0.1.0)
 - [Offline SQL Capture Worker Recovery Replay](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-capture-worker-recovery-replay-v0.1.0)
-- [Offline SQL BIGINT Capture Archive Verifier](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-bigint-capture-archive-verifier-v0.1.0)
 <!-- CATALOG-OVERVIEW:END -->
 
 ## Install seventy-six reviewed Python tools

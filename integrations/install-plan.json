@@ -11771,7 +11771,22 @@
       "example_input": null,
       "example_guide": "tools/sql-discovery-capture-replay/SETUP.md",
       "result_meaning_guide": "tools/sql-discovery-capture-replay/README.md",
-      "install_options": [],
+      "install_options": [
+        {
+          "tag": "sql-discovery-capture-replay-v0.1.0",
+          "filename": "sql-discovery-capture-replay-0.1.0.zip",
+          "kind": "standalone_source_zip",
+          "sha256": "bd2e7067432715452aa9a71ff68c985cd94a0089811db25a99205cd9a091fbc7",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-discovery-capture-replay-v0.1.0/sql-discovery-capture-replay-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-discovery-capture-replay-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-discovery-capture-replay-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-discovery-capture-replay-v0.1.0/VALIDATION.json"
+        },
+        {
+          "kind": "standalone_release",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-discovery-capture-replay-v0.1.0"
+        }
+      ],
       "individual_install_status": "needs_package_review",
       "related_systems": [],
       "relationship_status": "needs_mapping",

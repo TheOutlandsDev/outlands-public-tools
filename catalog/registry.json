@@ -7,6 +7,12 @@
     "source_revision": "75c65911953af8eb4319f734471dddc9ca256ccd"
   },
   "standalone_downloads": {
+    "sql-discovery-capture-replay": {
+      "version": "0.1.0",
+      "filename": "sql-discovery-capture-replay-0.1.0.zip",
+      "sha256": "bd2e7067432715452aa9a71ff68c985cd94a0089811db25a99205cd9a091fbc7",
+      "guide": "SETUP.md"
+    },
     "sql-discovery-verdict-verifier": {
       "version": "0.1.0",
       "filename": "sql-discovery-verdict-verifier-0.1.0.zip",
