@@ -7,6 +7,12 @@
     "source_revision": "75c65911953af8eb4319f734471dddc9ca256ccd"
   },
   "standalone_downloads": {
+    "sql-capture-worker-recovery-replay": {
+      "version": "0.1.0",
+      "filename": "sql-capture-worker-recovery-replay-0.1.0.zip",
+      "sha256": "6e4a53cdb41c865c93c0e49cc6748491cb6d343ff3d71d257ab1d8e60306edb1",
+      "guide": "SETUP.md"
+    },
     "sql-bigint-capture-archive-verifier": {
       "version": "0.1.0",
       "filename": "sql-bigint-capture-archive-verifier-0.1.0.zip",
