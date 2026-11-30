@@ -78,6 +78,9 @@ jobs:
           --report "${{ runner.temp }}/project-quickstart-python.json" --github-env
       - name: Run the published project examples
         shell: python
+        env:
+          TEMP: ${{ runner.temp }}
+          TMP: ${{ runner.temp }}
         run: |
           import os
           import subprocess

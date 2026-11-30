@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
-from tempfile import TemporaryDirectory
+from tempfile import TemporaryDirectory, gettempdir
 from zipfile import ZipFile
 
 from manage import GENERATED, ROOT, fetch
@@ -90,8 +90,10 @@ def main():
                         if 'project_quickstart' in tool}
     if not quickstarts or quickstarts != plan_quickstarts:
         raise ValueError('Install plan and catalog quickstarts differ')
+    # The mover refuses Windows short-name aliases and redirected path components.
+    work_root = Path(gettempdir()).resolve(strict=True)
     for tool_id, quickstart in quickstarts.items():
-        with TemporaryDirectory(prefix='outlands-quickstart-') as directory:
+        with TemporaryDirectory(prefix='outlands-quickstart-', dir=work_root) as directory:
             verify_example(tool_id, quickstart, Path(directory))
         print(f'PASS {tool_id}', flush=True)
 
