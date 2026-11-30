@@ -48,8 +48,8 @@ function releaseUrl({ tag, filename }) {
   return `${github}/releases/download/${encodeURIComponent(tag)}/${encodeURIComponent(filename)}`;
 }
 
-function docs(path) {
-  return `${github}/blob/main/${path}`;
+function docs(path, revision = "main") {
+  return `${github}/blob/${revision}/${path}`;
 }
 
 function toolkitArchive(tool) {
@@ -61,8 +61,22 @@ function hasArchive(tool) {
     || tool.source_bundle || toolkitArchive(tool));
 }
 
+function wheelDownload(tool) {
+  if (tool.wheel_package) return releaseUrl(tool.wheel_package);
+  const download = tool.standalone_release?.download;
+  return download?.kind === "wheel" ? download.url : null;
+}
+
+function sourceZip(tool) {
+  const download = tool.standalone_release?.download;
+  if (download?.kind === "source") return download.url;
+  return tool.focused_release ? releaseUrl(tool.focused_release) : null;
+}
+
 function matchesAvailability(tool, format) {
-  if (format === "wheel") return Boolean(tool.wheel_package || tool.standalone_release?.download?.kind === "wheel");
+  if (format === "wheel") return Boolean(wheelDownload(tool));
+  if (format === "source-zip") return Boolean(sourceZip(tool));
+  if (format === "windows") return Boolean(tool.windows_release);
   if (format === "download") return hasArchive(tool);
   if (format === "source") return !hasArchive(tool);
   return true;
@@ -188,27 +202,21 @@ function renderCard(tool) {
   card.id = `tool-${tool.id}`;
   const article = element("article");
   const meta = element("p", null, "tool-category");
-  meta.append(element("span", families.get(tool.group)), element("span", sourceLabel(tool), "tool-format"));
   const actions = element("div", null, "tool-actions");
   const primary = "button button-primary";
-  if (tool.wheel_package) {
-    const selected = selection.has(tool.id);
-    const toggle = button(selected ? "Added" : "Add to bundle", "button button-secondary bundle-toggle", () => toggleSelection(tool.id));
-    toggle.dataset.toolId = tool.id;
-    toggle.disabled = busy;
-    toggle.setAttribute("aria-pressed", selected);
-    toggle.setAttribute("aria-label", `Add ${tool.title} to bundle`);
-    const filename = tool.wheel_package.filename;
-    const download = link("Download wheel", `wheels/${encodeURIComponent(filename)}`, primary);
-    download.download = filename;
-    actions.append(download, toggle);
-  } else if (tool.windows_release) {
+  const format = availability.value;
+  const wheel = wheelDownload(tool);
+  let label = sourceLabel(tool);
+  if (format === "source-zip") {
+    label = "Source ZIP";
+    actions.append(link("Download source ZIP", sourceZip(tool), primary));
+  } else if (format === "windows" || (tool.windows_release && !wheel)) {
+    label = "Windows portable";
     actions.append(link("Download Windows ZIP", releaseUrl(tool.windows_release), primary));
-  } else if (tool.standalone_release?.download) {
-    const { kind, url } = tool.standalone_release.download;
-    actions.append(link(kind === "wheel" ? "Download Python wheel" : "Download source ZIP", url, primary));
-  } else if (tool.focused_release) {
-    actions.append(link("Download source ZIP", releaseUrl(tool.focused_release), primary));
+  } else if (wheel) {
+    actions.append(link("Download Python wheel", wheel, primary));
+  } else if (sourceZip(tool)) {
+    actions.append(link("Download source ZIP", sourceZip(tool), primary));
   } else if (tool.standalone_release) {
     actions.append(link("Release downloads", tool.standalone_release.url, primary));
   } else if (tool.source_bundle) {
@@ -218,6 +226,16 @@ function renderCard(tool) {
   } else {
     actions.append(link("View source", `${github}/tree/main/${tool.path}`, primary));
   }
+  if (tool.wheel_package) {
+    const selected = selection.has(tool.id);
+    const toggle = button(selected ? "Added" : "Add to bundle", "button button-secondary bundle-toggle", () => toggleSelection(tool.id));
+    toggle.dataset.toolId = tool.id;
+    toggle.disabled = busy;
+    toggle.setAttribute("aria-pressed", selected);
+    toggle.setAttribute("aria-label", `Add ${tool.title} to bundle`);
+    actions.append(toggle);
+  }
+  meta.append(element("span", families.get(tool.group)), element("span", label, "tool-format"));
   article.append(meta, element("h3", tool.title), element("p", tool.purpose, "tool-description"), actions);
   if (tool.project_quickstart) appendProjectQuickstart(article, tool);
   appendDetails(article, tool);
@@ -324,19 +342,62 @@ function readSelection() {
   }
 }
 
+function renderSystems() {
+  const grid = byId("system-grid");
+  for (const tool of tools.filter((entry) => entry.kind === "system")) {
+    const item = element("li");
+    const actions = element("div", null, "tool-actions");
+    const windows = tool.windows_release;
+    const standalone = tool.standalone_release?.download;
+    const source = sourceZip(tool);
+    const archive = toolkitArchive(tool);
+    if (windows) {
+      actions.append(
+        link("Download Windows x64 ZIP", releaseUrl(windows), "button button-primary"),
+        link("Windows setup", docs(windows.start_guide, windows.tag)),
+      );
+    }
+    if (source) {
+      actions.append(link("Download source ZIP", source, windows ? "text-link" : "button button-primary"));
+    } else if (archive) {
+      actions.append(link("Download Toolkit source ZIP", archive.url));
+    }
+    const focused = tool.focused_release;
+    const guide = standalone?.guide_url || (focused?.start_guide && docs(focused.start_guide, focused.tag)) || tool.guide;
+    actions.append(link("Source setup", guide));
+    item.append(element("h3", tool.title), element("p", tool.purpose), actions);
+    grid.append(item);
+  }
+}
+
+function renderReviewedBundle() {
+  const panel = byId("reviewed-bundle");
+  const titles = new Map(tools.map(({ id, title }) => [id, title]));
+  for (const bundle of catalog.installable_bundles) {
+    const section = element("section", null, "reviewed-bundle");
+    const actions = element("div", null, "tool-actions");
+    actions.append(
+      link("Download reviewed ZIP", releaseUrl(bundle), "button button-secondary"),
+      link("Install guide", docs(bundle.guide)),
+      link("SHA-256 checksums", releaseUrl({ tag: bundle.tag, filename: "SHA256SUMS.txt" })),
+    );
+    const details = element("details", null, "tool-details");
+    const contents = element("ul", null, "reviewed-bundle-tools");
+    contents.tabIndex = 0;
+    contents.setAttribute("aria-label", "Tools included in the reviewed bundle");
+    contents.append(...bundle.tools.map((id) => element("li", titles.get(id))));
+    details.append(element("summary", `See all ${bundle.tools.length} included tools`), contents);
+    section.append(
+      element("h3", "Reviewed offline bundle"),
+      element("p", `v${bundle.version} · ${bundle.tools.length} wheels · ${bundle.runtime}`),
+      actions, details,
+    );
+    panel.append(section);
+  }
+}
+
 function renderCollections() {
   const list = byId("collection-grid");
-  for (const bundle of catalog.installable_bundles) {
-    const item = element("li");
-    item.append(
-      element("h3", bundle.title),
-      element("p", `Offline install ZIP · ${bundle.runtime}`),
-      link("Download ZIP", releaseUrl(bundle)),
-      link("Install guide", docs(bundle.guide)),
-      link("SHA-256", releaseUrl({ tag: bundle.tag, filename: "SHA256SUMS.txt" })),
-    );
-    list.append(item);
-  }
   for (const archive of catalog.downloads) {
     const item = element("li");
     item.append(
@@ -496,12 +557,14 @@ async function init() {
     search.value = params.get("q") || "";
     family.value = families.has(params.get("category")) ? params.get("category") : "all";
     const format = params.get("availability");
-    availability.value = ["wheel", "download", "source"].includes(format) ? format : "all";
+    availability.value = Array.from(availability.options).some((option) => option.value === format) ? format : "all";
     readSelection();
     renderProjectQuickstarts();
     renderReleaseOverview();
     renderCatalog();
     renderBundle();
+    renderReviewedBundle();
+    renderSystems();
     renderCollections();
     if (directTool && !window.location.hash) byId(`tool-${directTool}`)?.scrollIntoView();
   } catch (error) {

@@ -15,14 +15,11 @@ Start with a fictional example, compare its result and inspect the source and li
 
 ## Start here
 
-**[Open the interactive tool library](https://theoutlandsdev.github.io/outlands-public-tools/)** · [AI navigation](https://theoutlandsdev.github.io/outlands-public-tools/llms.txt) · [Tool catalog JSON](https://theoutlandsdev.github.io/outlands-public-tools/tool-catalog.json)
+**[Open Downloads](https://theoutlandsdev.github.io/outlands-public-tools/)** · [AI navigation](https://theoutlandsdev.github.io/outlands-public-tools/llms.txt) · [Tool catalog JSON](https://theoutlandsdev.github.io/outlands-public-tools/tool-catalog.json)
 
-Search by task or category, download an individual tool, or build an offline ZIP with the Python wheels you choose.
-
-- **Use a tool in a project:** [open the project quickstarts](https://theoutlandsdev.github.io/outlands-public-tools/#project-quickstarts) for pinned downloads, copyable commands, and fictional examples with expected results.
-- **Add a Python tool to your project:** [browse wheel collections and install guides](integrations/README.md) or [download the 76-tool offline bundle](integrations/public-tools-bundle-76/START-HERE.md).
-- **Try a complete local application:** [choose a guided workflow](docs/START-HERE.md), with Windows runtime-included downloads where available.
-- **Find a tool for another task:** [browse the complete catalog](catalog/generated/INDEX.md) for purposes, requirements, examples and validation.
+- **[Run a system](https://theoutlandsdev.github.io/outlands-public-tools/#systems)** with a Windows portable ZIP or a source setup. [Guided workflows](docs/START-HERE.md)
+- **[Download one tool](https://theoutlandsdev.github.io/outlands-public-tools/#catalog)** by task or format. [Project quickstarts](https://theoutlandsdev.github.io/outlands-public-tools/#project-quickstarts) · [GitHub catalog](catalog/generated/INDEX.md)
+- **[Build a bundle](https://theoutlandsdev.github.io/outlands-public-tools/#bundle)** from eligible wheels or download the reviewed offline collection. [Python APIs and install guides](integrations/README.md)
 - **Use the collection in daily work:** [plan, validate, release, and rebuild](docs/DAILY-WORK.md).
 - **Prepare a Windows 11 development workstation:** [Kiro, AWS Bedrock, Python, Node and Java offline setup](integrations/windows-ai-readiness/README.md) · [Kiro source kit and checksums](https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/kiro-dev-kit-v1.2.0).
 

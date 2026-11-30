@@ -109,7 +109,8 @@ def check_navigation(bodies, base):
         ('alternate', 'application/json', 'tool-catalog.json'),
         ('alternate', 'text/plain', 'llms.txt'),
     }
-    if not (links <= markup.links and 'app.js' in markup.modules and {'catalog', 'bundle', 'ai'} <= markup.ids):
+    if not (links <= markup.links and 'app.js' in markup.modules
+            and {'systems', 'catalog', 'bundle', 'reviewed-bundle', 'ai'} <= markup.ids):
         raise ValueError('Library HTML is missing its stylesheet, app module or catalog navigation')
     app = bodies['app.js'].decode('utf-8')
     if not (re.search(r'\bfrom\s+[\'"]\./zip\.js[\'"]', app)

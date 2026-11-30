@@ -6,7 +6,7 @@
   <meta name="description" content="Search the OUTLANDS public tool catalog and download individual tools, reviewed collections, or a custom Python wheel bundle.">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0d0f15">
-  <title>Public Tools · OUTLANDS Dev Lab</title>
+  <title>Downloads · OUTLANDS Dev Lab</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="alternate" type="application/json" title="Machine-readable OUTLANDS tool catalog" href="tool-catalog.json">
   <link rel="alternate" type="text/plain" title="OUTLANDS tool index for AI assistants" href="llms.txt">
@@ -21,10 +21,11 @@
         <span>OUTLANDS <span class="wordmark-sub">Dev Lab</span></span>
       </a>
       <nav aria-label="Main navigation">
-        <a href="#catalog">Catalog</a>
+        <a href="#systems">Systems</a>
+        <a href="#catalog">Tools</a>
         <a href="#project-quickstarts">Use in a project</a>
         <a href="#collections">Collections</a>
-        <a href="#bundle" class="bundle-nav">Your bundle</a>
+        <a href="#bundle" class="bundle-nav">Bundles</a>
         <a href="#ai">For AI</a>
       </nav>
     </div>
@@ -34,15 +35,21 @@
     <section class="intro" aria-labelledby="page-title">
       <div class="intro-content">
         <p class="eyebrow">THE OUTLANDS PUBLIC TOOL LIBRARY</p>
-        <h1 id="page-title">Find a tool.<br><span>Build your bundle.</span></h1>
-        <p>Search open-source applications and engineering tools. Download one tool or put the Python wheels you choose in a single ZIP.</p>
+        <h1 id="page-title">Download <span>OUTLANDS tools</span></h1>
+        <p>Choose a complete application, a single tool, or a bundle of Python wheels.</p>
       </div>
       <aside class="intro-links" aria-label="Repository shortcuts">
         <a href="https://github.com/TheOutlandsDev/outlands-public-tools">View repository</a>
-        <a href="https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/docs/START-HERE.md">Run a system</a>
+        <a href="https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/docs/START-HERE.md">Application guides</a>
         <a href="https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/LICENSING.md">Licensing and notices</a>
       </aside>
     </section>
+
+    <nav class="download-paths" aria-label="Download options">
+      <a href="#systems"><strong>Run a system</strong><span>Windows portable apps and source options</span></a>
+      <a href="#catalog"><strong>Download one tool</strong><span>Search and filter by download format</span></a>
+      <a href="#bundle"><strong>Build a bundle</strong><span>Pick wheels or download the reviewed bundle</span></a>
+    </nav>
 
     <section id="project-quickstarts" class="release-overview" aria-labelledby="project-quickstarts-title" hidden>
       <div class="section-heading">
@@ -81,6 +88,8 @@
             <select id="tool-availability">
               <option value="all">All types</option>
               <option value="wheel">Python wheel</option>
+              <option value="source-zip">Standalone source ZIP</option>
+              <option value="windows">Windows portable ZIP</option>
               <option value="download">Released download</option>
               <option value="source">Public source only</option>
             </select>
@@ -102,10 +111,10 @@
 
       <aside id="bundle" class="bundle" aria-labelledby="bundle-title">
         <div class="bundle-top">
-          <h2 id="bundle-title">Your bundle</h2>
+          <h2 id="bundle-title">Build a bundle</h2>
           <span id="bundle-count" tabindex="-1" class="bundle-count" role="status">0 selected</span>
         </div>
-        <p>Use <strong>Add to bundle</strong> to make a custom ZIP. Your selection stays in this browser.</p>
+        <p>Use <strong>Add to bundle</strong> on eligible wheels. Your selection stays in this browser.</p>
         <ul id="bundle-list" class="bundle-list" aria-label="Selected tools"></ul>
         <div class="bundle-actions">
           <button class="button button-primary" id="bundle-download" type="button" disabled>Download custom ZIP</button>
@@ -113,8 +122,20 @@
         </div>
         <p class="bundle-note">The ZIP contains your selected wheels and offline install instructions. Supply Python and pip separately.</p>
         <p id="bundle-status" class="bundle-status" role="status" aria-live="polite"></p>
+        <div id="reviewed-bundle"></div>
       </aside>
     </div>
+
+    <section id="systems" class="browse-section" aria-labelledby="systems-title">
+      <div class="section-heading">
+        <h2 id="systems-title">Run a system</h2>
+        <p>Pick a Windows x64 portable ZIP or follow the source setup for your platform.</p>
+      </div>
+      <ul id="system-grid" class="collection-grid" aria-label="Application systems"></ul>
+      <p class="section-links">
+        <a class="text-link" href="https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/docs/START-HERE.md">Guided application workflows</a>
+      </p>
+    </section>
 
     <section id="collections" class="browse-section" aria-labelledby="collections-title">
       <div class="section-heading">
@@ -123,6 +144,7 @@
       </div>
       <ul id="collection-grid" class="collection-grid" aria-label="Published collections"></ul>
       <p class="section-links">
+        <a class="text-link" href="#reviewed-bundle">Reviewed offline Python bundle</a>
         <a class="text-link" href="https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/packages/README.md">Source Toolkit and verification guide</a>
         <a class="text-link" href="https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/README.md">Python packages and APIs</a>
         <a class="text-link" href="https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/kiro-dev-kit-v1.2.0">Kiro development kit and checksums</a>
