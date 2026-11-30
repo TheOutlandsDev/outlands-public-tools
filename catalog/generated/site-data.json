@@ -14228,7 +14228,20 @@
       "summary": "Replay two fictional SQL captures and archive both CSVs and NULL maps before comparing typed row counts and values.",
       "family": "data-ai",
       "released": false,
-      "standalone_release": null,
+      "standalone_release": {
+        "version": "0.1.0",
+        "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/tag/sql-dual-capture-comparison-replay-v0.1.0",
+        "download": {
+          "tag": "sql-dual-capture-comparison-replay-v0.1.0",
+          "filename": "sql-dual-capture-comparison-replay-0.1.0.zip",
+          "kind": "source",
+          "sha256": "b1037f731bdb26f465c8d145100cd582e81a49fca0d69dab8eb8dbff110c9c3a",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-dual-capture-comparison-replay-v0.1.0/sql-dual-capture-comparison-replay-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-dual-capture-comparison-replay-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-dual-capture-comparison-replay-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/sql-dual-capture-comparison-replay-v0.1.0/VALIDATION.json"
+        }
+      },
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
@@ -14365,15 +14378,15 @@
   "overview": {
     "tools": 386,
     "systems": 19,
-    "standalone_releases": 226,
+    "standalone_releases": 227,
     "individual_wheels": 81,
-    "entries_with_downloads": 384,
+    "entries_with_downloads": 385,
     "recent_releases": [
+      "sql-dual-capture-comparison-replay",
       "sql-connection-probe-replay",
       "sql-capture-worker-recovery-replay",
       "sql-bigint-capture-archive-verifier",
-      "sql-capture-batch-verdict-reporter",
-      "sql-row-capture-replay"
+      "sql-capture-batch-verdict-reporter"
     ]
   },
   "pending_packaging": [
