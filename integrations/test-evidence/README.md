@@ -17,6 +17,9 @@ The individual source guides above define full schemas, row accounting, pin
 derivation, refusals and limits. Definition and content hashes are opaque claims;
 the tools do not run scripts, open artifacts or authenticate their provenance.
 
+[Run the project quickstart](PROJECT-QUICKSTART.md) for the hash-pinned install
+and offline regression review exercise.
+
 ## Install one tool or the four-tool collection
 
 Download the selected wheel(s), MANIFEST.json and SHA256SUMS.txt from the

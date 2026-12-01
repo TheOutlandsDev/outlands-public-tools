@@ -120,6 +120,21 @@ WORKFLOWS = {
             'factual_truth_verified': False,
         },
     },
+    'test-evidence-wheels-v1.0.0': {
+        'directory': 'test-evidence',
+        'script': 'exercise.py',
+        'expected': {
+            'status': 'PASS',
+            'manifest': 'PASS',
+            'baseline': 'PASS',
+            'candidate': 'REVIEW_REQUIRED',
+            'regressions': 1,
+            'complete_failure_evidence': 'PASS',
+            'missing_evidence': 'REVIEW_REQUIRED',
+            'changed_contract': 'incomparable_contract',
+            'stale_binding': 'assessment withheld',
+        },
+    },
 }
 
 

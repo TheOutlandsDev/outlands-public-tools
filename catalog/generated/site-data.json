@@ -7069,7 +7069,66 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/test-case-manifest-checker/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/test-case-manifest-checker/README.md",
+      "project_quickstart": {
+        "tag": "test-evidence-wheels-v1.0.0",
+        "workflow_guide": "integrations/test-evidence/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-test-case-manifest-checker",
+        "interface": {
+          "cli": "outlands-test-case-manifest-checker",
+          "python_api": "outlands_test_case_manifest_checker.cases.check(raw_json_bytes)",
+          "input": "outlands-test-case-manifest-v1 JSON",
+          "output": "outlands-test-case-manifest-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_test_case_manifest_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-test-case-manifest-report-v1",
+              "tests_executed": false,
+              "target_changes_performed": false
+            }
+          }
+        },
+        "effects": "The demo checks a fictional case and its exact expected result before any test run.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_test_case_manifest_checker-1.0.0-py3-none-any.whl",
+          "sha256": "1f3773245ef0b784ac9d917eb6b05a96791cc2d0ca00315cd964ca0b1c4f0be6",
+          "tag": "test-evidence-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/test-evidence-wheels-v1.0.0/outlands_test_case_manifest_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/test-evidence-wheels-v1.0.0/integrations/test-evidence/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/test-evidence-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/test-evidence-wheels-v1.0.0/tools/test-case-manifest-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-test-case-manifest-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/test-evidence-wheels-v1.0.0/outlands_test_case_manifest_checker-1.0.0-py3-none-any.whl --hash=sha256:1f3773245ef0b784ac9d917eb6b05a96791cc2d0ca00315cd964ca0b1c4f0be6",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/test-evidence/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "test-run-coverage-checker",
@@ -7106,7 +7165,66 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/test-run-coverage-checker/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/test-run-coverage-checker/README.md",
+      "project_quickstart": {
+        "tag": "test-evidence-wheels-v1.0.0",
+        "workflow_guide": "integrations/test-evidence/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-test-run-coverage-checker",
+        "interface": {
+          "cli": "outlands-test-run-coverage-checker",
+          "python_api": "outlands_test_run_coverage_checker.runs.check(raw_json_bytes)",
+          "input": "outlands-test-run-coverage-v1 JSON",
+          "output": "outlands-test-run-coverage-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_test_run_coverage_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-test-run-coverage-report-v1",
+              "tests_executed": false,
+              "target_changes_performed": false
+            }
+          }
+        },
+        "effects": "The demo matches a saved observation to the planned case and compares the recorded exit code and output hashes.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_test_run_coverage_checker-1.0.0-py3-none-any.whl",
+          "sha256": "4a17d4478a4f638ceb2a8c9597d614c42aedffbaceae0ce2ef683635f00b9ba8",
+          "tag": "test-evidence-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/test-evidence-wheels-v1.0.0/outlands_test_run_coverage_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/test-evidence-wheels-v1.0.0/integrations/test-evidence/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/test-evidence-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/test-evidence-wheels-v1.0.0/tools/test-run-coverage-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-test-run-coverage-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/test-evidence-wheels-v1.0.0/outlands_test_run_coverage_checker-1.0.0-py3-none-any.whl --hash=sha256:4a17d4478a4f638ceb2a8c9597d614c42aedffbaceae0ce2ef683635f00b9ba8",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/test-evidence/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "regression-comparison-reporter",
@@ -7143,7 +7261,66 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/regression-comparison-reporter/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/regression-comparison-reporter/README.md",
+      "project_quickstart": {
+        "tag": "test-evidence-wheels-v1.0.0",
+        "workflow_guide": "integrations/test-evidence/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-regression-comparison-reporter",
+        "interface": {
+          "cli": "outlands-regression-comparison-reporter",
+          "python_api": "outlands_regression_comparison_reporter.regressions.check(raw_json_bytes)",
+          "input": "outlands-regression-comparison-v1 JSON",
+          "output": "outlands-regression-comparison-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_regression_comparison_reporter.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-regression-comparison-report-v1",
+              "tests_executed": false,
+              "target_changes_performed": false
+            }
+          }
+        },
+        "effects": "The demo compares two saved runs under the same case contract. The combined exercise also shows a regression and a changed contract.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_regression_comparison_reporter-1.0.0-py3-none-any.whl",
+          "sha256": "496265f3117587228ee2a1474b05de87af19ec9e899475101a2ee4727a460e5b",
+          "tag": "test-evidence-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/test-evidence-wheels-v1.0.0/outlands_regression_comparison_reporter-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/test-evidence-wheels-v1.0.0/integrations/test-evidence/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/test-evidence-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/test-evidence-wheels-v1.0.0/tools/regression-comparison-reporter/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-regression-comparison-reporter @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/test-evidence-wheels-v1.0.0/outlands_regression_comparison_reporter-1.0.0-py3-none-any.whl --hash=sha256:496265f3117587228ee2a1474b05de87af19ec9e899475101a2ee4727a460e5b",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/test-evidence/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "evidence-completeness-checker",
@@ -7180,7 +7357,66 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/evidence-completeness-checker/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/evidence-completeness-checker/README.md",
+      "project_quickstart": {
+        "tag": "test-evidence-wheels-v1.0.0",
+        "workflow_guide": "integrations/test-evidence/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-evidence-completeness-checker",
+        "interface": {
+          "cli": "outlands-evidence-completeness-checker",
+          "python_api": "outlands_evidence_completeness_checker.evidence.check(raw_json_bytes)",
+          "input": "outlands-evidence-completeness-v1 JSON",
+          "output": "outlands-evidence-completeness-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_evidence_completeness_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-evidence-completeness-report-v1",
+              "tests_executed": false,
+              "target_changes_performed": false
+            }
+          }
+        },
+        "effects": "The demo checks required evidence roles and their bindings to saved observations. The combined exercise shows complete evidence for a failed observation.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_evidence_completeness_checker-1.0.0-py3-none-any.whl",
+          "sha256": "c76d04ea12888d9a737bdc07ce9548220fb936da7d360e2f0f7b1e243dacd9a5",
+          "tag": "test-evidence-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/test-evidence-wheels-v1.0.0/outlands_evidence_completeness_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/test-evidence-wheels-v1.0.0/integrations/test-evidence/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/test-evidence-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/test-evidence-wheels-v1.0.0/tools/evidence-completeness-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-evidence-completeness-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/test-evidence-wheels-v1.0.0/outlands_evidence_completeness_checker-1.0.0-py3-none-any.whl --hash=sha256:c76d04ea12888d9a737bdc07ce9548220fb936da7d360e2f0f7b1e243dacd9a5",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/test-evidence/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "component-health-snapshot-checker",
