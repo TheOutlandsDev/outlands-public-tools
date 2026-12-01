@@ -148,6 +148,18 @@ WORKFLOWS = {
             'execution_performed': False,
         },
     },
+    'forms-interaction-wheels-v1.0.0': {
+        'directory': 'forms-interaction',
+        'script': 'exercise.py',
+        'expected': {
+            'status': 'PASS',
+            'source_examples': 4,
+            'review_examples': 4,
+            'version_change': 'REVIEW_REQUIRED',
+            'equal_negative': 'PASS',
+            'browser_started': False,
+        },
+    },
 }
 
 
