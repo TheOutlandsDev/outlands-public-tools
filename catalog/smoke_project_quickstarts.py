@@ -103,6 +103,23 @@ WORKFLOWS = {
             'service_behavior_verified': False,
         },
     },
+    'document-evidence-wheels-v1.0.0': {
+        'directory': 'document-evidence',
+        'script': 'exercise.py',
+        'expected': {
+            'status': 'PASS',
+            'windows': [[0, 5], [3, 8], [6, 11]],
+            'precision_at_2': {'numerator': '1', 'denominator': '2'},
+            'citation_pin_matches_chunk': True,
+            'unrelated_answer': 'structural PASS only',
+            'wrong_quote': 'evidence withheld',
+            'stale_revision': 'evidence withheld',
+            'missing_judgments': 'metrics withheld',
+            'dependency_cycle': 'manifest withheld',
+            'offset_unit': 'UNICODE_CODE_POINT',
+            'factual_truth_verified': False,
+        },
+    },
 }
 
 

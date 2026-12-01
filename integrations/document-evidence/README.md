@@ -18,6 +18,9 @@ call a model, generate answers, create embeddings or approve publication. Pins
 bind supplied decoded text; source-file bytes, authority, rights and privacy need
 separate review. Source guides define complete schemas, row accounting and limits.
 
+[Run the project quickstart](PROJECT-QUICKSTART.md) for the hash-pinned install
+and offline citation exercise.
+
 ## Install one tool or the four-tool collection
 
 Download the selected wheel(s), MANIFEST.json and SHA256SUMS.txt from the
