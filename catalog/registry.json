@@ -650,6 +650,78 @@
       },
       "effects": "The demo checks that declared operation, payload and result hashes agree and reports the supplied terminal claim."
     },
+    "form-definition-contract-checker": {
+      "tag": "forms-interaction-wheels-v1.0.0",
+      "workflow_guide": "integrations/forms-interaction/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-form-definition-contract-checker",
+      "interface": {
+        "cli": "outlands-form-definition-contract-checker",
+        "python_api": "outlands_form_definition_contract_checker.forms.check(raw_json_bytes)",
+        "input": "outlands-form-definitions-v1 JSON",
+        "output": "outlands-form-definitions-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_form_definition_contract_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-form-definitions-report-v1", "browser_started": false, "dom_inspected": false, "network_requests_performed": false}}
+      },
+      "effects": "The demo checks the field definitions and conditional visibility and requiredness rules of a fictional service-request form."
+    },
+    "form-submission-contract-checker": {
+      "tag": "forms-interaction-wheels-v1.0.0",
+      "workflow_guide": "integrations/forms-interaction/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-form-submission-contract-checker",
+      "interface": {
+        "cli": "outlands-form-submission-contract-checker",
+        "python_api": "outlands_form_submission_contract_checker.submissions.check(raw_json_bytes)",
+        "input": "outlands-form-submissions-v1 JSON",
+        "output": "outlands-form-submissions-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_form_submission_contract_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-form-submissions-report-v1", "browser_started": false, "dom_inspected": false, "network_requests_performed": false}}
+      },
+      "effects": "The demo checks saved scalar values against the exact form revision and reports the declared submission validity."
+    },
+    "ui-transition-history-checker": {
+      "tag": "forms-interaction-wheels-v1.0.0",
+      "workflow_guide": "integrations/forms-interaction/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-ui-transition-history-checker",
+      "interface": {
+        "cli": "outlands-ui-transition-history-checker",
+        "python_api": "outlands_ui_transition_history_checker.histories.check(raw_json_bytes)",
+        "input": "outlands-ui-histories-v1 JSON",
+        "output": "outlands-ui-histories-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_ui_transition_history_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-ui-histories-report-v1", "browser_started": false, "dom_inspected": false, "network_requests_performed": false}}
+      },
+      "effects": "The demo checks a saved event sequence against a pinned flow and verifies whether it reaches the declared end state."
+    },
+    "ui-interaction-scenario-comparator": {
+      "tag": "forms-interaction-wheels-v1.0.0",
+      "workflow_guide": "integrations/forms-interaction/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-ui-interaction-scenario-comparator",
+      "interface": {
+        "cli": "outlands-ui-interaction-scenario-comparator",
+        "python_api": "outlands_ui_interaction_scenario_comparator.scenarios.check(raw_json_bytes)",
+        "input": "outlands-ui-interaction-scenarios-v1 JSON",
+        "output": "outlands-ui-interaction-scenarios-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_ui_interaction_scenario_comparator.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-ui-interaction-scenarios-report-v1", "browser_started": false, "dom_inspected": false, "network_requests_performed": false}}
+      },
+      "effects": "The demo compares the same saved cases across two versions. The combined exercise also shows how tightening a field rule changes both outcomes."
+    },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",
       "runtime": "Python >=3.12.7,<3.16",

@@ -59,7 +59,7 @@ def check_paths(page, url, data):
                     'checkpoint-progression-checker', 'worker-result-commit-checker',
                     'configuration-migration-path-checker', 'api-exchange-scenario-comparator',
                     'answer-evidence-checker', 'evidence-completeness-checker',
-                    'idempotency-ledger-reconciler'):
+                    'idempotency-ledger-reconciler', 'ui-interaction-scenario-comparator'):
         quickstart = tools[tool_id]
         page.locator('#project-quickstart-list').get_by_role('link', name=quickstart['title'], exact=True).click()
         expect(page.locator(f'#tool-{tool_id} .project-quickstart')

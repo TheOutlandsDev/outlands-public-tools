@@ -19,6 +19,9 @@ workflow. A history PASS can take a declared invalid-submission branch. A
 comparison PASS can describe matching expected-negative cases. Reports omit raw
 values but retain IDs and hashes; keep actual project inputs and reports private.
 
+[Run the project quickstart](PROJECT-QUICKSTART.md) for the hash-pinned install
+and offline form and interaction review.
+
 ## Install one tool or all four
 
 Download selected wheels and SHA256SUMS.txt from the immutable
