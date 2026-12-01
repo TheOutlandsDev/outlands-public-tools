@@ -18,6 +18,9 @@ are caller declarations. A consistent link does not establish causation, semanti
 relevance, actual latency or production health. Source guides define all required
 fields, refusal limits, row accounting and structural/logical finding behavior.
 
+[Run the project quickstart](PROJECT-QUICKSTART.md) for the hash-pinned install
+and offline metrics and trace review.
+
 ## Install one tool or the four-tool collection
 
 Download your selected wheel(s), MANIFEST.json and SHA256SUMS.txt from the
