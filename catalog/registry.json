@@ -362,6 +362,78 @@
       },
       "effects": "The demo checks bundled contract references and step order, then reports whether the declared path reaches its target."
     },
+    "api-operation-contract-checker": {
+      "tag": "api-exchange-wheels-v1.0.0",
+      "workflow_guide": "integrations/api-exchange/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-api-operation-contract-checker",
+      "interface": {
+        "cli": "outlands-api-operation-contract-checker",
+        "python_api": "outlands_api_operation_contract_checker.operations.check(raw_json_bytes)",
+        "input": "outlands-api-operations-v1 JSON",
+        "output": "outlands-api-operations-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_api_operation_contract_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-api-operations-report-v1", "network_requests_performed": false}}
+      },
+      "effects": "The demo reviews a fictional operation declaration, its field rules and response variants from a saved fixture."
+    },
+    "api-request-contract-checker": {
+      "tag": "api-exchange-wheels-v1.0.0",
+      "workflow_guide": "integrations/api-exchange/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-api-request-contract-checker",
+      "interface": {
+        "cli": "outlands-api-request-contract-checker",
+        "python_api": "outlands_api_request_contract_checker.requests.check(raw_json_bytes)",
+        "input": "outlands-api-requests-v1 JSON",
+        "output": "outlands-api-requests-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_api_request_contract_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-api-requests-report-v1", "network_requests_performed": false}}
+      },
+      "effects": "The demo checks a saved fictional request against a pinned operation revision."
+    },
+    "api-response-contract-checker": {
+      "tag": "api-exchange-wheels-v1.0.0",
+      "workflow_guide": "integrations/api-exchange/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-api-response-contract-checker",
+      "interface": {
+        "cli": "outlands-api-response-contract-checker",
+        "python_api": "outlands_api_response_contract_checker.responses.check(raw_json_bytes)",
+        "input": "outlands-api-responses-v1 JSON",
+        "output": "outlands-api-responses-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_api_response_contract_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-api-responses-report-v1", "network_requests_performed": false}}
+      },
+      "effects": "The demo checks a saved response against its request, operation and declared response variant."
+    },
+    "api-exchange-scenario-comparator": {
+      "tag": "api-exchange-wheels-v1.0.0",
+      "workflow_guide": "integrations/api-exchange/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-api-exchange-scenario-comparator",
+      "interface": {
+        "cli": "outlands-api-exchange-scenario-comparator",
+        "python_api": "outlands_api_exchange_scenario_comparator.scenarios.check(raw_json_bytes)",
+        "input": "outlands-api-exchange-scenarios-v1 JSON",
+        "output": "outlands-api-exchange-scenarios-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_api_exchange_scenario_comparator.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-api-exchange-scenarios-report-v1", "network_requests_performed": false}}
+      },
+      "effects": "The demo compares saved fictional scenarios under two independently checked operation contracts."
+    },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",
       "runtime": "Python >=3.12.7,<3.16",

@@ -8339,7 +8339,65 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/api-operation-contract-checker/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/api-operation-contract-checker/README.md",
+      "project_quickstart": {
+        "tag": "api-exchange-wheels-v1.0.0",
+        "workflow_guide": "integrations/api-exchange/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-api-operation-contract-checker",
+        "interface": {
+          "cli": "outlands-api-operation-contract-checker",
+          "python_api": "outlands_api_operation_contract_checker.operations.check(raw_json_bytes)",
+          "input": "outlands-api-operations-v1 JSON",
+          "output": "outlands-api-operations-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_api_operation_contract_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-api-operations-report-v1",
+              "network_requests_performed": false
+            }
+          }
+        },
+        "effects": "The demo reviews a fictional operation declaration, its field rules and response variants from a saved fixture.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_api_operation_contract_checker-1.0.0-py3-none-any.whl",
+          "sha256": "17ca657ab7e376e4637214b1b88017d1cdead46471a095e5ce6c4a337240ff4d",
+          "tag": "api-exchange-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/api-exchange-wheels-v1.0.0/outlands_api_operation_contract_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/api-exchange-wheels-v1.0.0/integrations/api-exchange/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/api-exchange-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/api-exchange-wheels-v1.0.0/tools/api-operation-contract-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-api-operation-contract-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/api-exchange-wheels-v1.0.0/outlands_api_operation_contract_checker-1.0.0-py3-none-any.whl --hash=sha256:17ca657ab7e376e4637214b1b88017d1cdead46471a095e5ce6c4a337240ff4d",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/api-exchange/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "api-request-contract-checker",
@@ -8376,7 +8434,65 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/api-request-contract-checker/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/api-request-contract-checker/README.md",
+      "project_quickstart": {
+        "tag": "api-exchange-wheels-v1.0.0",
+        "workflow_guide": "integrations/api-exchange/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-api-request-contract-checker",
+        "interface": {
+          "cli": "outlands-api-request-contract-checker",
+          "python_api": "outlands_api_request_contract_checker.requests.check(raw_json_bytes)",
+          "input": "outlands-api-requests-v1 JSON",
+          "output": "outlands-api-requests-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_api_request_contract_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-api-requests-report-v1",
+              "network_requests_performed": false
+            }
+          }
+        },
+        "effects": "The demo checks a saved fictional request against a pinned operation revision.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_api_request_contract_checker-1.0.0-py3-none-any.whl",
+          "sha256": "114dfedd12bef9303ab975e2715daa0a23f7297b81d4d0c321c375759a0488b0",
+          "tag": "api-exchange-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/api-exchange-wheels-v1.0.0/outlands_api_request_contract_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/api-exchange-wheels-v1.0.0/integrations/api-exchange/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/api-exchange-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/api-exchange-wheels-v1.0.0/tools/api-request-contract-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-api-request-contract-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/api-exchange-wheels-v1.0.0/outlands_api_request_contract_checker-1.0.0-py3-none-any.whl --hash=sha256:114dfedd12bef9303ab975e2715daa0a23f7297b81d4d0c321c375759a0488b0",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/api-exchange/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "api-response-contract-checker",
@@ -8413,7 +8529,65 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/api-response-contract-checker/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/api-response-contract-checker/README.md",
+      "project_quickstart": {
+        "tag": "api-exchange-wheels-v1.0.0",
+        "workflow_guide": "integrations/api-exchange/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-api-response-contract-checker",
+        "interface": {
+          "cli": "outlands-api-response-contract-checker",
+          "python_api": "outlands_api_response_contract_checker.responses.check(raw_json_bytes)",
+          "input": "outlands-api-responses-v1 JSON",
+          "output": "outlands-api-responses-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_api_response_contract_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-api-responses-report-v1",
+              "network_requests_performed": false
+            }
+          }
+        },
+        "effects": "The demo checks a saved response against its request, operation and declared response variant.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_api_response_contract_checker-1.0.0-py3-none-any.whl",
+          "sha256": "f7edc0fd67fcfb077bd064a727b9dc6988c8f9a40900775dcb85d599b0222340",
+          "tag": "api-exchange-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/api-exchange-wheels-v1.0.0/outlands_api_response_contract_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/api-exchange-wheels-v1.0.0/integrations/api-exchange/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/api-exchange-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/api-exchange-wheels-v1.0.0/tools/api-response-contract-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-api-response-contract-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/api-exchange-wheels-v1.0.0/outlands_api_response_contract_checker-1.0.0-py3-none-any.whl --hash=sha256:f7edc0fd67fcfb077bd064a727b9dc6988c8f9a40900775dcb85d599b0222340",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/api-exchange/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "api-exchange-scenario-comparator",
@@ -8450,7 +8624,65 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/api-exchange-scenario-comparator/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/api-exchange-scenario-comparator/README.md",
+      "project_quickstart": {
+        "tag": "api-exchange-wheels-v1.0.0",
+        "workflow_guide": "integrations/api-exchange/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-api-exchange-scenario-comparator",
+        "interface": {
+          "cli": "outlands-api-exchange-scenario-comparator",
+          "python_api": "outlands_api_exchange_scenario_comparator.scenarios.check(raw_json_bytes)",
+          "input": "outlands-api-exchange-scenarios-v1 JSON",
+          "output": "outlands-api-exchange-scenarios-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_api_exchange_scenario_comparator.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-api-exchange-scenarios-report-v1",
+              "network_requests_performed": false
+            }
+          }
+        },
+        "effects": "The demo compares saved fictional scenarios under two independently checked operation contracts.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_api_exchange_scenario_comparator-1.0.0-py3-none-any.whl",
+          "sha256": "4a3b98f07efda0e84134e0ad15157c0394aa4293f94f1deb339b7c688275051a",
+          "tag": "api-exchange-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/api-exchange-wheels-v1.0.0/outlands_api_exchange_scenario_comparator-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/api-exchange-wheels-v1.0.0/integrations/api-exchange/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/api-exchange-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/api-exchange-wheels-v1.0.0/tools/api-exchange-scenario-comparator/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-api-exchange-scenario-comparator @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/api-exchange-wheels-v1.0.0/outlands_api_exchange_scenario_comparator-1.0.0-py3-none-any.whl --hash=sha256:4a3b98f07efda0e84134e0ad15157c0394aa4293f94f1deb339b7c688275051a",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/api-exchange/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "form-definition-contract-checker",

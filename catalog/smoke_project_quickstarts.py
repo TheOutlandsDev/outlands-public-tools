@@ -88,6 +88,21 @@ WORKFLOWS = {
             'configuration_changed': False,
         },
     },
+    'api-exchange-wheels-v1.0.0': {
+        'directory': 'api-exchange',
+        'script': 'exercise.py',
+        'expected': {
+            'status': 'PASS',
+            'shared_pins': 'matched',
+            'invalid_request': 'review required',
+            'declared_error_response': 'valid',
+            'tightened_rule': 'validation changed',
+            'changed_payload': 'incomparable',
+            'missing_observations': 'review required',
+            'network_requests_performed': False,
+            'service_behavior_verified': False,
+        },
+    },
 }
 
 

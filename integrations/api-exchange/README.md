@@ -6,6 +6,9 @@ and [machine-readable component guide](components.json). Each independent MIT wh
 provides its own command, embedded fictional examples and Python API. Supply Python
 3.12 or 3.13; runtime dependencies are standard library only.
 
+Use the [project quickstart](PROJECT-QUICKSTART.md) for a pinned install and an
+offline review of an expected error response and a tightening contract change.
+
 | Tool | When to use it | Fictional example and expected output | What its result establishes |
 | --- | --- | --- | --- |
 | [Operation contract checker](../../tools/api-operation-contract-checker/README.md) | Review declared field rules and answer variants before writing cases. | An invented service-proposal definition PASSes; overlapping routes require review and withhold assessment. | Consistency of a bounded declaration format. |
