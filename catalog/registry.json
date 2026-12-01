@@ -722,6 +722,78 @@
       },
       "effects": "The demo compares the same saved cases across two versions. The combined exercise also shows how tightening a field rule changes both outcomes."
     },
+    "metric-definition-contract-checker": {
+      "tag": "metrics-traces-wheels-v1.0.0",
+      "workflow_guide": "integrations/metrics-traces/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-metric-definition-contract-checker",
+      "interface": {
+        "cli": "outlands-metric-definition-contract-checker",
+        "python_api": "outlands_metric_definition_contract_checker.definitions.check(raw_json_bytes)",
+        "input": "outlands-metric-definitions-v1 JSON",
+        "output": "outlands-metric-definitions-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_metric_definition_contract_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-metric-definitions-report-v1", "telemetry_collected": false, "services_contacted": false, "causation_inferred": false}}
+      },
+      "effects": "The demo checks metric types, units, labels and exact series bindings for a fictional report run."
+    },
+    "metric-snapshot-reconciler": {
+      "tag": "metrics-traces-wheels-v1.0.0",
+      "workflow_guide": "integrations/metrics-traces/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-metric-snapshot-reconciler",
+      "interface": {
+        "cli": "outlands-metric-snapshot-reconciler",
+        "python_api": "outlands_metric_snapshot_reconciler.snapshots.check(raw_json_bytes)",
+        "input": "outlands-metric-snapshots-v1 JSON",
+        "output": "outlands-metric-snapshots-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_metric_snapshot_reconciler.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-metric-snapshots-report-v1", "telemetry_collected": false, "services_contacted": false, "causation_inferred": false}}
+      },
+      "effects": "The demo checks required-series coverage, recorded values and whether histogram counts match the supplied buckets."
+    },
+    "trace-structure-checker": {
+      "tag": "metrics-traces-wheels-v1.0.0",
+      "workflow_guide": "integrations/metrics-traces/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-trace-structure-checker",
+      "interface": {
+        "cli": "outlands-trace-structure-checker",
+        "python_api": "outlands_trace_structure_checker.traces.check(raw_json_bytes)",
+        "input": "outlands-trace-structure-v1 JSON",
+        "output": "outlands-trace-structure-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_trace_structure_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-trace-structure-report-v1", "telemetry_collected": false, "services_contacted": false, "causation_inferred": false}}
+      },
+      "effects": "The demo checks the saved span graph, intervals and expected spans in a fictional report run."
+    },
+    "metric-trace-correlation-checker": {
+      "tag": "metrics-traces-wheels-v1.0.0",
+      "workflow_guide": "integrations/metrics-traces/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-metric-trace-correlation-checker",
+      "interface": {
+        "cli": "outlands-metric-trace-correlation-checker",
+        "python_api": "outlands_metric_trace_correlation_checker.correlations.check(raw_json_bytes)",
+        "input": "outlands-metric-trace-correlations-v1 JSON",
+        "output": "outlands-metric-trace-correlations-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_metric_trace_correlation_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-metric-trace-correlations-report-v1", "telemetry_collected": false, "services_contacted": false, "causation_inferred": false}}
+      },
+      "effects": "The demo checks an explicit link between a saved point and a pinned span in the same run, including its time bounds."
+    },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",
       "runtime": "Python >=3.12.7,<3.16",

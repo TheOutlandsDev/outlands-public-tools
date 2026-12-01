@@ -7144,7 +7144,67 @@
         "data-services-stack"
       ],
       "relationship_status": "documented_use_case_only",
-      "source_guide": "tools/metric-definition-contract-checker/README.md"
+      "source_guide": "tools/metric-definition-contract-checker/README.md",
+      "project_quickstart": {
+        "tag": "metrics-traces-wheels-v1.0.0",
+        "workflow_guide": "integrations/metrics-traces/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-metric-definition-contract-checker",
+        "interface": {
+          "cli": "outlands-metric-definition-contract-checker",
+          "python_api": "outlands_metric_definition_contract_checker.definitions.check(raw_json_bytes)",
+          "input": "outlands-metric-definitions-v1 JSON",
+          "output": "outlands-metric-definitions-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_metric_definition_contract_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-metric-definitions-report-v1",
+              "telemetry_collected": false,
+              "services_contacted": false,
+              "causation_inferred": false
+            }
+          }
+        },
+        "effects": "The demo checks metric types, units, labels and exact series bindings for a fictional report run.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_metric_definition_contract_checker-1.0.0-py3-none-any.whl",
+          "sha256": "2122712fd1d297f41304fb46c057d57e1d6e2ce13454576e63713bcc5b3a9052",
+          "tag": "metrics-traces-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/metrics-traces-wheels-v1.0.0/outlands_metric_definition_contract_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/metrics-traces-wheels-v1.0.0/integrations/metrics-traces/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/metrics-traces-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/metrics-traces-wheels-v1.0.0/tools/metric-definition-contract-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-metric-definition-contract-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/metrics-traces-wheels-v1.0.0/outlands_metric_definition_contract_checker-1.0.0-py3-none-any.whl --hash=sha256:2122712fd1d297f41304fb46c057d57e1d6e2ce13454576e63713bcc5b3a9052",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/metrics-traces/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "metric-snapshot-reconciler",
@@ -7180,7 +7240,67 @@
         "data-services-stack"
       ],
       "relationship_status": "documented_use_case_only",
-      "source_guide": "tools/metric-snapshot-reconciler/README.md"
+      "source_guide": "tools/metric-snapshot-reconciler/README.md",
+      "project_quickstart": {
+        "tag": "metrics-traces-wheels-v1.0.0",
+        "workflow_guide": "integrations/metrics-traces/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-metric-snapshot-reconciler",
+        "interface": {
+          "cli": "outlands-metric-snapshot-reconciler",
+          "python_api": "outlands_metric_snapshot_reconciler.snapshots.check(raw_json_bytes)",
+          "input": "outlands-metric-snapshots-v1 JSON",
+          "output": "outlands-metric-snapshots-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_metric_snapshot_reconciler.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-metric-snapshots-report-v1",
+              "telemetry_collected": false,
+              "services_contacted": false,
+              "causation_inferred": false
+            }
+          }
+        },
+        "effects": "The demo checks required-series coverage, recorded values and whether histogram counts match the supplied buckets.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_metric_snapshot_reconciler-1.0.0-py3-none-any.whl",
+          "sha256": "c3bb0799d55b7140406b01545ca34ba06d0679150038c8955e664927608a5587",
+          "tag": "metrics-traces-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/metrics-traces-wheels-v1.0.0/outlands_metric_snapshot_reconciler-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/metrics-traces-wheels-v1.0.0/integrations/metrics-traces/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/metrics-traces-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/metrics-traces-wheels-v1.0.0/tools/metric-snapshot-reconciler/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-metric-snapshot-reconciler @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/metrics-traces-wheels-v1.0.0/outlands_metric_snapshot_reconciler-1.0.0-py3-none-any.whl --hash=sha256:c3bb0799d55b7140406b01545ca34ba06d0679150038c8955e664927608a5587",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/metrics-traces/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "trace-structure-checker",
@@ -7216,7 +7336,67 @@
         "data-services-stack"
       ],
       "relationship_status": "documented_use_case_only",
-      "source_guide": "tools/trace-structure-checker/README.md"
+      "source_guide": "tools/trace-structure-checker/README.md",
+      "project_quickstart": {
+        "tag": "metrics-traces-wheels-v1.0.0",
+        "workflow_guide": "integrations/metrics-traces/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-trace-structure-checker",
+        "interface": {
+          "cli": "outlands-trace-structure-checker",
+          "python_api": "outlands_trace_structure_checker.traces.check(raw_json_bytes)",
+          "input": "outlands-trace-structure-v1 JSON",
+          "output": "outlands-trace-structure-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_trace_structure_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-trace-structure-report-v1",
+              "telemetry_collected": false,
+              "services_contacted": false,
+              "causation_inferred": false
+            }
+          }
+        },
+        "effects": "The demo checks the saved span graph, intervals and expected spans in a fictional report run.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_trace_structure_checker-1.0.0-py3-none-any.whl",
+          "sha256": "3ee1acf4ced6ae215e491c7c5fa7d5dd6275b397ee03fa2b3f69de57c6789512",
+          "tag": "metrics-traces-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/metrics-traces-wheels-v1.0.0/outlands_trace_structure_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/metrics-traces-wheels-v1.0.0/integrations/metrics-traces/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/metrics-traces-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/metrics-traces-wheels-v1.0.0/tools/trace-structure-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-trace-structure-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/metrics-traces-wheels-v1.0.0/outlands_trace_structure_checker-1.0.0-py3-none-any.whl --hash=sha256:3ee1acf4ced6ae215e491c7c5fa7d5dd6275b397ee03fa2b3f69de57c6789512",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/metrics-traces/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "metric-trace-correlation-checker",
@@ -7252,7 +7432,67 @@
         "data-services-stack"
       ],
       "relationship_status": "documented_use_case_only",
-      "source_guide": "tools/metric-trace-correlation-checker/README.md"
+      "source_guide": "tools/metric-trace-correlation-checker/README.md",
+      "project_quickstart": {
+        "tag": "metrics-traces-wheels-v1.0.0",
+        "workflow_guide": "integrations/metrics-traces/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-metric-trace-correlation-checker",
+        "interface": {
+          "cli": "outlands-metric-trace-correlation-checker",
+          "python_api": "outlands_metric_trace_correlation_checker.correlations.check(raw_json_bytes)",
+          "input": "outlands-metric-trace-correlations-v1 JSON",
+          "output": "outlands-metric-trace-correlations-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_metric_trace_correlation_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-metric-trace-correlations-report-v1",
+              "telemetry_collected": false,
+              "services_contacted": false,
+              "causation_inferred": false
+            }
+          }
+        },
+        "effects": "The demo checks an explicit link between a saved point and a pinned span in the same run, including its time bounds.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_metric_trace_correlation_checker-1.0.0-py3-none-any.whl",
+          "sha256": "71b1476d2463903bc07a71e360f26be75b336fe8a77f83d7fe13fd582ee4f3a0",
+          "tag": "metrics-traces-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/metrics-traces-wheels-v1.0.0/outlands_metric_trace_correlation_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/metrics-traces-wheels-v1.0.0/integrations/metrics-traces/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/metrics-traces-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/metrics-traces-wheels-v1.0.0/tools/metric-trace-correlation-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-metric-trace-correlation-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/metrics-traces-wheels-v1.0.0/outlands_metric_trace_correlation_checker-1.0.0-py3-none-any.whl --hash=sha256:71b1476d2463903bc07a71e360f26be75b336fe8a77f83d7fe13fd582ee4f3a0",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/metrics-traces/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "api-operation-contract-checker",

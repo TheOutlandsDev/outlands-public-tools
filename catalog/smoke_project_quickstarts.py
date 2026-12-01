@@ -160,6 +160,23 @@ WORKFLOWS = {
             'browser_started': False,
         },
     },
+    'metrics-traces-wheels-v1.0.0': {
+        'directory': 'metrics-traces',
+        'script': 'exercise.py',
+        'expected': {
+            'status': 'PASS',
+            'metric_points': 3,
+            'spans': 3,
+            'required_links': 1,
+            'link_start': 'included',
+            'link_end': 'excluded',
+            'missing_metric': 'correlation withheld',
+            'missing_span': 'REVIEW_REQUIRED',
+            'bucket_count_mismatch': 'REVIEW_REQUIRED',
+            'stale_pin': 'assessment withheld',
+            'causation_inferred': False,
+        },
+    },
 }
 
 
