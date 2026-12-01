@@ -5068,7 +5068,67 @@
         "data-services-stack"
       ],
       "relationship_status": "documented_use_case_only",
-      "source_guide": "tools/cache-key-contract-checker/README.md"
+      "source_guide": "tools/cache-key-contract-checker/README.md",
+      "project_quickstart": {
+        "tag": "cache-retry-wheels-v1.0.0",
+        "workflow_guide": "integrations/cache-retry/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-cache-key-contract-checker",
+        "interface": {
+          "cli": "outlands-cache-key-contract-checker",
+          "python_api": "outlands_cache_key_contract_checker.keys.check(raw_json_bytes)",
+          "input": "outlands-cache-key-v1 JSON",
+          "output": "outlands-cache-key-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_cache_key_contract_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-cache-key-report-v1",
+              "cache_mutated": false,
+              "execution_performed": false,
+              "retry_authorized": false
+            }
+          }
+        },
+        "effects": "The demo checks key derivation, dependency fingerprints and whether the supplied key is reused consistently.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_cache_key_contract_checker-1.0.0-py3-none-any.whl",
+          "sha256": "9187ea104cc5745ab7afa70568f522caa600ed4e3d4f8979b898e04735d59f1b",
+          "tag": "cache-retry-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/cache-retry-wheels-v1.0.0/outlands_cache_key_contract_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/cache-retry-wheels-v1.0.0/integrations/cache-retry/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/cache-retry-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/cache-retry-wheels-v1.0.0/tools/cache-key-contract-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-cache-key-contract-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/cache-retry-wheels-v1.0.0/outlands_cache_key_contract_checker-1.0.0-py3-none-any.whl --hash=sha256:9187ea104cc5745ab7afa70568f522caa600ed4e3d4f8979b898e04735d59f1b",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/cache-retry/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "cache-freshness-planner",
@@ -5104,7 +5164,67 @@
         "data-services-stack"
       ],
       "relationship_status": "documented_use_case_only",
-      "source_guide": "tools/cache-freshness-planner/README.md"
+      "source_guide": "tools/cache-freshness-planner/README.md",
+      "project_quickstart": {
+        "tag": "cache-retry-wheels-v1.0.0",
+        "workflow_guide": "integrations/cache-retry/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-cache-freshness-planner",
+        "interface": {
+          "cli": "outlands-cache-freshness-planner",
+          "python_api": "outlands_cache_freshness_planner.freshness.check(raw_json_bytes)",
+          "input": "outlands-cache-freshness-v1 JSON",
+          "output": "outlands-cache-freshness-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_cache_freshness_planner.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-cache-freshness-report-v1",
+              "cache_mutated": false,
+              "execution_performed": false,
+              "retry_authorized": false
+            }
+          }
+        },
+        "effects": "The demo assesses a saved entry against an explicit as-of ordinal, lifetime and dependency snapshot.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_cache_freshness_planner-1.0.0-py3-none-any.whl",
+          "sha256": "056ffc3781023eafe35b2e66d91210e51d01994bbd0f7469e7e95638e0dead51",
+          "tag": "cache-retry-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/cache-retry-wheels-v1.0.0/outlands_cache_freshness_planner-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/cache-retry-wheels-v1.0.0/integrations/cache-retry/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/cache-retry-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/cache-retry-wheels-v1.0.0/tools/cache-freshness-planner/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-cache-freshness-planner @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/cache-retry-wheels-v1.0.0/outlands_cache_freshness_planner-1.0.0-py3-none-any.whl --hash=sha256:056ffc3781023eafe35b2e66d91210e51d01994bbd0f7469e7e95638e0dead51",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/cache-retry/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "retry-budget-checker",
@@ -5140,7 +5260,67 @@
         "data-services-stack"
       ],
       "relationship_status": "documented_use_case_only",
-      "source_guide": "tools/retry-budget-checker/README.md"
+      "source_guide": "tools/retry-budget-checker/README.md",
+      "project_quickstart": {
+        "tag": "cache-retry-wheels-v1.0.0",
+        "workflow_guide": "integrations/cache-retry/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-retry-budget-checker",
+        "interface": {
+          "cli": "outlands-retry-budget-checker",
+          "python_api": "outlands_retry_budget_checker.retries.check(raw_json_bytes)",
+          "input": "outlands-retry-budget-v1 JSON",
+          "output": "outlands-retry-budget-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_retry_budget_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-retry-budget-report-v1",
+              "cache_mutated": false,
+              "execution_performed": false,
+              "retry_authorized": false
+            }
+          }
+        },
+        "effects": "The demo compares the recorded attempts with the delay rules and attempt cap and reports eligibility for manual review.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_retry_budget_checker-1.0.0-py3-none-any.whl",
+          "sha256": "a11b5d420752bfec063027324ffb8291748bf9b14f215c1dbd21a5ea73784b32",
+          "tag": "cache-retry-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/cache-retry-wheels-v1.0.0/outlands_retry_budget_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/cache-retry-wheels-v1.0.0/integrations/cache-retry/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/cache-retry-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/cache-retry-wheels-v1.0.0/tools/retry-budget-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-retry-budget-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/cache-retry-wheels-v1.0.0/outlands_retry_budget_checker-1.0.0-py3-none-any.whl --hash=sha256:a11b5d420752bfec063027324ffb8291748bf9b14f215c1dbd21a5ea73784b32",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/cache-retry/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "idempotency-ledger-reconciler",
@@ -5176,7 +5356,67 @@
         "data-services-stack"
       ],
       "relationship_status": "documented_use_case_only",
-      "source_guide": "tools/idempotency-ledger-reconciler/README.md"
+      "source_guide": "tools/idempotency-ledger-reconciler/README.md",
+      "project_quickstart": {
+        "tag": "cache-retry-wheels-v1.0.0",
+        "workflow_guide": "integrations/cache-retry/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-idempotency-ledger-reconciler",
+        "interface": {
+          "cli": "outlands-idempotency-ledger-reconciler",
+          "python_api": "outlands_idempotency_ledger_reconciler.ledger.check(raw_json_bytes)",
+          "input": "outlands-idempotency-ledger-v1 JSON",
+          "output": "outlands-idempotency-ledger-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_idempotency_ledger_reconciler.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-idempotency-ledger-report-v1",
+              "cache_mutated": false,
+              "execution_performed": false,
+              "retry_authorized": false
+            }
+          }
+        },
+        "effects": "The demo checks that declared operation, payload and result hashes agree and reports the supplied terminal claim.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_idempotency_ledger_reconciler-1.0.0-py3-none-any.whl",
+          "sha256": "96c11091fc26351f765829278c8f7b2ae0067d20eec6f20a84d7631ab4c4f452",
+          "tag": "cache-retry-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/cache-retry-wheels-v1.0.0/outlands_idempotency_ledger_reconciler-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/cache-retry-wheels-v1.0.0/integrations/cache-retry/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/cache-retry-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/cache-retry-wheels-v1.0.0/tools/idempotency-ledger-reconciler/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-idempotency-ledger-reconciler @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/cache-retry-wheels-v1.0.0/outlands_idempotency_ledger_reconciler-1.0.0-py3-none-any.whl --hash=sha256:96c11091fc26351f765829278c8f7b2ae0067d20eec6f20a84d7631ab4c4f452",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/cache-retry/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "review-queue-contract-checker",
