@@ -5976,7 +5976,67 @@
         "reliability-incident-workbench"
       ],
       "relationship_status": "documented_use_case_only",
-      "source_guide": "tools/component-health-snapshot-checker/README.md"
+      "source_guide": "tools/component-health-snapshot-checker/README.md",
+      "project_quickstart": {
+        "tag": "reliability-incident-wheels-v1.0.0",
+        "workflow_guide": "integrations/reliability-incident/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-component-health-snapshot-checker",
+        "interface": {
+          "cli": "outlands-component-health-snapshot-checker",
+          "python_api": "outlands_component_health_snapshot_checker.health.check(raw_json_bytes)",
+          "input": "outlands-component-health-v1 JSON",
+          "output": "outlands-component-health-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_component_health_snapshot_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-component-health-report-v1",
+              "actual_health_verified": false,
+              "recovery_authorized": false,
+              "recovery_performed": false
+            }
+          }
+        },
+        "effects": "The demo checks whether selected fictional observations declare a healthy state and satisfy the age limit.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_component_health_snapshot_checker-1.0.0-py3-none-any.whl",
+          "sha256": "08f843e02c31c58a212f1b74a0f16f60d5259f48a3ae0a939600a1f968172d9f",
+          "tag": "reliability-incident-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/reliability-incident-wheels-v1.0.0/outlands_component_health_snapshot_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/reliability-incident-wheels-v1.0.0/integrations/reliability-incident/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/reliability-incident-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/reliability-incident-wheels-v1.0.0/tools/component-health-snapshot-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-component-health-snapshot-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/reliability-incident-wheels-v1.0.0/outlands_component_health_snapshot_checker-1.0.0-py3-none-any.whl --hash=sha256:08f843e02c31c58a212f1b74a0f16f60d5259f48a3ae0a939600a1f968172d9f",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/reliability-incident/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "incident-timeline-checker",
@@ -6012,7 +6072,67 @@
         "reliability-incident-workbench"
       ],
       "relationship_status": "documented_use_case_only",
-      "source_guide": "tools/incident-timeline-checker/README.md"
+      "source_guide": "tools/incident-timeline-checker/README.md",
+      "project_quickstart": {
+        "tag": "reliability-incident-wheels-v1.0.0",
+        "workflow_guide": "integrations/reliability-incident/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-incident-timeline-checker",
+        "interface": {
+          "cli": "outlands-incident-timeline-checker",
+          "python_api": "outlands_incident_timeline_checker.incidents.check(raw_json_bytes)",
+          "input": "outlands-incident-timeline-v1 JSON",
+          "output": "outlands-incident-timeline-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_incident_timeline_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-incident-timeline-report-v1",
+              "actual_health_verified": false,
+              "recovery_authorized": false,
+              "recovery_performed": false
+            }
+          }
+        },
+        "effects": "The demo checks a saved incident history and reports the declared resolution state at the selected review point.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_incident_timeline_checker-1.0.0-py3-none-any.whl",
+          "sha256": "4b569d16c78833c58bebfe17cc9842fc1ca03b7fedb3857fb237fe857ae4ae2a",
+          "tag": "reliability-incident-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/reliability-incident-wheels-v1.0.0/outlands_incident_timeline_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/reliability-incident-wheels-v1.0.0/integrations/reliability-incident/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/reliability-incident-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/reliability-incident-wheels-v1.0.0/tools/incident-timeline-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-incident-timeline-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/reliability-incident-wheels-v1.0.0/outlands_incident_timeline_checker-1.0.0-py3-none-any.whl --hash=sha256:4b569d16c78833c58bebfe17cc9842fc1ca03b7fedb3857fb237fe857ae4ae2a",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/reliability-incident/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "alert-correlation-planner",
@@ -6048,7 +6168,67 @@
         "reliability-incident-workbench"
       ],
       "relationship_status": "documented_use_case_only",
-      "source_guide": "tools/alert-correlation-planner/README.md"
+      "source_guide": "tools/alert-correlation-planner/README.md",
+      "project_quickstart": {
+        "tag": "reliability-incident-wheels-v1.0.0",
+        "workflow_guide": "integrations/reliability-incident/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-alert-correlation-planner",
+        "interface": {
+          "cli": "outlands-alert-correlation-planner",
+          "python_api": "outlands_alert_correlation_planner.alerts.check(raw_json_bytes)",
+          "input": "outlands-alert-correlation-v1 JSON",
+          "output": "outlands-alert-correlation-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_alert_correlation_planner.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-alert-correlation-report-v1",
+              "actual_health_verified": false,
+              "recovery_authorized": false,
+              "recovery_performed": false
+            }
+          }
+        },
+        "effects": "The demo groups saved alerts by component and key using a window anchored to the first alert in each group.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_alert_correlation_planner-1.0.0-py3-none-any.whl",
+          "sha256": "0c6e8bcb2b09fcbfc180780dc446a4ee9b174f558f9fbaf524eed3c32cd922ed",
+          "tag": "reliability-incident-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/reliability-incident-wheels-v1.0.0/outlands_alert_correlation_planner-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/reliability-incident-wheels-v1.0.0/integrations/reliability-incident/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/reliability-incident-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/reliability-incident-wheels-v1.0.0/tools/alert-correlation-planner/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-alert-correlation-planner @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/reliability-incident-wheels-v1.0.0/outlands_alert_correlation_planner-1.0.0-py3-none-any.whl --hash=sha256:0c6e8bcb2b09fcbfc180780dc446a4ee9b174f558f9fbaf524eed3c32cd922ed",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/reliability-incident/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "recovery-readiness-planner",
@@ -6084,7 +6264,67 @@
         "reliability-incident-workbench"
       ],
       "relationship_status": "documented_use_case_only",
-      "source_guide": "tools/recovery-readiness-planner/README.md"
+      "source_guide": "tools/recovery-readiness-planner/README.md",
+      "project_quickstart": {
+        "tag": "reliability-incident-wheels-v1.0.0",
+        "workflow_guide": "integrations/reliability-incident/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-recovery-readiness-planner",
+        "interface": {
+          "cli": "outlands-recovery-readiness-planner",
+          "python_api": "outlands_recovery_readiness_planner.recovery.check(raw_json_bytes)",
+          "input": "outlands-recovery-readiness-v1 JSON",
+          "output": "outlands-recovery-readiness-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_recovery_readiness_planner.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-recovery-readiness-report-v1",
+              "actual_health_verified": false,
+              "recovery_authorized": false,
+              "recovery_performed": false
+            }
+          }
+        },
+        "effects": "The demo checks required evidence roles and freshness against a pinned incident revision and reports readiness for manual review.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_recovery_readiness_planner-1.0.0-py3-none-any.whl",
+          "sha256": "f3423413cc204df2bf3ba5e9094ec1ab3d597fd7115c8945eac3459b1af9151c",
+          "tag": "reliability-incident-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/reliability-incident-wheels-v1.0.0/outlands_recovery_readiness_planner-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/reliability-incident-wheels-v1.0.0/integrations/reliability-incident/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/reliability-incident-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/reliability-incident-wheels-v1.0.0/tools/recovery-readiness-planner/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-recovery-readiness-planner @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/reliability-incident-wheels-v1.0.0/outlands_recovery_readiness_planner-1.0.0-py3-none-any.whl --hash=sha256:f3423413cc204df2bf3ba5e9094ec1ab3d597fd7115c8945eac3459b1af9151c",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/reliability-incident/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "availability-exception-planner",

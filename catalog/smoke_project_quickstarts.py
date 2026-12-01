@@ -177,6 +177,21 @@ WORKFLOWS = {
             'causation_inferred': False,
         },
     },
+    'reliability-incident-wheels-v1.0.0': {
+        'directory': 'reliability-incident',
+        'script': 'exercise.py',
+        'expected': {
+            'status': 'PASS',
+            'health': 'PASS',
+            'timeline': 'PASS',
+            'alert_groups': 2,
+            'recovery': 'PASS',
+            'valid_unresolved_timeline': 'PASS',
+            'unresolved_recovery': 'REVIEW_REQUIRED',
+            'freshness_boundary': 'inclusive',
+            'stale_binding': 'assessment withheld',
+        },
+    },
 }
 
 
