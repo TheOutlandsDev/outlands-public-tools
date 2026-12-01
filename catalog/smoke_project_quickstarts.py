@@ -177,6 +177,21 @@ WORKFLOWS = {
             'causation_inferred': False,
         },
     },
+    'reliability-incident-wheels-v1.0.0': {
+        'directory': 'reliability-incident',
+        'script': 'exercise.py',
+        'expected': {
+            'status': 'PASS',
+            'health': 'PASS',
+            'timeline': 'PASS',
+            'alert_groups': 2,
+            'recovery': 'PASS',
+            'valid_unresolved_timeline': 'PASS',
+            'unresolved_recovery': 'REVIEW_REQUIRED',
+            'freshness_boundary': 'inclusive',
+            'stale_binding': 'assessment withheld',
+        },
+    },
 }
 
 
@@ -197,6 +212,19 @@ def run(argv, folder, scripts=None, expected_code=0):
     return result.stdout
 
 
+def install_wheels(argv, folder, scripts):
+    # A fresh download must still pass the exact hash check before pip installs it.
+    download = [*argv, '--no-cache-dir']
+    for attempt in range(3):
+        try:
+            return run(argv if attempt == 0 else download, folder, scripts)
+        except ValueError as error:
+            if attempt == 2 or 'THESE PACKAGES DO NOT MATCH THE HASHES' not in str(error):
+                raise
+            print('Wheel download failed hash verification. Retrying without the pip cache.',
+                  flush=True)
+
+
 def verify_example(tool_id, quickstart, folder):
     asset, setup, example = (quickstart[key] for key in ('asset', 'setup', 'example'))
     scripts = None
@@ -204,7 +232,7 @@ def verify_example(tool_id, quickstart, folder):
         run(['python', '-m', 'venv', '.venv'], folder)
         scripts = folder / '.venv' / ('Scripts' if os.name == 'nt' else 'bin')
         (folder / setup['requirements_file']).write_text(setup['requirement'] + '\n', encoding='utf-8')
-        run(setup['argv'], folder, scripts)
+        install_wheels(setup['argv'], folder, scripts)
     else:
         raw = fetch(asset['url'])
         if hashlib.sha256(raw).hexdigest() != asset['sha256']:
@@ -264,8 +292,8 @@ def verify_workflow(workflow, quickstarts, folder):
         shutil.copyfile(source / filename, folder / filename)
     run(['python', '-m', 'venv', '.venv'], folder)
     scripts = folder / '.venv' / ('Scripts' if os.name == 'nt' else 'bin')
-    run(['python', '-m', 'pip', 'install', '--require-hashes', '--only-binary=:all:',
-         '-r', requirements], folder, scripts)
+    install_wheels(['python', '-m', 'pip', 'install', '--require-hashes', '--only-binary=:all:',
+                    '-r', requirements], folder, scripts)
     result = json.loads(run(['python', '-B', script], folder, scripts))
     if any(result.get(key) != value for key, value in workflow['expected'].items()):
         raise ValueError(f"Unexpected {workflow['directory']} workflow report: {result}")

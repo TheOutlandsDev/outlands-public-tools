@@ -794,6 +794,78 @@
       },
       "effects": "The demo checks an explicit link between a saved point and a pinned span in the same run, including its time bounds."
     },
+    "component-health-snapshot-checker": {
+      "tag": "reliability-incident-wheels-v1.0.0",
+      "workflow_guide": "integrations/reliability-incident/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-component-health-snapshot-checker",
+      "interface": {
+        "cli": "outlands-component-health-snapshot-checker",
+        "python_api": "outlands_component_health_snapshot_checker.health.check(raw_json_bytes)",
+        "input": "outlands-component-health-v1 JSON",
+        "output": "outlands-component-health-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_component_health_snapshot_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-component-health-report-v1", "actual_health_verified": false, "recovery_authorized": false, "recovery_performed": false}}
+      },
+      "effects": "The demo checks whether selected fictional observations declare a healthy state and satisfy the age limit."
+    },
+    "incident-timeline-checker": {
+      "tag": "reliability-incident-wheels-v1.0.0",
+      "workflow_guide": "integrations/reliability-incident/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-incident-timeline-checker",
+      "interface": {
+        "cli": "outlands-incident-timeline-checker",
+        "python_api": "outlands_incident_timeline_checker.incidents.check(raw_json_bytes)",
+        "input": "outlands-incident-timeline-v1 JSON",
+        "output": "outlands-incident-timeline-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_incident_timeline_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-incident-timeline-report-v1", "actual_health_verified": false, "recovery_authorized": false, "recovery_performed": false}}
+      },
+      "effects": "The demo checks a saved incident history and reports the declared resolution state at the selected review point."
+    },
+    "alert-correlation-planner": {
+      "tag": "reliability-incident-wheels-v1.0.0",
+      "workflow_guide": "integrations/reliability-incident/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-alert-correlation-planner",
+      "interface": {
+        "cli": "outlands-alert-correlation-planner",
+        "python_api": "outlands_alert_correlation_planner.alerts.check(raw_json_bytes)",
+        "input": "outlands-alert-correlation-v1 JSON",
+        "output": "outlands-alert-correlation-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_alert_correlation_planner.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-alert-correlation-report-v1", "actual_health_verified": false, "recovery_authorized": false, "recovery_performed": false}}
+      },
+      "effects": "The demo groups saved alerts by component and key using a window anchored to the first alert in each group."
+    },
+    "recovery-readiness-planner": {
+      "tag": "reliability-incident-wheels-v1.0.0",
+      "workflow_guide": "integrations/reliability-incident/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-recovery-readiness-planner",
+      "interface": {
+        "cli": "outlands-recovery-readiness-planner",
+        "python_api": "outlands_recovery_readiness_planner.recovery.check(raw_json_bytes)",
+        "input": "outlands-recovery-readiness-v1 JSON",
+        "output": "outlands-recovery-readiness-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_recovery_readiness_planner.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-recovery-readiness-report-v1", "actual_health_verified": false, "recovery_authorized": false, "recovery_performed": false}}
+      },
+      "effects": "The demo checks required evidence roles and freshness against a pinned incident revision and reports readiness for manual review."
+    },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",
       "runtime": "Python >=3.12.7,<3.16",

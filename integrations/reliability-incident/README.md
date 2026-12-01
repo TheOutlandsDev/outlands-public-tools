@@ -17,6 +17,9 @@ limits. Health is not measured, alerts are not sent, and recovery is not perform
 Timeline PASS does not establish resolution; a critical alert group may PASS its
 grouping rules. Actual observation, evidence and authority remain unverified.
 
+[Run the project quickstart](PROJECT-QUICKSTART.md) for the hash-pinned install
+and offline incident and recovery evidence review.
+
 ## Install one tool or the four-tool collection
 
 Download the selected wheel(s), MANIFEST.json and SHA256SUMS.txt from the
