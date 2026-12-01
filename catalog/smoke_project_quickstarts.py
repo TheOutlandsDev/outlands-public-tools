@@ -211,6 +211,19 @@ WORKFLOWS = {
             'deploy_authorized': False,
         },
     },
+    'probability-integrity-wheels-v1.0.0': {
+        'directory': 'probability-integrity',
+        'script': 'exercise.py',
+        'expected': {
+            'status': 'PASS',
+            'fictional_cases': 4,
+            'total_squared_error': '3/8',
+            'mean_squared_error': '3/32',
+            'weighted_absolute_bin_gap': '1/4',
+            'map_change': 'REVIEW_REQUIRED',
+            'missing_outcome_metrics': None,
+        },
+    },
 }
 
 

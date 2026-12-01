@@ -13,6 +13,9 @@ the runtime code uses only the standard library.
 | [Reliability Bin Reporter](../../tools/reliability-bin-reporter/README.md) | Inspect supplied predictions and outcomes in fixed ranges chosen by the caller. | Three HVAC bins have weighted absolute gap 1/4. | Descriptive differences for those cases and bin choices. |
 | [Calibration Map Checker](../../tools/calibration-map-checker/README.md) | Review a proposed map's shape and revision before a separate project decision. | An unchanged map passes; changing its midpoint to 0.6 with a newer revision requires review. | Declared domain, monotonicity and revision consistency. |
 
+[Run the project quickstart](PROJECT-QUICKSTART.md) for the hash-pinned install
+and offline probability review exercise.
+
 ## Install one tool or all four
 
 Download the wheel(s), `MANIFEST.json` and `SHA256SUMS.txt` from the

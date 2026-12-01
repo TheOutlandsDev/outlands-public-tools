@@ -61,7 +61,7 @@ def check_paths(page, url, data):
                     'answer-evidence-checker', 'evidence-completeness-checker',
                     'idempotency-ledger-reconciler', 'ui-interaction-scenario-comparator',
                     'metric-trace-correlation-checker', 'recovery-readiness-planner',
-                    'candidate-evaluation-gate-planner'):
+                    'candidate-evaluation-gate-planner', 'calibration-map-checker'):
         quickstart = tools[tool_id]
         page.locator('#project-quickstart-list').get_by_role('link', name=quickstart['title'], exact=True).click()
         expect(page.locator(f'#tool-{tool_id} .project-quickstart')

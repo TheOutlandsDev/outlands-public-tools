@@ -938,6 +938,78 @@
       },
       "effects": "The demo compares saved predictions on the same cohort and reports eligibility for manual review under the supplied criteria."
     },
+    "probability-vector-checker": {
+      "tag": "probability-integrity-wheels-v1.0.0",
+      "workflow_guide": "integrations/probability-integrity/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-probability-vector-checker",
+      "interface": {
+        "cli": "outlands-probability-vector-checker",
+        "python_api": "outlands_probability_vector_checker.vectors.check(raw_json_bytes)",
+        "input": "outlands-probability-vector-v1 JSON",
+        "output": "outlands-probability-vector-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_probability_vector_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-probability-vector-report-v1", "inference_performed": false, "calibration_established": false}}
+      },
+      "effects": "The demo checks declared classes, bounds and exact vector totals for four saved fictional cases."
+    },
+    "binary-probability-error-calculator": {
+      "tag": "probability-integrity-wheels-v1.0.0",
+      "workflow_guide": "integrations/probability-integrity/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-binary-probability-error-calculator",
+      "interface": {
+        "cli": "outlands-binary-probability-error-calculator",
+        "python_api": "outlands_binary_probability_error_calculator.errors.check(raw_json_bytes)",
+        "input": "outlands-binary-probability-error-v1 JSON",
+        "output": "outlands-binary-probability-error-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_binary_probability_error_calculator.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-binary-probability-error-report-v1", "inference_performed": false, "calibration_established": false}}
+      },
+      "effects": "The demo computes total and mean squared probability error for the complete supplied cohort."
+    },
+    "reliability-bin-reporter": {
+      "tag": "probability-integrity-wheels-v1.0.0",
+      "workflow_guide": "integrations/probability-integrity/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-reliability-bin-reporter",
+      "interface": {
+        "cli": "outlands-reliability-bin-reporter",
+        "python_api": "outlands_reliability_bin_reporter.bins.check(raw_json_bytes)",
+        "input": "outlands-reliability-bins-v1 JSON",
+        "output": "outlands-reliability-bin-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_reliability_bin_reporter.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-reliability-bin-report-v1", "inference_performed": false, "calibration_established": false}}
+      },
+      "effects": "The demo compares mean predictions with observed outcome rates in caller-selected bins."
+    },
+    "calibration-map-checker": {
+      "tag": "probability-integrity-wheels-v1.0.0",
+      "workflow_guide": "integrations/probability-integrity/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-calibration-map-checker",
+      "interface": {
+        "cli": "outlands-calibration-map-checker",
+        "python_api": "outlands_calibration_map_checker.maps.check(raw_json_bytes)",
+        "input": "outlands-calibration-map-v1 JSON",
+        "output": "outlands-calibration-map-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_calibration_map_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-calibration-map-report-v1", "inference_performed": false, "calibration_established": false, "mapping_applied": false}}
+      },
+      "effects": "The demo checks the supplied map range, monotonicity and revision without applying a map."
+    },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",
       "runtime": "Python >=3.12.7,<3.16",
