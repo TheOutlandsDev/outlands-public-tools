@@ -192,6 +192,25 @@ WORKFLOWS = {
             'stale_binding': 'assessment withheld',
         },
     },
+    'ai-decision-contracts-wheels-v1.0.0': {
+        'directory': 'ai-decision-contracts',
+        'script': 'exercise.py',
+        'expected': {
+            'status': 'PASS',
+            'prompt_change': 'REVIEW_REQUIRED',
+            'taxonomy_mapping': 'PASS',
+            'ambiguous_mapping': 'REVIEW_REQUIRED',
+            'score_policy': 'PASS',
+            'wrong_saved_decision': 'REVIEW_REQUIRED',
+            'baseline_accuracy': '1/3',
+            'candidate_accuracy': '2/3',
+            'abstentions_per_run': 1,
+            'eligible_for_manual_review': True,
+            'stricter_threshold': 'REVIEW_REQUIRED',
+            'stale_prompt_pin': 'metrics withheld',
+            'deploy_authorized': False,
+        },
+    },
 }
 
 

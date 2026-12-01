@@ -866,6 +866,78 @@
       },
       "effects": "The demo checks required evidence roles and freshness against a pinned incident revision and reports readiness for manual review."
     },
+    "prompt-contract-diff": {
+      "tag": "ai-decision-contracts-wheels-v1.0.0",
+      "workflow_guide": "integrations/ai-decision-contracts/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-prompt-contract-diff",
+      "interface": {
+        "cli": "outlands-prompt-contract-diff",
+        "python_api": "outlands_prompt_contract_diff.prompts.check(raw_json_bytes)",
+        "input": "outlands-prompt-contract-diff-v1 JSON",
+        "output": "outlands-prompt-contract-review-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_prompt_contract_diff.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-prompt-contract-review-v1", "target_changes_performed": false, "prompt_rendered": false, "inference_performed": false}}
+      },
+      "effects": "The demo compares saved prompt definitions and reports changes to messages, variables, output fields and taxonomy."
+    },
+    "label-mapping-contract-checker": {
+      "tag": "ai-decision-contracts-wheels-v1.0.0",
+      "workflow_guide": "integrations/ai-decision-contracts/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-label-mapping-contract-checker",
+      "interface": {
+        "cli": "outlands-label-mapping-contract-checker",
+        "python_api": "outlands_label_mapping_contract_checker.labels.check(raw_json_bytes)",
+        "input": "outlands-label-mapping-v1 JSON",
+        "output": "outlands-label-mapping-review-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_label_mapping_contract_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-label-mapping-review-v1", "target_changes_performed": false, "records_relabelled": false}}
+      },
+      "effects": "The demo reviews a fictional label rename and checks the mapping under the supplied taxonomy revisions."
+    },
+    "score-abstention-policy-checker": {
+      "tag": "ai-decision-contracts-wheels-v1.0.0",
+      "workflow_guide": "integrations/ai-decision-contracts/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-score-abstention-policy-checker",
+      "interface": {
+        "cli": "outlands-score-abstention-policy-checker",
+        "python_api": "outlands_score_abstention_policy_checker.scores.check(raw_json_bytes)",
+        "input": "outlands-score-abstention-v1 JSON",
+        "output": "outlands-score-abstention-review-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_score_abstention_policy_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-score-abstention-review-v1", "target_changes_performed": false, "inference_performed": false, "summary": {"cases": 3, "abstentions": 1, "declaration_mismatches": 0}}}
+      },
+      "effects": "The demo reproduces the labels and abstention from saved scores under the declared policy."
+    },
+    "candidate-evaluation-gate-planner": {
+      "tag": "ai-decision-contracts-wheels-v1.0.0",
+      "workflow_guide": "integrations/ai-decision-contracts/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-candidate-evaluation-gate-planner",
+      "interface": {
+        "cli": "outlands-candidate-evaluation-gate-planner",
+        "python_api": "outlands_candidate_evaluation_gate_planner.gates.check(raw_json_bytes)",
+        "input": "outlands-candidate-evaluation-gate-v1 JSON",
+        "output": "outlands-candidate-evaluation-review-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_candidate_evaluation_gate_planner.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-candidate-evaluation-review-v1", "target_changes_performed": false, "deploy_authorized": false, "release_performed": false}}
+      },
+      "effects": "The demo compares saved predictions on the same cohort and reports eligibility for manual review under the supplied criteria."
+    },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",
       "runtime": "Python >=3.12.7,<3.16",
