@@ -2395,7 +2395,71 @@
         "corpus-model-workbench"
       ],
       "relationship_status": "documented_use_case_only",
-      "source_guide": "tools/context-manifest-checker/README.md"
+      "source_guide": "tools/context-manifest-checker/README.md",
+      "project_quickstart": {
+        "tag": "document-evidence-wheels-v1.0.0",
+        "workflow_guide": "integrations/document-evidence/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-context-manifest-checker",
+        "interface": {
+          "cli": "outlands-context-manifest-checker",
+          "python_api": "outlands_context_manifest_checker.context_manifest.check(raw_json_bytes)",
+          "input": "outlands-context-manifest-v1 JSON",
+          "output": "outlands-context-manifest-review-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_context_manifest_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-context-manifest-review-v1",
+              "target_changes_performed": false,
+              "dependency_order": [
+                "garden",
+                "meadow",
+                "orchard"
+              ],
+              "execution_performed": false
+            }
+          }
+        },
+        "effects": "The demo verifies supplied UTF-8 text hashes and revision pins, then reports a dependency order for the fictional documents.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_context_manifest_checker-1.0.0-py3-none-any.whl",
+          "sha256": "fd9d27a67d74bbf9b41ea3ad7fb1b24ebed018a94261bf64198e54c3ca225f9f",
+          "tag": "document-evidence-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/document-evidence-wheels-v1.0.0/outlands_context_manifest_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/document-evidence-wheels-v1.0.0/integrations/document-evidence/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/document-evidence-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/document-evidence-wheels-v1.0.0/tools/context-manifest-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-context-manifest-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/document-evidence-wheels-v1.0.0/outlands_context_manifest_checker-1.0.0-py3-none-any.whl --hash=sha256:fd9d27a67d74bbf9b41ea3ad7fb1b24ebed018a94261bf64198e54c3ca225f9f",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/document-evidence/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "document-chunk-planner",
@@ -2431,7 +2495,68 @@
         "corpus-model-workbench"
       ],
       "relationship_status": "documented_use_case_only",
-      "source_guide": "tools/document-chunk-planner/README.md"
+      "source_guide": "tools/document-chunk-planner/README.md",
+      "project_quickstart": {
+        "tag": "document-evidence-wheels-v1.0.0",
+        "workflow_guide": "integrations/document-evidence/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-document-chunk-planner",
+        "interface": {
+          "cli": "outlands-document-chunk-planner",
+          "python_api": "outlands_document_chunk_planner.chunks.plan(raw_json_bytes)",
+          "input": "outlands-document-chunks-v1 JSON",
+          "output": "outlands-document-chunk-plan-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_document_chunk_planner.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-document-chunk-plan-v1",
+              "target_changes_performed": false,
+              "chunk_count": 3,
+              "offset_unit": "UNICODE_CODE_POINT",
+              "text_emitted": false
+            }
+          }
+        },
+        "effects": "The demo reports overlapping Unicode code-point windows and substring hashes without emitting document text.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_document_chunk_planner-1.0.0-py3-none-any.whl",
+          "sha256": "059443458b699b59c2ec6bae3fd72a4f49363ede80d4b4d41057fc183a487484",
+          "tag": "document-evidence-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/document-evidence-wheels-v1.0.0/outlands_document_chunk_planner-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/document-evidence-wheels-v1.0.0/integrations/document-evidence/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/document-evidence-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/document-evidence-wheels-v1.0.0/tools/document-chunk-planner/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-document-chunk-planner @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/document-evidence-wheels-v1.0.0/outlands_document_chunk_planner-1.0.0-py3-none-any.whl --hash=sha256:059443458b699b59c2ec6bae3fd72a4f49363ede80d4b4d41057fc183a487484",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/document-evidence/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "retrieval-evaluation-calculator",
@@ -2467,7 +2592,79 @@
         "corpus-model-workbench"
       ],
       "relationship_status": "documented_use_case_only",
-      "source_guide": "tools/retrieval-evaluation-calculator/README.md"
+      "source_guide": "tools/retrieval-evaluation-calculator/README.md",
+      "project_quickstart": {
+        "tag": "document-evidence-wheels-v1.0.0",
+        "workflow_guide": "integrations/document-evidence/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-retrieval-evaluation-calculator",
+        "interface": {
+          "cli": "outlands-retrieval-evaluation-calculator",
+          "python_api": "outlands_retrieval_evaluation_calculator.retrieval.calculate(raw_json_bytes)",
+          "input": "outlands-retrieval-evaluation-v1 JSON",
+          "output": "outlands-retrieval-metrics-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_retrieval_evaluation_calculator.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-retrieval-metrics-v1",
+              "target_changes_performed": false,
+              "metrics": {
+                "macro_precision_at_k": {
+                  "numerator": "1",
+                  "denominator": "2"
+                },
+                "macro_recall_at_k": {
+                  "numerator": "3",
+                  "denominator": "4"
+                },
+                "mean_reciprocal_rank_at_k": {
+                  "numerator": "3",
+                  "denominator": "4"
+                }
+              }
+            }
+          }
+        },
+        "effects": "The demo scores saved rankings against supplied relevance judgments. It runs offline and returns exact fractions.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_retrieval_evaluation_calculator-1.0.0-py3-none-any.whl",
+          "sha256": "a682986de28399193dc0ffe5a12aa1454bcca30173b6d82e891e556b3a381dc4",
+          "tag": "document-evidence-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/document-evidence-wheels-v1.0.0/outlands_retrieval_evaluation_calculator-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/document-evidence-wheels-v1.0.0/integrations/document-evidence/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/document-evidence-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/document-evidence-wheels-v1.0.0/tools/retrieval-evaluation-calculator/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-retrieval-evaluation-calculator @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/document-evidence-wheels-v1.0.0/outlands_retrieval_evaluation_calculator-1.0.0-py3-none-any.whl --hash=sha256:a682986de28399193dc0ffe5a12aa1454bcca30173b6d82e891e556b3a381dc4",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/document-evidence/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "answer-evidence-checker",
@@ -2503,7 +2700,68 @@
         "corpus-model-workbench"
       ],
       "relationship_status": "documented_use_case_only",
-      "source_guide": "tools/answer-evidence-checker/README.md"
+      "source_guide": "tools/answer-evidence-checker/README.md",
+      "project_quickstart": {
+        "tag": "document-evidence-wheels-v1.0.0",
+        "workflow_guide": "integrations/document-evidence/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-answer-evidence-checker",
+        "interface": {
+          "cli": "outlands-answer-evidence-checker",
+          "python_api": "outlands_answer_evidence_checker.evidence.check(raw_json_bytes)",
+          "input": "outlands-answer-evidence-v1 JSON",
+          "output": "outlands-answer-evidence-review-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_answer_evidence_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-answer-evidence-review-v1",
+              "target_changes_performed": false,
+              "claim_support_verified": false,
+              "factual_truth_verified": false,
+              "answer_generated": false
+            }
+          }
+        },
+        "effects": "The demo checks citation integrity against fictional source text. Its report leaves claim support and factual truth unverified.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_answer_evidence_checker-1.0.0-py3-none-any.whl",
+          "sha256": "e1953e35601e3b1fe5b7138c4c15aa9ac656780278cf69ad362907a1b0071801",
+          "tag": "document-evidence-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/document-evidence-wheels-v1.0.0/outlands_answer_evidence_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/document-evidence-wheels-v1.0.0/integrations/document-evidence/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/document-evidence-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/document-evidence-wheels-v1.0.0/tools/answer-evidence-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-answer-evidence-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/document-evidence-wheels-v1.0.0/outlands_answer_evidence_checker-1.0.0-py3-none-any.whl --hash=sha256:e1953e35601e3b1fe5b7138c4c15aa9ac656780278cf69ad362907a1b0071801",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/document-evidence/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "intake-mapping-diff",

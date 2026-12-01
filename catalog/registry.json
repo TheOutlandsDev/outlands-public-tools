@@ -434,6 +434,78 @@
       },
       "effects": "The demo compares saved fictional scenarios under two independently checked operation contracts."
     },
+    "context-manifest-checker": {
+      "tag": "document-evidence-wheels-v1.0.0",
+      "workflow_guide": "integrations/document-evidence/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-context-manifest-checker",
+      "interface": {
+        "cli": "outlands-context-manifest-checker",
+        "python_api": "outlands_context_manifest_checker.context_manifest.check(raw_json_bytes)",
+        "input": "outlands-context-manifest-v1 JSON",
+        "output": "outlands-context-manifest-review-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_context_manifest_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-context-manifest-review-v1", "target_changes_performed": false, "dependency_order": ["garden", "meadow", "orchard"], "execution_performed": false}}
+      },
+      "effects": "The demo verifies supplied UTF-8 text hashes and revision pins, then reports a dependency order for the fictional documents."
+    },
+    "document-chunk-planner": {
+      "tag": "document-evidence-wheels-v1.0.0",
+      "workflow_guide": "integrations/document-evidence/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-document-chunk-planner",
+      "interface": {
+        "cli": "outlands-document-chunk-planner",
+        "python_api": "outlands_document_chunk_planner.chunks.plan(raw_json_bytes)",
+        "input": "outlands-document-chunks-v1 JSON",
+        "output": "outlands-document-chunk-plan-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_document_chunk_planner.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-document-chunk-plan-v1", "target_changes_performed": false, "chunk_count": 3, "offset_unit": "UNICODE_CODE_POINT", "text_emitted": false}}
+      },
+      "effects": "The demo reports overlapping Unicode code-point windows and substring hashes without emitting document text."
+    },
+    "retrieval-evaluation-calculator": {
+      "tag": "document-evidence-wheels-v1.0.0",
+      "workflow_guide": "integrations/document-evidence/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-retrieval-evaluation-calculator",
+      "interface": {
+        "cli": "outlands-retrieval-evaluation-calculator",
+        "python_api": "outlands_retrieval_evaluation_calculator.retrieval.calculate(raw_json_bytes)",
+        "input": "outlands-retrieval-evaluation-v1 JSON",
+        "output": "outlands-retrieval-metrics-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_retrieval_evaluation_calculator.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-retrieval-metrics-v1", "target_changes_performed": false, "metrics": {"macro_precision_at_k": {"numerator": "1", "denominator": "2"}, "macro_recall_at_k": {"numerator": "3", "denominator": "4"}, "mean_reciprocal_rank_at_k": {"numerator": "3", "denominator": "4"}}}}
+      },
+      "effects": "The demo scores saved rankings against supplied relevance judgments. It runs offline and returns exact fractions."
+    },
+    "answer-evidence-checker": {
+      "tag": "document-evidence-wheels-v1.0.0",
+      "workflow_guide": "integrations/document-evidence/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-answer-evidence-checker",
+      "interface": {
+        "cli": "outlands-answer-evidence-checker",
+        "python_api": "outlands_answer_evidence_checker.evidence.check(raw_json_bytes)",
+        "input": "outlands-answer-evidence-v1 JSON",
+        "output": "outlands-answer-evidence-review-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_answer_evidence_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-answer-evidence-review-v1", "target_changes_performed": false, "claim_support_verified": false, "factual_truth_verified": false, "answer_generated": false}}
+      },
+      "effects": "The demo checks citation integrity against fictional source text. Its report leaves claim support and factual truth unverified."
+    },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",
       "runtime": "Python >=3.12.7,<3.16",
