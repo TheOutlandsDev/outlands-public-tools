@@ -135,6 +135,19 @@ WORKFLOWS = {
             'stale_binding': 'assessment withheld',
         },
     },
+    'cache-retry-wheels-v1.0.0': {
+        'directory': 'cache-retry',
+        'script': 'exercise.py',
+        'expected': {
+            'status': 'PASS',
+            'cache_bindings': 'consistent',
+            'freshness': 'invalidated_and_expired',
+            'retry_deadline': 15,
+            'ledger_claim': 'failed',
+            'unknown_outcomes': 'unresolved',
+            'execution_performed': False,
+        },
+    },
 }
 
 

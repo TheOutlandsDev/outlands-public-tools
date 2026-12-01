@@ -18,6 +18,9 @@ refusals and limits. `components.json` names the API, input/result formats,
 examples and result fields for human or AI-assisted discovery. Input examples
 use opaque invented hashes and identity records rather than real payloads.
 
+[Run the project quickstart](PROJECT-QUICKSTART.md) for the hash-pinned install
+and offline cache refresh review.
+
 ## Install independently or as a four-tool group
 
 Download the selected wheel(s), `MANIFEST.json` and `SHA256SUMS.txt` from the

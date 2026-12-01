@@ -578,6 +578,78 @@
       },
       "effects": "The demo checks required evidence roles and their bindings to saved observations. The combined exercise shows complete evidence for a failed observation."
     },
+    "cache-key-contract-checker": {
+      "tag": "cache-retry-wheels-v1.0.0",
+      "workflow_guide": "integrations/cache-retry/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-cache-key-contract-checker",
+      "interface": {
+        "cli": "outlands-cache-key-contract-checker",
+        "python_api": "outlands_cache_key_contract_checker.keys.check(raw_json_bytes)",
+        "input": "outlands-cache-key-v1 JSON",
+        "output": "outlands-cache-key-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_cache_key_contract_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-cache-key-report-v1", "cache_mutated": false, "execution_performed": false, "retry_authorized": false}}
+      },
+      "effects": "The demo checks key derivation, dependency fingerprints and whether the supplied key is reused consistently."
+    },
+    "cache-freshness-planner": {
+      "tag": "cache-retry-wheels-v1.0.0",
+      "workflow_guide": "integrations/cache-retry/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-cache-freshness-planner",
+      "interface": {
+        "cli": "outlands-cache-freshness-planner",
+        "python_api": "outlands_cache_freshness_planner.freshness.check(raw_json_bytes)",
+        "input": "outlands-cache-freshness-v1 JSON",
+        "output": "outlands-cache-freshness-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_cache_freshness_planner.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-cache-freshness-report-v1", "cache_mutated": false, "execution_performed": false, "retry_authorized": false}}
+      },
+      "effects": "The demo assesses a saved entry against an explicit as-of ordinal, lifetime and dependency snapshot."
+    },
+    "retry-budget-checker": {
+      "tag": "cache-retry-wheels-v1.0.0",
+      "workflow_guide": "integrations/cache-retry/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-retry-budget-checker",
+      "interface": {
+        "cli": "outlands-retry-budget-checker",
+        "python_api": "outlands_retry_budget_checker.retries.check(raw_json_bytes)",
+        "input": "outlands-retry-budget-v1 JSON",
+        "output": "outlands-retry-budget-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_retry_budget_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-retry-budget-report-v1", "cache_mutated": false, "execution_performed": false, "retry_authorized": false}}
+      },
+      "effects": "The demo compares the recorded attempts with the delay rules and attempt cap and reports eligibility for manual review."
+    },
+    "idempotency-ledger-reconciler": {
+      "tag": "cache-retry-wheels-v1.0.0",
+      "workflow_guide": "integrations/cache-retry/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-idempotency-ledger-reconciler",
+      "interface": {
+        "cli": "outlands-idempotency-ledger-reconciler",
+        "python_api": "outlands_idempotency_ledger_reconciler.ledger.check(raw_json_bytes)",
+        "input": "outlands-idempotency-ledger-v1 JSON",
+        "output": "outlands-idempotency-ledger-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_idempotency_ledger_reconciler.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-idempotency-ledger-report-v1", "cache_mutated": false, "execution_performed": false, "retry_authorized": false}}
+      },
+      "effects": "The demo checks that declared operation, payload and result hashes agree and reports the supplied terminal claim."
+    },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",
       "runtime": "Python >=3.12.7,<3.16",
