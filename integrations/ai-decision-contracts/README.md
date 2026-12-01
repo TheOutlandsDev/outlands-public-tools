@@ -25,6 +25,9 @@ deployment. `REVIEW_REQUIRED` means inspect the reported issue. A fixed refusal
 means the input could not be assessed. Each tool README defines its exact format,
 bounds, output and limits.
 
+[Run the project quickstart](PROJECT-QUICKSTART.md) for the hash-pinned install
+and offline classifier revision exercise.
+
 ## Download and install one tool
 
 Download the selected `.whl` file and `SHA256SUMS.txt` from

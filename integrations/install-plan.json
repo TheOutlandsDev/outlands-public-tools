@@ -4112,7 +4112,67 @@
         "ml-experiment-workbench"
       ],
       "relationship_status": "documented_use_case_only",
-      "source_guide": "tools/prompt-contract-diff/README.md"
+      "source_guide": "tools/prompt-contract-diff/README.md",
+      "project_quickstart": {
+        "tag": "ai-decision-contracts-wheels-v1.0.0",
+        "workflow_guide": "integrations/ai-decision-contracts/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-prompt-contract-diff",
+        "interface": {
+          "cli": "outlands-prompt-contract-diff",
+          "python_api": "outlands_prompt_contract_diff.prompts.check(raw_json_bytes)",
+          "input": "outlands-prompt-contract-diff-v1 JSON",
+          "output": "outlands-prompt-contract-review-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_prompt_contract_diff.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-prompt-contract-review-v1",
+              "target_changes_performed": false,
+              "prompt_rendered": false,
+              "inference_performed": false
+            }
+          }
+        },
+        "effects": "The demo compares saved prompt definitions and reports changes to messages, variables, output fields and taxonomy.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_prompt_contract_diff-1.0.0-py3-none-any.whl",
+          "sha256": "45563532788f7972bc8852cfd6f2f89d5c6bf597984aaab67ca53c4f82dcf618",
+          "tag": "ai-decision-contracts-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/ai-decision-contracts-wheels-v1.0.0/outlands_prompt_contract_diff-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/ai-decision-contracts-wheels-v1.0.0/integrations/ai-decision-contracts/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/ai-decision-contracts-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/ai-decision-contracts-wheels-v1.0.0/tools/prompt-contract-diff/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-prompt-contract-diff @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/ai-decision-contracts-wheels-v1.0.0/outlands_prompt_contract_diff-1.0.0-py3-none-any.whl --hash=sha256:45563532788f7972bc8852cfd6f2f89d5c6bf597984aaab67ca53c4f82dcf618",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/ai-decision-contracts/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "label-mapping-contract-checker",
@@ -4154,7 +4214,66 @@
         "ml-experiment-workbench"
       ],
       "relationship_status": "documented_use_case_only",
-      "source_guide": "tools/label-mapping-contract-checker/README.md"
+      "source_guide": "tools/label-mapping-contract-checker/README.md",
+      "project_quickstart": {
+        "tag": "ai-decision-contracts-wheels-v1.0.0",
+        "workflow_guide": "integrations/ai-decision-contracts/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-label-mapping-contract-checker",
+        "interface": {
+          "cli": "outlands-label-mapping-contract-checker",
+          "python_api": "outlands_label_mapping_contract_checker.labels.check(raw_json_bytes)",
+          "input": "outlands-label-mapping-v1 JSON",
+          "output": "outlands-label-mapping-review-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_label_mapping_contract_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-label-mapping-review-v1",
+              "target_changes_performed": false,
+              "records_relabelled": false
+            }
+          }
+        },
+        "effects": "The demo reviews a fictional label rename and checks the mapping under the supplied taxonomy revisions.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_label_mapping_contract_checker-1.0.0-py3-none-any.whl",
+          "sha256": "1bf38362b9ea6169e95428be640521966d6c326ea1e1d92f5a192f9f4b4842f2",
+          "tag": "ai-decision-contracts-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/ai-decision-contracts-wheels-v1.0.0/outlands_label_mapping_contract_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/ai-decision-contracts-wheels-v1.0.0/integrations/ai-decision-contracts/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/ai-decision-contracts-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/ai-decision-contracts-wheels-v1.0.0/tools/label-mapping-contract-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-label-mapping-contract-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/ai-decision-contracts-wheels-v1.0.0/outlands_label_mapping_contract_checker-1.0.0-py3-none-any.whl --hash=sha256:1bf38362b9ea6169e95428be640521966d6c326ea1e1d92f5a192f9f4b4842f2",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/ai-decision-contracts/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "score-abstention-policy-checker",
@@ -4196,7 +4315,71 @@
         "ml-experiment-workbench"
       ],
       "relationship_status": "documented_use_case_only",
-      "source_guide": "tools/score-abstention-policy-checker/README.md"
+      "source_guide": "tools/score-abstention-policy-checker/README.md",
+      "project_quickstart": {
+        "tag": "ai-decision-contracts-wheels-v1.0.0",
+        "workflow_guide": "integrations/ai-decision-contracts/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-score-abstention-policy-checker",
+        "interface": {
+          "cli": "outlands-score-abstention-policy-checker",
+          "python_api": "outlands_score_abstention_policy_checker.scores.check(raw_json_bytes)",
+          "input": "outlands-score-abstention-v1 JSON",
+          "output": "outlands-score-abstention-review-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_score_abstention_policy_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-score-abstention-review-v1",
+              "target_changes_performed": false,
+              "inference_performed": false,
+              "summary": {
+                "cases": 3,
+                "abstentions": 1,
+                "declaration_mismatches": 0
+              }
+            }
+          }
+        },
+        "effects": "The demo reproduces the labels and abstention from saved scores under the declared policy.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_score_abstention_policy_checker-1.0.0-py3-none-any.whl",
+          "sha256": "33265f422eefc8e827331204ce824e58a446c36d741de0ce0a5de94dc91cdae6",
+          "tag": "ai-decision-contracts-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/ai-decision-contracts-wheels-v1.0.0/outlands_score_abstention_policy_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/ai-decision-contracts-wheels-v1.0.0/integrations/ai-decision-contracts/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/ai-decision-contracts-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/ai-decision-contracts-wheels-v1.0.0/tools/score-abstention-policy-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-score-abstention-policy-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/ai-decision-contracts-wheels-v1.0.0/outlands_score_abstention_policy_checker-1.0.0-py3-none-any.whl --hash=sha256:33265f422eefc8e827331204ce824e58a446c36d741de0ce0a5de94dc91cdae6",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/ai-decision-contracts/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "candidate-evaluation-gate-planner",
@@ -4238,7 +4421,67 @@
         "ml-experiment-workbench"
       ],
       "relationship_status": "documented_use_case_only",
-      "source_guide": "tools/candidate-evaluation-gate-planner/README.md"
+      "source_guide": "tools/candidate-evaluation-gate-planner/README.md",
+      "project_quickstart": {
+        "tag": "ai-decision-contracts-wheels-v1.0.0",
+        "workflow_guide": "integrations/ai-decision-contracts/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-candidate-evaluation-gate-planner",
+        "interface": {
+          "cli": "outlands-candidate-evaluation-gate-planner",
+          "python_api": "outlands_candidate_evaluation_gate_planner.gates.check(raw_json_bytes)",
+          "input": "outlands-candidate-evaluation-gate-v1 JSON",
+          "output": "outlands-candidate-evaluation-review-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_candidate_evaluation_gate_planner.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-candidate-evaluation-review-v1",
+              "target_changes_performed": false,
+              "deploy_authorized": false,
+              "release_performed": false
+            }
+          }
+        },
+        "effects": "The demo compares saved predictions on the same cohort and reports eligibility for manual review under the supplied criteria.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_candidate_evaluation_gate_planner-1.0.0-py3-none-any.whl",
+          "sha256": "5e87ae30566c2010e6e076da669f2d47853b594c752b00dac01d9b98f31b4bb1",
+          "tag": "ai-decision-contracts-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/ai-decision-contracts-wheels-v1.0.0/outlands_candidate_evaluation_gate_planner-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/ai-decision-contracts-wheels-v1.0.0/integrations/ai-decision-contracts/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/ai-decision-contracts-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/ai-decision-contracts-wheels-v1.0.0/tools/candidate-evaluation-gate-planner/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-candidate-evaluation-gate-planner @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/ai-decision-contracts-wheels-v1.0.0/outlands_candidate_evaluation_gate_planner-1.0.0-py3-none-any.whl --hash=sha256:5e87ae30566c2010e6e076da669f2d47853b594c752b00dac01d9b98f31b4bb1",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/ai-decision-contracts/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "dataset-partition-checker",
