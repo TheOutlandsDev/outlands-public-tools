@@ -9445,7 +9445,66 @@
       "individual_install_status": "released_wheel",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/grouped-report-contract-checker/README.md"
+      "source_guide": "tools/grouped-report-contract-checker/README.md",
+      "project_quickstart": {
+        "tag": "grouped-reports-wheels-v1.0.0",
+        "workflow_guide": "integrations/grouped-reports/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-grouped-report-contract-checker",
+        "interface": {
+          "cli": "outlands-grouped-report-contract-checker",
+          "python_api": "outlands_grouped_report_contract_checker.contracts.check(raw_json_bytes)",
+          "input": "outlands-grouped-report-contracts-v1 JSON",
+          "output": "outlands-grouped-report-contracts-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_grouped_report_contract_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-grouped-report-contracts-report-v1",
+              "sql_executed": false,
+              "database_opened": false
+            }
+          }
+        },
+        "effects": "The demo checks the declared columns, types, group keys and measures for a fictional work log.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_grouped_report_contract_checker-1.0.0-py3-none-any.whl",
+          "sha256": "8c7c61e687e0d66c95ecacbc57ca93e5f54f7c6283c44aa4db78b560d6735e7a",
+          "tag": "grouped-reports-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/grouped-reports-wheels-v1.0.0/outlands_grouped_report_contract_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/grouped-reports-wheels-v1.0.0/integrations/grouped-reports/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/grouped-reports-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/grouped-reports-wheels-v1.0.0/tools/grouped-report-contract-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-grouped-report-contract-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/grouped-reports-wheels-v1.0.0/outlands_grouped_report_contract_checker-1.0.0-py3-none-any.whl --hash=sha256:8c7c61e687e0d66c95ecacbc57ca93e5f54f7c6283c44aa4db78b560d6735e7a",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/grouped-reports/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "group-membership-coverage-checker",
@@ -9478,7 +9537,66 @@
       "individual_install_status": "released_wheel",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/group-membership-coverage-checker/README.md"
+      "source_guide": "tools/group-membership-coverage-checker/README.md",
+      "project_quickstart": {
+        "tag": "grouped-reports-wheels-v1.0.0",
+        "workflow_guide": "integrations/grouped-reports/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-group-membership-coverage-checker",
+        "interface": {
+          "cli": "outlands-group-membership-coverage-checker",
+          "python_api": "outlands_group_membership_coverage_checker.membership.check(raw_json_bytes)",
+          "input": "outlands-grouped-report-membership-v1 JSON",
+          "output": "outlands-grouped-report-membership-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_group_membership_coverage_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-grouped-report-membership-report-v1",
+              "sql_executed": false,
+              "database_opened": false
+            }
+          }
+        },
+        "effects": "The demo compares the claimed contributors with the rows recomputed for each group.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_group_membership_coverage_checker-1.0.0-py3-none-any.whl",
+          "sha256": "e64714c4e521a98c48fbdf296dd926555d9d1b54f0332ccf6025f07168e63311",
+          "tag": "grouped-reports-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/grouped-reports-wheels-v1.0.0/outlands_group_membership_coverage_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/grouped-reports-wheels-v1.0.0/integrations/grouped-reports/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/grouped-reports-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/grouped-reports-wheels-v1.0.0/tools/group-membership-coverage-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-group-membership-coverage-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/grouped-reports-wheels-v1.0.0/outlands_group_membership_coverage_checker-1.0.0-py3-none-any.whl --hash=sha256:e64714c4e521a98c48fbdf296dd926555d9d1b54f0332ccf6025f07168e63311",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/grouped-reports/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "grouped-aggregate-reconciler",
@@ -9511,7 +9629,66 @@
       "individual_install_status": "released_wheel",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/grouped-aggregate-reconciler/README.md"
+      "source_guide": "tools/grouped-aggregate-reconciler/README.md",
+      "project_quickstart": {
+        "tag": "grouped-reports-wheels-v1.0.0",
+        "workflow_guide": "integrations/grouped-reports/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-grouped-aggregate-reconciler",
+        "interface": {
+          "cli": "outlands-grouped-aggregate-reconciler",
+          "python_api": "outlands_grouped_aggregate_reconciler.aggregates.check(raw_json_bytes)",
+          "input": "outlands-grouped-report-aggregates-v1 JSON",
+          "output": "outlands-grouped-report-aggregates-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_grouped_aggregate_reconciler.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-grouped-report-aggregates-report-v1",
+              "sql_executed": false,
+              "database_opened": false
+            }
+          }
+        },
+        "effects": "The demo checks row counts, counts of non-null hours and exact decimal totals against the selected work log.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_grouped_aggregate_reconciler-1.0.0-py3-none-any.whl",
+          "sha256": "116729c7260be27995de910b25c06a651813d606b254ebbf14679ee4557ac475",
+          "tag": "grouped-reports-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/grouped-reports-wheels-v1.0.0/outlands_grouped_aggregate_reconciler-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/grouped-reports-wheels-v1.0.0/integrations/grouped-reports/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/grouped-reports-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/grouped-reports-wheels-v1.0.0/tools/grouped-aggregate-reconciler/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-grouped-aggregate-reconciler @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/grouped-reports-wheels-v1.0.0/outlands_grouped_aggregate_reconciler-1.0.0-py3-none-any.whl --hash=sha256:116729c7260be27995de910b25c06a651813d606b254ebbf14679ee4557ac475",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/grouped-reports/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "grouped-report-scenario-comparator",
@@ -9544,7 +9721,66 @@
       "individual_install_status": "released_wheel",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/grouped-report-scenario-comparator/README.md"
+      "source_guide": "tools/grouped-report-scenario-comparator/README.md",
+      "project_quickstart": {
+        "tag": "grouped-reports-wheels-v1.0.0",
+        "workflow_guide": "integrations/grouped-reports/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-grouped-report-scenario-comparator",
+        "interface": {
+          "cli": "outlands-grouped-report-scenario-comparator",
+          "python_api": "outlands_grouped_report_scenario_comparator.scenarios.check(raw_json_bytes)",
+          "input": "outlands-grouped-report-scenarios-v1 JSON",
+          "output": "outlands-grouped-report-scenarios-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_grouped_report_scenario_comparator.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 1,
+            "stdout_json": {
+              "status": "REVIEW_REQUIRED",
+              "format": "outlands-grouped-report-scenarios-report-v1",
+              "sql_executed": false,
+              "database_opened": false
+            }
+          }
+        },
+        "effects": "The demo compares the same rows under two definitions and reports GROUPED_OUTCOME_CHANGED when the candidate removes a measure.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_grouped_report_scenario_comparator-1.0.0-py3-none-any.whl",
+          "sha256": "0d0163de2c934cb27721fceda4381d267cacf70f6851490649f02beb58d079b5",
+          "tag": "grouped-reports-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/grouped-reports-wheels-v1.0.0/outlands_grouped_report_scenario_comparator-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/grouped-reports-wheels-v1.0.0/integrations/grouped-reports/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/grouped-reports-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/grouped-reports-wheels-v1.0.0/tools/grouped-report-scenario-comparator/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-grouped-report-scenario-comparator @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/grouped-reports-wheels-v1.0.0/outlands_grouped_report_scenario_comparator-1.0.0-py3-none-any.whl --hash=sha256:0d0163de2c934cb27721fceda4381d267cacf70f6851490649f02beb58d079b5",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/grouped-reports/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "unit-catalog-contract-checker",

@@ -1082,6 +1082,78 @@
       },
       "effects": "The demo identifies the changed item and the downstream nodes to recheck from the supplied graph."
     },
+    "grouped-report-contract-checker": {
+      "tag": "grouped-reports-wheels-v1.0.0",
+      "workflow_guide": "integrations/grouped-reports/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-grouped-report-contract-checker",
+      "interface": {
+        "cli": "outlands-grouped-report-contract-checker",
+        "python_api": "outlands_grouped_report_contract_checker.contracts.check(raw_json_bytes)",
+        "input": "outlands-grouped-report-contracts-v1 JSON",
+        "output": "outlands-grouped-report-contracts-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_grouped_report_contract_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-grouped-report-contracts-report-v1", "sql_executed": false, "database_opened": false}}
+      },
+      "effects": "The demo checks the declared columns, types, group keys and measures for a fictional work log."
+    },
+    "group-membership-coverage-checker": {
+      "tag": "grouped-reports-wheels-v1.0.0",
+      "workflow_guide": "integrations/grouped-reports/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-group-membership-coverage-checker",
+      "interface": {
+        "cli": "outlands-group-membership-coverage-checker",
+        "python_api": "outlands_group_membership_coverage_checker.membership.check(raw_json_bytes)",
+        "input": "outlands-grouped-report-membership-v1 JSON",
+        "output": "outlands-grouped-report-membership-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_group_membership_coverage_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-grouped-report-membership-report-v1", "sql_executed": false, "database_opened": false}}
+      },
+      "effects": "The demo compares the claimed contributors with the rows recomputed for each group."
+    },
+    "grouped-aggregate-reconciler": {
+      "tag": "grouped-reports-wheels-v1.0.0",
+      "workflow_guide": "integrations/grouped-reports/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-grouped-aggregate-reconciler",
+      "interface": {
+        "cli": "outlands-grouped-aggregate-reconciler",
+        "python_api": "outlands_grouped_aggregate_reconciler.aggregates.check(raw_json_bytes)",
+        "input": "outlands-grouped-report-aggregates-v1 JSON",
+        "output": "outlands-grouped-report-aggregates-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_grouped_aggregate_reconciler.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-grouped-report-aggregates-report-v1", "sql_executed": false, "database_opened": false}}
+      },
+      "effects": "The demo checks row counts, counts of non-null hours and exact decimal totals against the selected work log."
+    },
+    "grouped-report-scenario-comparator": {
+      "tag": "grouped-reports-wheels-v1.0.0",
+      "workflow_guide": "integrations/grouped-reports/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-grouped-report-scenario-comparator",
+      "interface": {
+        "cli": "outlands-grouped-report-scenario-comparator",
+        "python_api": "outlands_grouped_report_scenario_comparator.scenarios.check(raw_json_bytes)",
+        "input": "outlands-grouped-report-scenarios-v1 JSON",
+        "output": "outlands-grouped-report-scenarios-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_grouped_report_scenario_comparator.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 1, "stdout_json": {"status": "REVIEW_REQUIRED", "format": "outlands-grouped-report-scenarios-report-v1", "sql_executed": false, "database_opened": false}}
+      },
+      "effects": "The demo compares the same rows under two definitions and reports GROUPED_OUTCOME_CHANGED when the candidate removes a measure."
+    },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",
       "runtime": "Python >=3.12.7,<3.16",
