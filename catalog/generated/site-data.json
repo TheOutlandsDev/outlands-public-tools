@@ -8885,7 +8885,67 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/stock-movement-ledger-checker/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/stock-movement-ledger-checker/README.md",
+      "project_quickstart": {
+        "tag": "stock-fulfillment-wheels-v1.0.0",
+        "workflow_guide": "integrations/stock-fulfillment/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-stock-movement-ledger-checker",
+        "interface": {
+          "cli": "outlands-stock-movement-ledger-checker",
+          "python_api": "outlands_stock_movement_ledger_checker.movements.check(raw_json_bytes)",
+          "input": "outlands-stock-movements-v1 JSON",
+          "output": "outlands-stock-movements-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_stock_movement_ledger_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-stock-movements-report-v1",
+              "stock_updated": false,
+              "purchase_order_created": false,
+              "shipment_executed": false
+            }
+          }
+        },
+        "effects": "The demo reconciles an opening balance against ordered fictional receipts, issues and adjustments.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_stock_movement_ledger_checker-1.0.0-py3-none-any.whl",
+          "sha256": "7114413c6e81a04c466032be61d4072a5264b443dec5376cd83060b7f7f76746",
+          "tag": "stock-fulfillment-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/stock-fulfillment-wheels-v1.0.0/outlands_stock_movement_ledger_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/stock-fulfillment-wheels-v1.0.0/integrations/stock-fulfillment/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/stock-fulfillment-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/stock-fulfillment-wheels-v1.0.0/tools/stock-movement-ledger-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-stock-movement-ledger-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/stock-fulfillment-wheels-v1.0.0/outlands_stock_movement_ledger_checker-1.0.0-py3-none-any.whl --hash=sha256:7114413c6e81a04c466032be61d4072a5264b443dec5376cd83060b7f7f76746",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/stock-fulfillment/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "inventory-position-calculator",
@@ -8922,7 +8982,67 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/inventory-position-calculator/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/inventory-position-calculator/README.md",
+      "project_quickstart": {
+        "tag": "stock-fulfillment-wheels-v1.0.0",
+        "workflow_guide": "integrations/stock-fulfillment/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-inventory-position-calculator",
+        "interface": {
+          "cli": "outlands-inventory-position-calculator",
+          "python_api": "outlands_inventory_position_calculator.position.check(raw_json_bytes)",
+          "input": "outlands-inventory-position-v1 JSON",
+          "output": "outlands-inventory-position-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_inventory_position_calculator.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-inventory-position-report-v1",
+              "stock_updated": false,
+              "purchase_order_created": false,
+              "shipment_executed": false
+            }
+          }
+        },
+        "effects": "The demo combines declared on-hand stock, eligible inbound quantities and reserved demand at a supplied review point.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_inventory_position_calculator-1.0.0-py3-none-any.whl",
+          "sha256": "f1a9237a3697925c79ef71695d03152e645441a87e61b66999b77276ea496553",
+          "tag": "stock-fulfillment-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/stock-fulfillment-wheels-v1.0.0/outlands_inventory_position_calculator-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/stock-fulfillment-wheels-v1.0.0/integrations/stock-fulfillment/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/stock-fulfillment-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/stock-fulfillment-wheels-v1.0.0/tools/inventory-position-calculator/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-inventory-position-calculator @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/stock-fulfillment-wheels-v1.0.0/outlands_inventory_position_calculator-1.0.0-py3-none-any.whl --hash=sha256:f1a9237a3697925c79ef71695d03152e645441a87e61b66999b77276ea496553",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/stock-fulfillment/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "replenishment-proposal-planner",
@@ -8959,7 +9079,67 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/replenishment-proposal-planner/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/replenishment-proposal-planner/README.md",
+      "project_quickstart": {
+        "tag": "stock-fulfillment-wheels-v1.0.0",
+        "workflow_guide": "integrations/stock-fulfillment/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-replenishment-proposal-planner",
+        "interface": {
+          "cli": "outlands-replenishment-proposal-planner",
+          "python_api": "outlands_replenishment_proposal_planner.replenish.check(raw_json_bytes)",
+          "input": "outlands-replenishment-proposal-v1 JSON",
+          "output": "outlands-replenishment-proposal-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_replenishment_proposal_planner.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-replenishment-proposal-report-v1",
+              "stock_updated": false,
+              "purchase_order_created": false,
+              "shipment_executed": false
+            }
+          }
+        },
+        "effects": "The demo computes an advisory quantity from a pinned inventory position and the declared trigger, target, multiple and cap.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_replenishment_proposal_planner-1.0.0-py3-none-any.whl",
+          "sha256": "6664f8d9db78f490d9e13add9cc6f8c04a36ea4689820f47db08c623d8eb3f55",
+          "tag": "stock-fulfillment-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/stock-fulfillment-wheels-v1.0.0/outlands_replenishment_proposal_planner-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/stock-fulfillment-wheels-v1.0.0/integrations/stock-fulfillment/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/stock-fulfillment-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/stock-fulfillment-wheels-v1.0.0/tools/replenishment-proposal-planner/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-replenishment-proposal-planner @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/stock-fulfillment-wheels-v1.0.0/outlands_replenishment_proposal_planner-1.0.0-py3-none-any.whl --hash=sha256:6664f8d9db78f490d9e13add9cc6f8c04a36ea4689820f47db08c623d8eb3f55",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/stock-fulfillment/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "shipment-coverage-reconciler",
@@ -8996,7 +9176,67 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/shipment-coverage-reconciler/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/shipment-coverage-reconciler/README.md",
+      "project_quickstart": {
+        "tag": "stock-fulfillment-wheels-v1.0.0",
+        "workflow_guide": "integrations/stock-fulfillment/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-shipment-coverage-reconciler",
+        "interface": {
+          "cli": "outlands-shipment-coverage-reconciler",
+          "python_api": "outlands_shipment_coverage_reconciler.shipments.check(raw_json_bytes)",
+          "input": "outlands-shipment-coverage-v1 JSON",
+          "output": "outlands-shipment-coverage-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_shipment_coverage_reconciler.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-shipment-coverage-report-v1",
+              "stock_updated": false,
+              "purchase_order_created": false,
+              "shipment_executed": false
+            }
+          }
+        },
+        "effects": "The demo checks declared order, shipment and receipt quantities for the selected order-line revision.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_shipment_coverage_reconciler-1.0.0-py3-none-any.whl",
+          "sha256": "daed2473cf76f8592e325b9aa2bc239f4c443d3d1c72af82bab23cc100ebe92b",
+          "tag": "stock-fulfillment-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/stock-fulfillment-wheels-v1.0.0/outlands_shipment_coverage_reconciler-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/stock-fulfillment-wheels-v1.0.0/integrations/stock-fulfillment/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/stock-fulfillment-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/stock-fulfillment-wheels-v1.0.0/tools/shipment-coverage-reconciler/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-shipment-coverage-reconciler @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/stock-fulfillment-wheels-v1.0.0/outlands_shipment_coverage_reconciler-1.0.0-py3-none-any.whl --hash=sha256:daed2473cf76f8592e325b9aa2bc239f4c443d3d1c72af82bab23cc100ebe92b",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/stock-fulfillment/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "configuration-overlay-planner",
