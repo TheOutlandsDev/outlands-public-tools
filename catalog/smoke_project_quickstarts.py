@@ -252,6 +252,20 @@ WORKFLOWS = {
             'scenario_issue': 'GROUPED_OUTCOME_CHANGED',
         },
     },
+    'stock-fulfillment-wheels-v1.0.0': {
+        'directory': 'stock-fulfillment',
+        'script': 'exercise.py',
+        'expected': {
+            'status': 'PASS',
+            'positive_examples': 4,
+            'review_examples': 4,
+            'closing_quantity': 10,
+            'inventory_position': 8,
+            'proposed_quantity': 12,
+            'declared_received_quantity': 4,
+            'operational_changes': False,
+        },
+    },
 }
 
 

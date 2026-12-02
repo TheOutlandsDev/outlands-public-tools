@@ -1154,6 +1154,78 @@
       },
       "effects": "The demo compares the same rows under two definitions and reports GROUPED_OUTCOME_CHANGED when the candidate removes a measure."
     },
+    "stock-movement-ledger-checker": {
+      "tag": "stock-fulfillment-wheels-v1.0.0",
+      "workflow_guide": "integrations/stock-fulfillment/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-stock-movement-ledger-checker",
+      "interface": {
+        "cli": "outlands-stock-movement-ledger-checker",
+        "python_api": "outlands_stock_movement_ledger_checker.movements.check(raw_json_bytes)",
+        "input": "outlands-stock-movements-v1 JSON",
+        "output": "outlands-stock-movements-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_stock_movement_ledger_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-stock-movements-report-v1", "stock_updated": false, "purchase_order_created": false, "shipment_executed": false}}
+      },
+      "effects": "The demo reconciles an opening balance against ordered fictional receipts, issues and adjustments."
+    },
+    "inventory-position-calculator": {
+      "tag": "stock-fulfillment-wheels-v1.0.0",
+      "workflow_guide": "integrations/stock-fulfillment/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-inventory-position-calculator",
+      "interface": {
+        "cli": "outlands-inventory-position-calculator",
+        "python_api": "outlands_inventory_position_calculator.position.check(raw_json_bytes)",
+        "input": "outlands-inventory-position-v1 JSON",
+        "output": "outlands-inventory-position-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_inventory_position_calculator.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-inventory-position-report-v1", "stock_updated": false, "purchase_order_created": false, "shipment_executed": false}}
+      },
+      "effects": "The demo combines declared on-hand stock, eligible inbound quantities and reserved demand at a supplied review point."
+    },
+    "replenishment-proposal-planner": {
+      "tag": "stock-fulfillment-wheels-v1.0.0",
+      "workflow_guide": "integrations/stock-fulfillment/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-replenishment-proposal-planner",
+      "interface": {
+        "cli": "outlands-replenishment-proposal-planner",
+        "python_api": "outlands_replenishment_proposal_planner.replenish.check(raw_json_bytes)",
+        "input": "outlands-replenishment-proposal-v1 JSON",
+        "output": "outlands-replenishment-proposal-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_replenishment_proposal_planner.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-replenishment-proposal-report-v1", "stock_updated": false, "purchase_order_created": false, "shipment_executed": false}}
+      },
+      "effects": "The demo computes an advisory quantity from a pinned inventory position and the declared trigger, target, multiple and cap."
+    },
+    "shipment-coverage-reconciler": {
+      "tag": "stock-fulfillment-wheels-v1.0.0",
+      "workflow_guide": "integrations/stock-fulfillment/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-shipment-coverage-reconciler",
+      "interface": {
+        "cli": "outlands-shipment-coverage-reconciler",
+        "python_api": "outlands_shipment_coverage_reconciler.shipments.check(raw_json_bytes)",
+        "input": "outlands-shipment-coverage-v1 JSON",
+        "output": "outlands-shipment-coverage-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_shipment_coverage_reconciler.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-shipment-coverage-report-v1", "stock_updated": false, "purchase_order_created": false, "shipment_executed": false}}
+      },
+      "effects": "The demo checks declared order, shipment and receipt quantities for the selected order-line revision."
+    },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",
       "runtime": "Python >=3.12.7,<3.16",
