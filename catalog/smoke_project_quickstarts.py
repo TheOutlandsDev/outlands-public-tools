@@ -266,6 +266,18 @@ WORKFLOWS = {
             'operational_changes': False,
         },
     },
+    'material-traceability-wheels-v1.0.0': {
+        'directory': 'material-traceability',
+        'script': 'exercise.py',
+        'expected': {
+            'status': 'PASS',
+            'positive_examples': 4,
+            'review_examples': 4,
+            'leaf_quantities': {'blower-motor': 2, 'panel-filter': 4},
+            'accepted_quantity': 2,
+            'operational_changes': False,
+        },
+    },
 }
 
 
