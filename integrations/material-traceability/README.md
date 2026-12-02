@@ -17,6 +17,9 @@ Reports retain identifiers, quantities and hashes. Keep real inputs and reports
 private. A PASS establishes consistency under one declared contract, not an
 operational authorization or verified physical event.
 
+[Run the project quickstart](PROJECT-QUICKSTART.md) for the hash-pinned install
+and offline material traceability exercise.
+
 ## Install
 
 Download selected wheels and SHA256SUMS.txt from the

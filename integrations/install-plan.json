@@ -3744,7 +3744,66 @@
       "individual_install_status": "released_wheel",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/bom-contract-checker/README.md"
+      "source_guide": "tools/bom-contract-checker/README.md",
+      "project_quickstart": {
+        "tag": "material-traceability-wheels-v1.0.0",
+        "workflow_guide": "integrations/material-traceability/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-bom-contract-checker",
+        "interface": {
+          "cli": "outlands-bom-contract-checker",
+          "python_api": "outlands_bom_contract_checker.bom.check(raw_json_bytes)",
+          "input": "outlands-bom-contract-v1 JSON",
+          "output": "outlands-bom-review-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_bom_contract_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-bom-review-v1",
+              "execution_authorized": false,
+              "target_changes_performed": false
+            }
+          }
+        },
+        "effects": "The demo checks declared component links and computes whole-unit leaf requirements.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_bom_contract_checker-1.0.0-py3-none-any.whl",
+          "sha256": "e1e0543441e274f0ddb644db5598616166ecbf108474d1bab49521e65a271fe6",
+          "tag": "material-traceability-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/material-traceability-wheels-v1.0.0/outlands_bom_contract_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/material-traceability-wheels-v1.0.0/integrations/material-traceability/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/material-traceability-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/material-traceability-wheels-v1.0.0/tools/bom-contract-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-bom-contract-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/material-traceability-wheels-v1.0.0/outlands_bom_contract_checker-1.0.0-py3-none-any.whl --hash=sha256:e1e0543441e274f0ddb644db5598616166ecbf108474d1bab49521e65a271fe6",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/material-traceability/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "lot-identity-checker",
@@ -3778,7 +3837,66 @@
       "individual_install_status": "released_wheel",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/lot-identity-checker/README.md"
+      "source_guide": "tools/lot-identity-checker/README.md",
+      "project_quickstart": {
+        "tag": "material-traceability-wheels-v1.0.0",
+        "workflow_guide": "integrations/material-traceability/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-lot-identity-checker",
+        "interface": {
+          "cli": "outlands-lot-identity-checker",
+          "python_api": "outlands_lot_identity_checker.identities.check(raw_json_bytes)",
+          "input": "outlands-lot-identities-v1 JSON",
+          "output": "outlands-lot-identity-review-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_lot_identity_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-lot-identity-review-v1",
+              "execution_authorized": false,
+              "target_changes_performed": false
+            }
+          }
+        },
+        "effects": "The demo resolves declared aliases to canonical lots and reports the resulting identities.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_lot_identity_checker-1.0.0-py3-none-any.whl",
+          "sha256": "bf2d811487042513248be27e9055f950ce52b3ddacca08fc7ebbcfc301452161",
+          "tag": "material-traceability-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/material-traceability-wheels-v1.0.0/outlands_lot_identity_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/material-traceability-wheels-v1.0.0/integrations/material-traceability/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/material-traceability-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/material-traceability-wheels-v1.0.0/tools/lot-identity-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-lot-identity-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/material-traceability-wheels-v1.0.0/outlands_lot_identity_checker-1.0.0-py3-none-any.whl --hash=sha256:bf2d811487042513248be27e9055f950ce52b3ddacca08fc7ebbcfc301452161",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/material-traceability/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "material-allocation-checker",
@@ -3812,7 +3930,66 @@
       "individual_install_status": "released_wheel",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/material-allocation-checker/README.md"
+      "source_guide": "tools/material-allocation-checker/README.md",
+      "project_quickstart": {
+        "tag": "material-traceability-wheels-v1.0.0",
+        "workflow_guide": "integrations/material-traceability/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-material-allocation-checker",
+        "interface": {
+          "cli": "outlands-material-allocation-checker",
+          "python_api": "outlands_material_allocation_checker.allocations.check(raw_json_bytes)",
+          "input": "outlands-material-allocations-v1 JSON",
+          "output": "outlands-material-allocation-review-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_material_allocation_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-material-allocation-review-v1",
+              "execution_authorized": false,
+              "target_changes_performed": false
+            }
+          }
+        },
+        "effects": "The demo checks declared reservations against demand and available quantities per canonical lot.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_material_allocation_checker-1.0.0-py3-none-any.whl",
+          "sha256": "43968ddae0fdf41724e1fd3dcd76f28bde215cf5a11735e3223cfd0f265e679b",
+          "tag": "material-traceability-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/material-traceability-wheels-v1.0.0/outlands_material_allocation_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/material-traceability-wheels-v1.0.0/integrations/material-traceability/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/material-traceability-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/material-traceability-wheels-v1.0.0/tools/material-allocation-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-material-allocation-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/material-traceability-wheels-v1.0.0/outlands_material_allocation_checker-1.0.0-py3-none-any.whl --hash=sha256:43968ddae0fdf41724e1fd3dcd76f28bde215cf5a11735e3223cfd0f265e679b",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/material-traceability/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "handoff-lifecycle-checker",
@@ -3846,7 +4023,66 @@
       "individual_install_status": "released_wheel",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/handoff-lifecycle-checker/README.md"
+      "source_guide": "tools/handoff-lifecycle-checker/README.md",
+      "project_quickstart": {
+        "tag": "material-traceability-wheels-v1.0.0",
+        "workflow_guide": "integrations/material-traceability/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-handoff-lifecycle-checker",
+        "interface": {
+          "cli": "outlands-handoff-lifecycle-checker",
+          "python_api": "outlands_handoff_lifecycle_checker.handoffs.check(raw_json_bytes)",
+          "input": "outlands-handoff-lifecycle-v1 JSON",
+          "output": "outlands-handoff-lifecycle-review-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_handoff_lifecycle_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-handoff-lifecycle-review-v1",
+              "execution_authorized": false,
+              "target_changes_performed": false
+            }
+          }
+        },
+        "effects": "The demo checks the sequence and quantities of declared handoff and receipt records.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_handoff_lifecycle_checker-1.0.0-py3-none-any.whl",
+          "sha256": "ac404244bee4a9efb916f236073843b22affb23b45fa6ed2137ae8681f2e8148",
+          "tag": "material-traceability-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/material-traceability-wheels-v1.0.0/outlands_handoff_lifecycle_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/material-traceability-wheels-v1.0.0/integrations/material-traceability/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/material-traceability-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/material-traceability-wheels-v1.0.0/tools/handoff-lifecycle-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-handoff-lifecycle-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/material-traceability-wheels-v1.0.0/outlands_handoff_lifecycle_checker-1.0.0-py3-none-any.whl --hash=sha256:ac404244bee4a9efb916f236073843b22affb23b45fa6ed2137ae8681f2e8148",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/material-traceability/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "measurement-contract-checker",

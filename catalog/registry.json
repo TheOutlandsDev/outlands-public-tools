@@ -1226,6 +1226,78 @@
       },
       "effects": "The demo checks declared order, shipment and receipt quantities for the selected order-line revision."
     },
+    "bom-contract-checker": {
+      "tag": "material-traceability-wheels-v1.0.0",
+      "workflow_guide": "integrations/material-traceability/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-bom-contract-checker",
+      "interface": {
+        "cli": "outlands-bom-contract-checker",
+        "python_api": "outlands_bom_contract_checker.bom.check(raw_json_bytes)",
+        "input": "outlands-bom-contract-v1 JSON",
+        "output": "outlands-bom-review-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_bom_contract_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-bom-review-v1", "execution_authorized": false, "target_changes_performed": false}}
+      },
+      "effects": "The demo checks declared component links and computes whole-unit leaf requirements."
+    },
+    "lot-identity-checker": {
+      "tag": "material-traceability-wheels-v1.0.0",
+      "workflow_guide": "integrations/material-traceability/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-lot-identity-checker",
+      "interface": {
+        "cli": "outlands-lot-identity-checker",
+        "python_api": "outlands_lot_identity_checker.identities.check(raw_json_bytes)",
+        "input": "outlands-lot-identities-v1 JSON",
+        "output": "outlands-lot-identity-review-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_lot_identity_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-lot-identity-review-v1", "execution_authorized": false, "target_changes_performed": false}}
+      },
+      "effects": "The demo resolves declared aliases to canonical lots and reports the resulting identities."
+    },
+    "material-allocation-checker": {
+      "tag": "material-traceability-wheels-v1.0.0",
+      "workflow_guide": "integrations/material-traceability/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-material-allocation-checker",
+      "interface": {
+        "cli": "outlands-material-allocation-checker",
+        "python_api": "outlands_material_allocation_checker.allocations.check(raw_json_bytes)",
+        "input": "outlands-material-allocations-v1 JSON",
+        "output": "outlands-material-allocation-review-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_material_allocation_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-material-allocation-review-v1", "execution_authorized": false, "target_changes_performed": false}}
+      },
+      "effects": "The demo checks declared reservations against demand and available quantities per canonical lot."
+    },
+    "handoff-lifecycle-checker": {
+      "tag": "material-traceability-wheels-v1.0.0",
+      "workflow_guide": "integrations/material-traceability/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-handoff-lifecycle-checker",
+      "interface": {
+        "cli": "outlands-handoff-lifecycle-checker",
+        "python_api": "outlands_handoff_lifecycle_checker.handoffs.check(raw_json_bytes)",
+        "input": "outlands-handoff-lifecycle-v1 JSON",
+        "output": "outlands-handoff-lifecycle-review-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_handoff_lifecycle_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-handoff-lifecycle-review-v1", "execution_authorized": false, "target_changes_performed": false}}
+      },
+      "effects": "The demo checks the sequence and quantities of declared handoff and receipt records."
+    },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",
       "runtime": "Python >=3.12.7,<3.16",
