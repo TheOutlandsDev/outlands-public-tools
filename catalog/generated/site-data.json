@@ -7641,7 +7641,66 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/review-queue-contract-checker/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/review-queue-contract-checker/README.md",
+      "project_quickstart": {
+        "tag": "review-change-wheels-v1.0.0",
+        "workflow_guide": "integrations/review-change/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-review-queue-contract-checker",
+        "interface": {
+          "cli": "outlands-review-queue-contract-checker",
+          "python_api": "outlands_review_queue_contract_checker.queues.check(raw_json_bytes)",
+          "input": "outlands-review-queue-v1 JSON",
+          "output": "outlands-review-queue-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_review_queue_contract_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-review-queue-report-v1",
+              "approval_authority_verified": false,
+              "records_changed": false
+            }
+          }
+        },
+        "effects": "The demo checks that the selected item has all required declared reviewer roles and that the queue lists no blockers.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_review_queue_contract_checker-1.0.0-py3-none-any.whl",
+          "sha256": "5fc3054350a31a6a2a7f49665449ee5530e564c4dd21d9458673cdb17b0641d0",
+          "tag": "review-change-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/review-change-wheels-v1.0.0/outlands_review_queue_contract_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/review-change-wheels-v1.0.0/integrations/review-change/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/review-change-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/review-change-wheels-v1.0.0/tools/review-queue-contract-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-review-queue-contract-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/review-change-wheels-v1.0.0/outlands_review_queue_contract_checker-1.0.0-py3-none-any.whl --hash=sha256:5fc3054350a31a6a2a7f49665449ee5530e564c4dd21d9458673cdb17b0641d0",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/review-change/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "correction-lineage-checker",
@@ -7678,7 +7737,66 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/correction-lineage-checker/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/correction-lineage-checker/README.md",
+      "project_quickstart": {
+        "tag": "review-change-wheels-v1.0.0",
+        "workflow_guide": "integrations/review-change/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-correction-lineage-checker",
+        "interface": {
+          "cli": "outlands-correction-lineage-checker",
+          "python_api": "outlands_correction_lineage_checker.corrections.check(raw_json_bytes)",
+          "input": "outlands-correction-lineage-v1 JSON",
+          "output": "outlands-correction-lineage-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_correction_lineage_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-correction-lineage-report-v1",
+              "approval_authority_verified": false,
+              "records_changed": false
+            }
+          }
+        },
+        "effects": "The demo checks the declared successor link for two pinned revisions of a fictional service specification.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_correction_lineage_checker-1.0.0-py3-none-any.whl",
+          "sha256": "2c499767130159c4e242eec46dedea1c92bccfac107779d6ff287ee18122300e",
+          "tag": "review-change-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/review-change-wheels-v1.0.0/outlands_correction_lineage_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/review-change-wheels-v1.0.0/integrations/review-change/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/review-change-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/review-change-wheels-v1.0.0/tools/correction-lineage-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-correction-lineage-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/review-change-wheels-v1.0.0/outlands_correction_lineage_checker-1.0.0-py3-none-any.whl --hash=sha256:2c499767130159c4e242eec46dedea1c92bccfac107779d6ff287ee18122300e",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/review-change/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "approval-scope-checker",
@@ -7715,7 +7833,66 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/approval-scope-checker/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/approval-scope-checker/README.md",
+      "project_quickstart": {
+        "tag": "review-change-wheels-v1.0.0",
+        "workflow_guide": "integrations/review-change/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-approval-scope-checker",
+        "interface": {
+          "cli": "outlands-approval-scope-checker",
+          "python_api": "outlands_approval_scope_checker.approvals.check(raw_json_bytes)",
+          "input": "outlands-approval-scope-v1 JSON",
+          "output": "outlands-approval-scope-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_approval_scope_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-approval-scope-report-v1",
+              "approval_authority_verified": false,
+              "records_changed": false
+            }
+          }
+        },
+        "effects": "The demo checks which declared grants cover the selected item and policy at the supplied review point.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_approval_scope_checker-1.0.0-py3-none-any.whl",
+          "sha256": "2b8321924cc824f362a478d198da831d4cf31da1ea93ff8e358af6abf5a9d410",
+          "tag": "review-change-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/review-change-wheels-v1.0.0/outlands_approval_scope_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/review-change-wheels-v1.0.0/integrations/review-change/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/review-change-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/review-change-wheels-v1.0.0/tools/approval-scope-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-approval-scope-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/review-change-wheels-v1.0.0/outlands_approval_scope_checker-1.0.0-py3-none-any.whl --hash=sha256:2b8321924cc824f362a478d198da831d4cf31da1ea93ff8e358af6abf5a9d410",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/review-change/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "change-impact-planner",
@@ -7752,7 +7929,66 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/change-impact-planner/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/change-impact-planner/README.md",
+      "project_quickstart": {
+        "tag": "review-change-wheels-v1.0.0",
+        "workflow_guide": "integrations/review-change/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-change-impact-planner",
+        "interface": {
+          "cli": "outlands-change-impact-planner",
+          "python_api": "outlands_change_impact_planner.impacts.check(raw_json_bytes)",
+          "input": "outlands-change-impact-v1 JSON",
+          "output": "outlands-change-impact-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_change_impact_planner.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-change-impact-report-v1",
+              "approval_authority_verified": false,
+              "records_changed": false
+            }
+          }
+        },
+        "effects": "The demo identifies the changed item and the downstream nodes to recheck from the supplied graph.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_change_impact_planner-1.0.0-py3-none-any.whl",
+          "sha256": "e58c5b4460ca6080589c209f6924135e21b4d745af43822b9925678d6da4e62e",
+          "tag": "review-change-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/review-change-wheels-v1.0.0/outlands_change_impact_planner-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/review-change-wheels-v1.0.0/integrations/review-change/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/review-change-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/review-change-wheels-v1.0.0/tools/change-impact-planner/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-change-impact-planner @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/review-change-wheels-v1.0.0/outlands_change_impact_planner-1.0.0-py3-none-any.whl --hash=sha256:e58c5b4460ca6080589c209f6924135e21b4d745af43822b9925678d6da4e62e",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/review-change/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "test-case-manifest-checker",

@@ -1010,6 +1010,78 @@
       },
       "effects": "The demo checks the supplied map range, monotonicity and revision without applying a map."
     },
+    "review-queue-contract-checker": {
+      "tag": "review-change-wheels-v1.0.0",
+      "workflow_guide": "integrations/review-change/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-review-queue-contract-checker",
+      "interface": {
+        "cli": "outlands-review-queue-contract-checker",
+        "python_api": "outlands_review_queue_contract_checker.queues.check(raw_json_bytes)",
+        "input": "outlands-review-queue-v1 JSON",
+        "output": "outlands-review-queue-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_review_queue_contract_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-review-queue-report-v1", "approval_authority_verified": false, "records_changed": false}}
+      },
+      "effects": "The demo checks that the selected item has all required declared reviewer roles and that the queue lists no blockers."
+    },
+    "correction-lineage-checker": {
+      "tag": "review-change-wheels-v1.0.0",
+      "workflow_guide": "integrations/review-change/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-correction-lineage-checker",
+      "interface": {
+        "cli": "outlands-correction-lineage-checker",
+        "python_api": "outlands_correction_lineage_checker.corrections.check(raw_json_bytes)",
+        "input": "outlands-correction-lineage-v1 JSON",
+        "output": "outlands-correction-lineage-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_correction_lineage_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-correction-lineage-report-v1", "approval_authority_verified": false, "records_changed": false}}
+      },
+      "effects": "The demo checks the declared successor link for two pinned revisions of a fictional service specification."
+    },
+    "approval-scope-checker": {
+      "tag": "review-change-wheels-v1.0.0",
+      "workflow_guide": "integrations/review-change/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-approval-scope-checker",
+      "interface": {
+        "cli": "outlands-approval-scope-checker",
+        "python_api": "outlands_approval_scope_checker.approvals.check(raw_json_bytes)",
+        "input": "outlands-approval-scope-v1 JSON",
+        "output": "outlands-approval-scope-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_approval_scope_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-approval-scope-report-v1", "approval_authority_verified": false, "records_changed": false}}
+      },
+      "effects": "The demo checks which declared grants cover the selected item and policy at the supplied review point."
+    },
+    "change-impact-planner": {
+      "tag": "review-change-wheels-v1.0.0",
+      "workflow_guide": "integrations/review-change/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-change-impact-planner",
+      "interface": {
+        "cli": "outlands-change-impact-planner",
+        "python_api": "outlands_change_impact_planner.impacts.check(raw_json_bytes)",
+        "input": "outlands-change-impact-v1 JSON",
+        "output": "outlands-change-impact-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_change_impact_planner.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-change-impact-report-v1", "approval_authority_verified": false, "records_changed": false}}
+      },
+      "effects": "The demo identifies the changed item and the downstream nodes to recheck from the supplied graph."
+    },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",
       "runtime": "Python >=3.12.7,<3.16",
