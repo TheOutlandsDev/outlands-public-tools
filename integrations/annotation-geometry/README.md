@@ -16,6 +16,9 @@ Reports retain selected identifiers and hashes. Keep real inputs and reports pri
 A PASS is consistency within the supplied records, not image correctness, label
 truth, approval authenticity or compatibility with an external annotation format.
 
+[Run the project quickstart](PROJECT-QUICKSTART.md) for the hash-pinned install
+and offline annotation exercise.
+
 ## Install
 
 Download the selected wheels and SHA256SUMS.txt from the
