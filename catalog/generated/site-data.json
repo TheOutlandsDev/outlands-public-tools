@@ -5858,7 +5858,66 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/meter-history-checker/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/meter-history-checker/README.md",
+      "project_quickstart": {
+        "tag": "maintenance-service-wheels-v1.0.0",
+        "workflow_guide": "integrations/maintenance-service/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-meter-history-checker",
+        "interface": {
+          "cli": "outlands-meter-history-checker",
+          "python_api": "outlands_meter_history_checker.meters.check(raw_json_bytes)",
+          "input": "outlands-meter-history-v1 JSON",
+          "output": "outlands-meter-history-review-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_meter_history_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-meter-history-review-v1",
+              "execution_authorized": false,
+              "target_changes_performed": false
+            }
+          }
+        },
+        "effects": "The demo computes cumulative usage across a declared reset using saved meter readings.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_meter_history_checker-1.0.0-py3-none-any.whl",
+          "sha256": "8c13a97f18773f605d645bf23c52d496f696aee511b500757604e81e54871c41",
+          "tag": "maintenance-service-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/maintenance-service-wheels-v1.0.0/outlands_meter_history_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/maintenance-service-wheels-v1.0.0/integrations/maintenance-service/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/maintenance-service-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/maintenance-service-wheels-v1.0.0/tools/meter-history-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-meter-history-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/maintenance-service-wheels-v1.0.0/outlands_meter_history_checker-1.0.0-py3-none-any.whl --hash=sha256:8c13a97f18773f605d645bf23c52d496f696aee511b500757604e81e54871c41",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/maintenance-service/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "maintenance-due-planner",
@@ -5900,7 +5959,66 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/maintenance-due-planner/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/maintenance-due-planner/README.md",
+      "project_quickstart": {
+        "tag": "maintenance-service-wheels-v1.0.0",
+        "workflow_guide": "integrations/maintenance-service/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-maintenance-due-planner",
+        "interface": {
+          "cli": "outlands-maintenance-due-planner",
+          "python_api": "outlands_maintenance_due_planner.due.check(raw_json_bytes)",
+          "input": "outlands-maintenance-due-v1 JSON",
+          "output": "outlands-maintenance-due-review-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_maintenance_due_planner.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-maintenance-due-review-v1",
+              "execution_authorized": false,
+              "target_changes_performed": false
+            }
+          }
+        },
+        "effects": "The demo calculates a due state from supplied time intervals and meter totals.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_maintenance_due_planner-1.0.0-py3-none-any.whl",
+          "sha256": "9789f019bf3676e48f489c713a81dd2fdd470db9ec899a4253684f75b77094ac",
+          "tag": "maintenance-service-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/maintenance-service-wheels-v1.0.0/outlands_maintenance_due_planner-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/maintenance-service-wheels-v1.0.0/integrations/maintenance-service/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/maintenance-service-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/maintenance-service-wheels-v1.0.0/tools/maintenance-due-planner/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-maintenance-due-planner @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/maintenance-service-wheels-v1.0.0/outlands_maintenance_due_planner-1.0.0-py3-none-any.whl --hash=sha256:9789f019bf3676e48f489c713a81dd2fdd470db9ec899a4253684f75b77094ac",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/maintenance-service/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "work-order-lifecycle-checker",
@@ -5942,7 +6060,66 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/work-order-lifecycle-checker/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/work-order-lifecycle-checker/README.md",
+      "project_quickstart": {
+        "tag": "maintenance-service-wheels-v1.0.0",
+        "workflow_guide": "integrations/maintenance-service/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-work-order-lifecycle-checker",
+        "interface": {
+          "cli": "outlands-work-order-lifecycle-checker",
+          "python_api": "outlands_work_order_lifecycle_checker.orders.check(raw_json_bytes)",
+          "input": "outlands-work-order-lifecycle-v1 JSON",
+          "output": "outlands-work-order-lifecycle-review-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_work_order_lifecycle_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-work-order-lifecycle-review-v1",
+              "execution_authorized": false,
+              "target_changes_performed": false
+            }
+          }
+        },
+        "effects": "The demo checks the order state and revision against declared events.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_work_order_lifecycle_checker-1.0.0-py3-none-any.whl",
+          "sha256": "e1337f115ee2ab9c934f40c5fd8dc7d95e470f8c585ec3074f8fe2c8fddefc80",
+          "tag": "maintenance-service-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/maintenance-service-wheels-v1.0.0/outlands_work_order_lifecycle_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/maintenance-service-wheels-v1.0.0/integrations/maintenance-service/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/maintenance-service-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/maintenance-service-wheels-v1.0.0/tools/work-order-lifecycle-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-work-order-lifecycle-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/maintenance-service-wheels-v1.0.0/outlands_work_order_lifecycle_checker-1.0.0-py3-none-any.whl --hash=sha256:e1337f115ee2ab9c934f40c5fd8dc7d95e470f8c585ec3074f8fe2c8fddefc80",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/maintenance-service/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "service-completion-checker",
@@ -5984,7 +6161,66 @@
         "sha256": "083f961681bd5012a0feca2e2118a5bff3b82b89ee39f0bf931088b50b7a6ac7",
         "guide": "integrations/public-tools-bundle-76/START-HERE.md"
       },
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/service-completion-checker/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/service-completion-checker/README.md",
+      "project_quickstart": {
+        "tag": "maintenance-service-wheels-v1.0.0",
+        "workflow_guide": "integrations/maintenance-service/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-service-completion-checker",
+        "interface": {
+          "cli": "outlands-service-completion-checker",
+          "python_api": "outlands_service_completion_checker.completion.check(raw_json_bytes)",
+          "input": "outlands-service-completion-v1 JSON",
+          "output": "outlands-service-completion-review-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_service_completion_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-service-completion-review-v1",
+              "execution_authorized": false,
+              "target_changes_performed": false
+            }
+          }
+        },
+        "effects": "The demo checks task, parts, and evidence declarations against a pinned work order.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_service_completion_checker-1.0.0-py3-none-any.whl",
+          "sha256": "7be203281e0f9c536848a28a58f0c59087f9532bdfbf563d1f35206976fea181",
+          "tag": "maintenance-service-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/maintenance-service-wheels-v1.0.0/outlands_service_completion_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/maintenance-service-wheels-v1.0.0/integrations/maintenance-service/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/maintenance-service-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/maintenance-service-wheels-v1.0.0/tools/service-completion-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-service-completion-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/maintenance-service-wheels-v1.0.0/outlands_service_completion_checker-1.0.0-py3-none-any.whl --hash=sha256:7be203281e0f9c536848a28a58f0c59087f9532bdfbf563d1f35206976fea181",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/maintenance-service/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "prompt-contract-diff",

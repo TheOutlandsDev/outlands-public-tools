@@ -278,6 +278,18 @@ WORKFLOWS = {
             'operational_changes': False,
         },
     },
+    'maintenance-service-wheels-v1.0.0': {
+        'directory': 'maintenance-service',
+        'script': 'exercise.py',
+        'expected': {
+            'status': 'PASS',
+            'positive_examples': 4,
+            'review_examples': 4,
+            'declared_meter_total': 'MATCH',
+            'order_pin': 'MATCH',
+            'operational_changes': False,
+        },
+    },
 }
 
 
