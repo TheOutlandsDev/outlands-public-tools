@@ -290,6 +290,18 @@ WORKFLOWS = {
             'operational_changes': False,
         },
     },
+    'annotation-geometry-wheels-v1.0.0': {
+        'directory': 'annotation-geometry',
+        'script': 'exercise.py',
+        'expected': {
+            'status': 'PASS',
+            'positive_examples': 4,
+            'review_examples': 4,
+            'shared_pins': 'PASS',
+            'artifact_bytes_verified': False,
+            'dataset_export_performed': False,
+        },
+    },
 }
 
 

@@ -1370,6 +1370,78 @@
       },
       "effects": "The demo checks task, parts, and evidence declarations against a pinned work order."
     },
+    "annotation-manifest-checker": {
+      "tag": "annotation-geometry-wheels-v1.0.0",
+      "workflow_guide": "integrations/annotation-geometry/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-annotation-manifest-checker",
+      "interface": {
+        "cli": "outlands-annotation-manifest-checker",
+        "python_api": "outlands_annotation_manifest_checker.manifest.check(raw_json_bytes)",
+        "input": "outlands-annotation-manifest-v1 JSON",
+        "output": "outlands-annotation-manifest-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_annotation_manifest_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-annotation-manifest-report-v1", "execution_authorized": false, "target_changes_performed": false}}
+      },
+      "effects": "The demo checks image coverage and label counts from declared taxonomy, images, and annotations."
+    },
+    "polygon-geometry-checker": {
+      "tag": "annotation-geometry-wheels-v1.0.0",
+      "workflow_guide": "integrations/annotation-geometry/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-polygon-geometry-checker",
+      "interface": {
+        "cli": "outlands-polygon-geometry-checker",
+        "python_api": "outlands_polygon_geometry_checker.polygons.check(raw_json_bytes)",
+        "input": "outlands-polygon-geometry-v1 JSON",
+        "output": "outlands-polygon-geometry-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_polygon_geometry_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-polygon-geometry-report-v1", "execution_authorized": false, "target_changes_performed": false}}
+      },
+      "effects": "The demo checks declared polygon vertices and reports exact area and edge contacts."
+    },
+    "bounding-box-converter": {
+      "tag": "annotation-geometry-wheels-v1.0.0",
+      "workflow_guide": "integrations/annotation-geometry/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-bounding-box-converter",
+      "interface": {
+        "cli": "outlands-bounding-box-converter",
+        "python_api": "outlands_bounding_box_converter.boxes.check(raw_json_bytes)",
+        "input": "outlands-bounding-box-conversion-v1 JSON",
+        "output": "outlands-bounding-box-conversion-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_bounding_box_converter.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-bounding-box-conversion-report-v1", "execution_authorized": false, "target_changes_performed": false}}
+      },
+      "effects": "The demo converts declared box coordinates to exact normalized fractions."
+    },
+    "annotation-export-handoff-checker": {
+      "tag": "annotation-geometry-wheels-v1.0.0",
+      "workflow_guide": "integrations/annotation-geometry/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-annotation-export-handoff-checker",
+      "interface": {
+        "cli": "outlands-annotation-export-handoff-checker",
+        "python_api": "outlands_annotation_export_handoff_checker.handoff.check(raw_json_bytes)",
+        "input": "outlands-annotation-export-handoff-v1 JSON",
+        "output": "outlands-annotation-export-handoff-report-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_annotation_export_handoff_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-annotation-export-handoff-report-v1", "execution_authorized": false, "target_changes_performed": false}}
+      },
+      "effects": "The demo checks the declared export selection and its links to the manifest for manual review."
+    },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",
       "runtime": "Python >=3.12.7,<3.16",

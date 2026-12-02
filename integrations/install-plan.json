@@ -5090,7 +5090,66 @@
       "individual_install_status": "released_wheel",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/annotation-manifest-checker/README.md"
+      "source_guide": "tools/annotation-manifest-checker/README.md",
+      "project_quickstart": {
+        "tag": "annotation-geometry-wheels-v1.0.0",
+        "workflow_guide": "integrations/annotation-geometry/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-annotation-manifest-checker",
+        "interface": {
+          "cli": "outlands-annotation-manifest-checker",
+          "python_api": "outlands_annotation_manifest_checker.manifest.check(raw_json_bytes)",
+          "input": "outlands-annotation-manifest-v1 JSON",
+          "output": "outlands-annotation-manifest-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_annotation_manifest_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-annotation-manifest-report-v1",
+              "execution_authorized": false,
+              "target_changes_performed": false
+            }
+          }
+        },
+        "effects": "The demo checks image coverage and label counts from declared taxonomy, images, and annotations.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_annotation_manifest_checker-1.0.0-py3-none-any.whl",
+          "sha256": "7fa91c8e222dae630788199cc4031e0b02d51625c9037923374b41c4666e4611",
+          "tag": "annotation-geometry-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/annotation-geometry-wheels-v1.0.0/outlands_annotation_manifest_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/annotation-geometry-wheels-v1.0.0/integrations/annotation-geometry/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/annotation-geometry-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/annotation-geometry-wheels-v1.0.0/tools/annotation-manifest-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-annotation-manifest-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/annotation-geometry-wheels-v1.0.0/outlands_annotation_manifest_checker-1.0.0-py3-none-any.whl --hash=sha256:7fa91c8e222dae630788199cc4031e0b02d51625c9037923374b41c4666e4611",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/annotation-geometry/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "polygon-geometry-checker",
@@ -5129,7 +5188,66 @@
       "individual_install_status": "released_wheel",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/polygon-geometry-checker/README.md"
+      "source_guide": "tools/polygon-geometry-checker/README.md",
+      "project_quickstart": {
+        "tag": "annotation-geometry-wheels-v1.0.0",
+        "workflow_guide": "integrations/annotation-geometry/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-polygon-geometry-checker",
+        "interface": {
+          "cli": "outlands-polygon-geometry-checker",
+          "python_api": "outlands_polygon_geometry_checker.polygons.check(raw_json_bytes)",
+          "input": "outlands-polygon-geometry-v1 JSON",
+          "output": "outlands-polygon-geometry-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_polygon_geometry_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-polygon-geometry-report-v1",
+              "execution_authorized": false,
+              "target_changes_performed": false
+            }
+          }
+        },
+        "effects": "The demo checks declared polygon vertices and reports exact area and edge contacts.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_polygon_geometry_checker-1.0.0-py3-none-any.whl",
+          "sha256": "08e515a793e1927bf0588c8c93f11ec350f36a9d98ada2b3facd26327e998d87",
+          "tag": "annotation-geometry-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/annotation-geometry-wheels-v1.0.0/outlands_polygon_geometry_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/annotation-geometry-wheels-v1.0.0/integrations/annotation-geometry/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/annotation-geometry-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/annotation-geometry-wheels-v1.0.0/tools/polygon-geometry-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-polygon-geometry-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/annotation-geometry-wheels-v1.0.0/outlands_polygon_geometry_checker-1.0.0-py3-none-any.whl --hash=sha256:08e515a793e1927bf0588c8c93f11ec350f36a9d98ada2b3facd26327e998d87",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/annotation-geometry/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "bounding-box-converter",
@@ -5168,7 +5286,66 @@
       "individual_install_status": "released_wheel",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/bounding-box-converter/README.md"
+      "source_guide": "tools/bounding-box-converter/README.md",
+      "project_quickstart": {
+        "tag": "annotation-geometry-wheels-v1.0.0",
+        "workflow_guide": "integrations/annotation-geometry/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-bounding-box-converter",
+        "interface": {
+          "cli": "outlands-bounding-box-converter",
+          "python_api": "outlands_bounding_box_converter.boxes.check(raw_json_bytes)",
+          "input": "outlands-bounding-box-conversion-v1 JSON",
+          "output": "outlands-bounding-box-conversion-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_bounding_box_converter.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-bounding-box-conversion-report-v1",
+              "execution_authorized": false,
+              "target_changes_performed": false
+            }
+          }
+        },
+        "effects": "The demo converts declared box coordinates to exact normalized fractions.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_bounding_box_converter-1.0.0-py3-none-any.whl",
+          "sha256": "e57decffdd91ee4113e899b05570a90d5e5860081534fd942819c0da0c2b2a02",
+          "tag": "annotation-geometry-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/annotation-geometry-wheels-v1.0.0/outlands_bounding_box_converter-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/annotation-geometry-wheels-v1.0.0/integrations/annotation-geometry/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/annotation-geometry-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/annotation-geometry-wheels-v1.0.0/tools/bounding-box-converter/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-bounding-box-converter @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/annotation-geometry-wheels-v1.0.0/outlands_bounding_box_converter-1.0.0-py3-none-any.whl --hash=sha256:e57decffdd91ee4113e899b05570a90d5e5860081534fd942819c0da0c2b2a02",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/annotation-geometry/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "annotation-export-handoff-checker",
@@ -5207,7 +5384,66 @@
       "individual_install_status": "released_wheel",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/annotation-export-handoff-checker/README.md"
+      "source_guide": "tools/annotation-export-handoff-checker/README.md",
+      "project_quickstart": {
+        "tag": "annotation-geometry-wheels-v1.0.0",
+        "workflow_guide": "integrations/annotation-geometry/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.13",
+        "platforms": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "distribution": "outlands-annotation-export-handoff-checker",
+        "interface": {
+          "cli": "outlands-annotation-export-handoff-checker",
+          "python_api": "outlands_annotation_export_handoff_checker.handoff.check(raw_json_bytes)",
+          "input": "outlands-annotation-export-handoff-v1 JSON",
+          "output": "outlands-annotation-export-handoff-report-v1 JSON"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-c",
+            "from outlands_annotation_export_handoff_checker.demo import main; raise SystemExit(main())"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-annotation-export-handoff-report-v1",
+              "execution_authorized": false,
+              "target_changes_performed": false
+            }
+          }
+        },
+        "effects": "The demo checks the declared export selection and its links to the manifest for manual review.",
+        "asset": {
+          "version": "1.0.0",
+          "filename": "outlands_annotation_export_handoff_checker-1.0.0-py3-none-any.whl",
+          "sha256": "75144646e1d7604301e82ca7e3055085f348e02a109b607290f3494f1d6b8b25",
+          "tag": "annotation-geometry-wheels-v1.0.0",
+          "kind": "wheel",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/annotation-geometry-wheels-v1.0.0/outlands_annotation_export_handoff_checker-1.0.0-py3-none-any.whl",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/annotation-geometry-wheels-v1.0.0/integrations/annotation-geometry/README.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/annotation-geometry-wheels-v1.0.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/annotation-geometry-wheels-v1.0.0/tools/annotation-export-handoff-checker/VALIDATION.md"
+        },
+        "setup": {
+          "requirements_file": "requirements-outlands.txt",
+          "requirement": "outlands-annotation-export-handoff-checker @ https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/annotation-geometry-wheels-v1.0.0/outlands_annotation_export_handoff_checker-1.0.0-py3-none-any.whl --hash=sha256:75144646e1d7604301e82ca7e3055085f348e02a109b607290f3494f1d6b8b25",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-outlands.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/annotation-geometry/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "model-capability-checker",
