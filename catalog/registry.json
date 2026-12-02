@@ -1298,6 +1298,78 @@
       },
       "effects": "The demo checks the sequence and quantities of declared handoff and receipt records."
     },
+    "meter-history-checker": {
+      "tag": "maintenance-service-wheels-v1.0.0",
+      "workflow_guide": "integrations/maintenance-service/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-meter-history-checker",
+      "interface": {
+        "cli": "outlands-meter-history-checker",
+        "python_api": "outlands_meter_history_checker.meters.check(raw_json_bytes)",
+        "input": "outlands-meter-history-v1 JSON",
+        "output": "outlands-meter-history-review-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_meter_history_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-meter-history-review-v1", "execution_authorized": false, "target_changes_performed": false}}
+      },
+      "effects": "The demo computes cumulative usage across a declared reset using saved meter readings."
+    },
+    "maintenance-due-planner": {
+      "tag": "maintenance-service-wheels-v1.0.0",
+      "workflow_guide": "integrations/maintenance-service/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-maintenance-due-planner",
+      "interface": {
+        "cli": "outlands-maintenance-due-planner",
+        "python_api": "outlands_maintenance_due_planner.due.check(raw_json_bytes)",
+        "input": "outlands-maintenance-due-v1 JSON",
+        "output": "outlands-maintenance-due-review-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_maintenance_due_planner.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-maintenance-due-review-v1", "execution_authorized": false, "target_changes_performed": false}}
+      },
+      "effects": "The demo calculates a due state from supplied time intervals and meter totals."
+    },
+    "work-order-lifecycle-checker": {
+      "tag": "maintenance-service-wheels-v1.0.0",
+      "workflow_guide": "integrations/maintenance-service/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-work-order-lifecycle-checker",
+      "interface": {
+        "cli": "outlands-work-order-lifecycle-checker",
+        "python_api": "outlands_work_order_lifecycle_checker.orders.check(raw_json_bytes)",
+        "input": "outlands-work-order-lifecycle-v1 JSON",
+        "output": "outlands-work-order-lifecycle-review-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_work_order_lifecycle_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-work-order-lifecycle-review-v1", "execution_authorized": false, "target_changes_performed": false}}
+      },
+      "effects": "The demo checks the order state and revision against declared events."
+    },
+    "service-completion-checker": {
+      "tag": "maintenance-service-wheels-v1.0.0",
+      "workflow_guide": "integrations/maintenance-service/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.13",
+      "platforms": ["Windows", "Ubuntu"],
+      "distribution": "outlands-service-completion-checker",
+      "interface": {
+        "cli": "outlands-service-completion-checker",
+        "python_api": "outlands_service_completion_checker.completion.check(raw_json_bytes)",
+        "input": "outlands-service-completion-v1 JSON",
+        "output": "outlands-service-completion-review-v1 JSON"
+      },
+      "example": {
+        "argv": ["python", "-c", "from outlands_service_completion_checker.demo import main; raise SystemExit(main())"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-service-completion-review-v1", "execution_authorized": false, "target_changes_performed": false}}
+      },
+      "effects": "The demo checks task, parts, and evidence declarations against a pinned work order."
+    },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",
       "runtime": "Python >=3.12.7,<3.16",

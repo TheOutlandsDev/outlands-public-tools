@@ -17,6 +17,9 @@ Reports retain selected identifiers and hashes. Keep real inputs and reports
 private. A PASS is consistency under one tool's stated contract, not proof of
 physical service, meter provenance, actual stock movement or authorization.
 
+[Run the project quickstart](PROJECT-QUICKSTART.md) for the hash-pinned install
+and offline maintenance exercise.
+
 ## Install
 
 Download selected wheels and SHA256SUMS.txt from the
