@@ -11,6 +11,9 @@ Use Python 3.12 or 3.13 with pip. Choose an individual wheel or the collection f
 | [Grouped Aggregate Reconciler](../../tools/grouped-aggregate-reconciler/README.md) | `outlands-grouped-aggregate-reconciler` | `PASS` |
 | [Grouped Report Scenario Comparator](../../tools/grouped-report-scenario-comparator/README.md) | `outlands-grouped-report-scenario-comparator` | `REVIEW_REQUIRED` with `GROUPED_OUTCOME_CHANGED` |
 
+[Run the project quickstart](PROJECT-QUICKSTART.md) for the hash-pinned install
+and offline work-log exercise.
+
 With your virtual environment active, install only the wheel you need and run its fictional demo.
 
 ```text

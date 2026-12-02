@@ -238,6 +238,20 @@ WORKFLOWS = {
             'records_changed': False,
         },
     },
+    'grouped-reports-wheels-v1.0.0': {
+        'directory': 'grouped-reports',
+        'script': 'exercise.py',
+        'expected': {
+            'status': 'PASS',
+            'groups': 2,
+            'north_jobs': 2,
+            'north_known_hours': 1,
+            'north_hours_sum': '2.50',
+            'duplicate_contributor': 'REVIEW_REQUIRED',
+            'scenario': 'REVIEW_REQUIRED',
+            'scenario_issue': 'GROUPED_OUTCOME_CHANGED',
+        },
+    },
 }
 
 
@@ -307,7 +321,8 @@ def verify_example(tool_id, quickstart, folder):
                  f"raw = files('{package}').joinpath('examples', 'input.json').read_bytes(); "
                  f"Path('input.json').write_bytes(raw); print(json.dumps({function}(raw)))")
         api_output = run(['python', '-c', check], folder, scripts)
-        cli_output = run(['python', '-m', module, '--input', 'input.json'], folder, scripts)
+        cli_output = run(['python', '-m', module, '--input', 'input.json'], folder, scripts,
+                         expected_code=expected['exit_code'])
         if json.loads(api_output) != data or json.loads(cli_output) != data:
             raise ValueError(f'The installed demo, API and CLI reports differ for {tool_id}')
     elif tool_id == 'safe-file-mover':
