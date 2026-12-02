@@ -18,6 +18,9 @@ refusals and limits. `components.json` names every API, input/result format, exa
 and result field for human or AI-assisted discovery. `PASS` never authenticates a
 reviewer, proves a correction occurred or authorizes publication or target changes.
 
+[Run the project quickstart](PROJECT-QUICKSTART.md) for the hash-pinned install
+and offline revision and approval exercise.
+
 ## Install one tool or the four-tool collection
 
 Download the selected wheel(s), `MANIFEST.json` and `SHA256SUMS.txt` from the

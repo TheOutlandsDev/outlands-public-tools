@@ -224,6 +224,20 @@ WORKFLOWS = {
             'missing_outcome_metrics': None,
         },
     },
+    'review-change-wheels-v1.0.0': {
+        'directory': 'review-change',
+        'script': 'exercise.py',
+        'expected': {
+            'status': 'PASS',
+            'declared_revisions': 2,
+            'covered_roles': 2,
+            'recheck_nodes': 3,
+            'revoked_role': 'quality',
+            'revocation_requires_queue_review': True,
+            'invalid_graph_assessment': None,
+            'records_changed': False,
+        },
+    },
 }
 
 
