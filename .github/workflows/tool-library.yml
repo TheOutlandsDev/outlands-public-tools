@@ -30,6 +30,7 @@ on:
       - 'integrations/annotation-geometry/**'
       - 'integrations/release-readiness/**'
       - 'integrations/release-change-review/**'
+      - 'integrations/document-workbook-reconciliation/**'
       - 'tools/zip-package-policy/docs/RUNTIMES.json'
       - 'tools/zip-package-policy/packaging/runtime.py'
       - 'systems/import-migration-workbench/requirements-browser.txt'
@@ -65,6 +66,7 @@ on:
       - 'integrations/annotation-geometry/**'
       - 'integrations/release-readiness/**'
       - 'integrations/release-change-review/**'
+      - 'integrations/document-workbook-reconciliation/**'
       - 'tools/zip-package-policy/docs/RUNTIMES.json'
       - 'tools/zip-package-policy/packaging/runtime.py'
       - 'systems/import-migration-workbench/requirements-browser.txt'
@@ -179,7 +181,7 @@ jobs:
           python -I -B tools/sql-discovery-capture-replay/packaging/prepare_python.py
           --version 3.12.16 --out "${{ runner.temp }}/release-readiness-python"
           --report "${{ runner.temp }}/release-readiness-python.json" --github-env
-      - name: Verify existing source packages and exercise
+      - name: Verify Release Readiness and Document-to-Workbook exercises
         shell: python
         env:
           TEMP: ${{ runner.temp }}
@@ -190,6 +192,7 @@ jobs:
           import sys
           python = os.environ.get('OUTLANDS_SQL_DISCOVERY_CAPTURE_PYTHON', sys.executable)
           subprocess.run([python, '-B', '-W', 'error', 'catalog/smoke_release_readiness.py'], check=True)
+          subprocess.run([python, '-B', '-W', 'error', 'catalog/smoke_document_workbook.py'], check=True)
 
   project-release-change-review:
     strategy:

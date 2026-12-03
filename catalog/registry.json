@@ -1583,6 +1583,76 @@
       },
       "effects": "Setup writes a fictional ZIP and policy beside the extracted tool. The verifier reads the ZIP without extracting its members."
     },
+    "docx-table-extractor": {
+      "tag": "docx-table-extractor-v0.1.0",
+      "workflow_guide": "integrations/document-workbook-reconciliation/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": ["Windows x64", "Ubuntu x64"],
+      "interface": {
+        "cli": "docx_tables.py",
+        "input": "A local DOCX and optional explicit table selections",
+        "output": "JSON table index or selected stored content",
+        "exit_codes": {"0": "Pass", "2": "Refusal or error", "130": "Interrupted"}
+      },
+      "example": {
+        "prepare_argv": ["python", "-E", "-s", "-B", "-c", "from pathlib import Path; from fictional_docx import main; raise SystemExit(main(['--variant', 'before', '--out', str(Path.cwd().parent / 'quickstart.docx')]))"],
+        "argv": ["python", "-E", "-s", "-B", "-c", "from pathlib import Path; from docx_tables import main; raise SystemExit(main(['--input', str(Path.cwd().parent / 'quickstart.docx')]))"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "format": "outlands-docx-table-extract-v1", "selected_tables": []}}
+      },
+      "effects": "Setup generates a fictional DOCX beside the extracted tool. The example lists its tables."
+    },
+    "document-intake-checker": {
+      "tag": "document-intake-checker-v0.1.0",
+      "workflow_guide": "integrations/document-workbook-reconciliation/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": ["Windows x64", "Ubuntu x64"],
+      "interface": {
+        "cli": "document_intake.py",
+        "input": "A local DOCX, selected table ID, and explicit JSON field mapping",
+        "output": "JSON typed preview with accepted records, source rows, and findings",
+        "exit_codes": {"0": "Pass", "1": "Review required", "2": "Refusal or error", "130": "Interrupted"}
+      },
+      "example": {
+        "prepare_argv": ["python", "-E", "-s", "-B", "-c", "from pathlib import Path; from fictional_docx import main; raise SystemExit(main(['--variant', 'before', '--out', str(Path.cwd().parent / 'quickstart.docx')]))"],
+        "argv": ["python", "-E", "-s", "-B", "-c", "from pathlib import Path; from document_intake import main; raise SystemExit(main(['--input', str(Path.cwd().parent / 'quickstart.docx'), '--table', 'table-1', '--mapping', 'examples/mapping.json']))"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "selected_table": "table-1", "counts": {"input_rows": 3, "accepted_records": 2, "duplicate_rows": 1, "rejected_rows": 0, "conflict_rows": 0}, "imported": false}}
+      },
+      "effects": "The example prepares a fictional DOCX and previews its selected table using the bundled mapping."
+    },
+    "workbook-intake-checker": {
+      "tag": "workbook-intake-checker-v0.1.0",
+      "workflow_guide": "integrations/document-workbook-reconciliation/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": ["Windows x64", "Ubuntu x64"],
+      "interface": {
+        "cli": "intake.py",
+        "input": "A local CSV or XLSX with an explicit format, field mapping, and XLSX sheet",
+        "output": "JSON typed preview with accepted records, source rows, and findings",
+        "exit_codes": {"0": "Pass", "1": "Review required", "2": "Refusal or error", "130": "Interrupted"}
+      },
+      "example": {
+        "argv": ["python", "-E", "-s", "-B", "intake.py", "--input", "examples/records.csv", "--mapping", "examples/mapping.json", "--format", "csv"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "source_format": "csv", "counts": {"input_rows": 3, "accepted_records": 2, "duplicate_rows": 1, "rejected_rows": 0, "conflict_rows": 0}, "imported": false}}
+      },
+      "effects": "The example previews two typed records from the bundled CSV and accounts for one duplicate."
+    },
+    "tabular-reconciliation-checker": {
+      "tag": "tabular-reconciliation-checker-v0.1.0",
+      "workflow_guide": "integrations/document-workbook-reconciliation/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": ["Windows x64", "Ubuntu x64"],
+      "interface": {
+        "cli": "reconcile.py",
+        "input": "Two typed record-set JSON files and an explicit reconciliation contract",
+        "output": "JSON differences by identity with exact selected totals",
+        "exit_codes": {"0": "Match", "1": "Differences or review", "2": "Refusal or error", "130": "Interrupted"}
+      },
+      "example": {
+        "argv": ["python", "-E", "-s", "-B", "reconcile.py", "--before", "examples/before.json", "--after", "examples/after.json", "--contract", "examples/contract.json"],
+        "expected": {"exit_code": 1, "stdout_json": {"status": "DIFFERENCES", "totals": {"units": {"before": "19", "after": "19", "delta": "0"}}}}
+      },
+      "effects": "The example compares bundled record sets and reports changed rows even though totals match."
+    },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",
       "runtime": "Python >=3.12.7,<3.16",
