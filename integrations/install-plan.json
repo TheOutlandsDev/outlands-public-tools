@@ -137,7 +137,65 @@
       "individual_install_status": "needs_package_review",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/source-inventory-diff/README.md"
+      "source_guide": "tools/source-inventory-diff/README.md",
+      "project_quickstart": {
+        "tag": "source-inventory-diff-v0.1.0",
+        "workflow_guide": "integrations/release-change-review/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "cli": "inventory_diff.py",
+          "input": "Two saved inventory directories containing files.csv and summary.json",
+          "output": "JSON comparison and coverage findings on stdout",
+          "exit_codes": {
+            "0": "Matching selected records",
+            "1": "Differences or review",
+            "2": "Error",
+            "130": "Interrupted"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "inventory_diff.py",
+            "--before",
+            "examples/before",
+            "--after",
+            "examples/coverage-changed"
+          ],
+          "expected": {
+            "exit_code": 1,
+            "stdout_json": {
+              "status": "REVIEW_REQUIRED",
+              "issues": [
+                "DIRECTORY_EXCLUSIONS_DIFFER",
+                "SKIPPED_ENTRIES_PRESENT"
+              ]
+            }
+          }
+        },
+        "effects": "The example reads two bundled inventories and shows why differing source coverage requires review.",
+        "asset": {
+          "tag": "source-inventory-diff-v0.1.0",
+          "filename": "source-inventory-diff-0.1.0.zip",
+          "kind": "source",
+          "sha256": "96660698811dc4bee7b0c0ea1b6b0883f086d3a4b52e785b604404f5a059e386",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/source-inventory-diff-v0.1.0/source-inventory-diff-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/source-inventory-diff-v0.1.0/USAGE.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/source-inventory-diff-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/source-inventory-diff-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "source-inventory-diff-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/release-change-review/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "package-layout-checker",
@@ -257,7 +315,66 @@
       "individual_install_status": "needs_package_review",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/dependency-lock-tools/README.md"
+      "source_guide": "tools/dependency-lock-tools/README.md",
+      "project_quickstart": {
+        "tag": "dependency-lock-tools-v0.1.0",
+        "workflow_guide": "integrations/release-change-review/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "cli": "report_to_lock.py",
+          "input": "A pip JSON report with declared SHA-256 hashes and a new lock path",
+          "output": "JSON status on stdout and a new dependency lock file",
+          "exit_codes": {
+            "0": "Success",
+            "2": "Refusal or error",
+            "130": "Interrupted"
+          }
+        },
+        "example": {
+          "prepare_argv": [
+            "python",
+            "-c",
+            "import json; from pathlib import Path; Path('quickstart-report.json').open('x', encoding='utf-8').write(json.dumps({'version': '1', 'install': [{'metadata': {'name': 'Fictional_Package', 'version': '1.2.3'}, 'download_info': {'archive_info': {'hashes': {'sha256': 'a' * 64}}}}]}))"
+          ],
+          "argv": [
+            "python",
+            "-B",
+            "report_to_lock.py",
+            "--report",
+            "quickstart-report.json",
+            "--output",
+            "quickstart.lock"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "result": "LOCK_WRITTEN",
+              "packages": 1
+            }
+          }
+        },
+        "effects": "The example writes a fictional report and lock. Use verify_locks.py to check the lock format.",
+        "asset": {
+          "tag": "dependency-lock-tools-v0.1.0",
+          "filename": "dependency-lock-tools-0.1.0.zip",
+          "kind": "source",
+          "sha256": "eab3555e0cabd65a96f3d52e057d124249c89ada816ae53f2d7f2335d0e323dd",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/dependency-lock-tools-v0.1.0/dependency-lock-tools-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/dependency-lock-tools-v0.1.0/USAGE.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/dependency-lock-tools-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/dependency-lock-tools-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "dependency-lock-tools-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/release-change-review/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "dependency-lock-diff",
@@ -289,7 +406,70 @@
       "individual_install_status": "needs_package_review",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/dependency-lock-diff/README.md"
+      "source_guide": "tools/dependency-lock-diff/README.md",
+      "project_quickstart": {
+        "tag": "dependency-lock-diff-v0.1.0",
+        "workflow_guide": "integrations/release-change-review/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "cli": "lock_diff.py",
+          "input": "Two saved files in the supported hash-pinned lock format",
+          "output": "JSON package differences and their counts on stdout",
+          "exit_codes": {
+            "0": "Matching lock records",
+            "1": "Differences",
+            "2": "Error",
+            "130": "Interrupted"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "lock_diff.py",
+            "--before",
+            "examples/before.lock",
+            "--after",
+            "examples/hash-only.lock"
+          ],
+          "expected": {
+            "exit_code": 1,
+            "stdout_json": {
+              "status": "LOCK_DIFFERENCES_REPORTED",
+              "counts": {
+                "after": 4,
+                "before": 4,
+                "hash_only_changed": 1,
+                "only_in_after": 0,
+                "only_in_before": 0,
+                "unchanged": 3,
+                "version_text_changed": 0
+              }
+            }
+          }
+        },
+        "effects": "The example reports a hash change for a declaration whose version stays the same.",
+        "asset": {
+          "tag": "dependency-lock-diff-v0.1.0",
+          "filename": "dependency-lock-diff-0.1.0.zip",
+          "kind": "source",
+          "sha256": "6f6911272bd43bdad5f7077ba2cafd57cd11223ca4171a6d8bab30a914884414",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/dependency-lock-diff-v0.1.0/dependency-lock-diff-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/dependency-lock-diff-v0.1.0/USAGE.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/dependency-lock-diff-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/dependency-lock-diff-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "dependency-lock-diff-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/release-change-review/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "documentation-check",
@@ -703,7 +883,66 @@
       "individual_install_status": "needs_package_review",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/zip-package-policy/README.md"
+      "source_guide": "tools/zip-package-policy/README.md",
+      "project_quickstart": {
+        "tag": "zip-package-policy-v0.1.0",
+        "workflow_guide": "integrations/release-change-review/PROJECT-QUICKSTART.md",
+        "runtime": "PowerShell 7.6.10 LTS",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "cli": "Test-ZipPackagePolicy.ps1",
+          "input": "An existing ZIP and JSON policy at explicit local paths",
+          "output": "JSON status on stdout and an optional new report file",
+          "exit_codes": {
+            "0": "Pass",
+            "1": "Findings",
+            "2": "Incomplete"
+          }
+        },
+        "example": {
+          "prepare_argv": [
+            "pwsh",
+            "-NoLogo",
+            "-NoProfile",
+            "-Command",
+            "& './examples/Make-Demo.ps1' -Destination ([IO.Path]::GetFullPath('../zip-policy-demo'))"
+          ],
+          "argv": [
+            "pwsh",
+            "-NoLogo",
+            "-NoProfile",
+            "-Command",
+            "& './Test-ZipPackagePolicy.ps1' -ArchivePath ([IO.Path]::GetFullPath('../zip-policy-demo/package.zip')) -PolicyPath ([IO.Path]::GetFullPath('../zip-policy-demo/policy.json'))"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "pass",
+              "findings": []
+            }
+          }
+        },
+        "effects": "Setup writes a fictional ZIP and policy beside the extracted tool. The verifier reads the ZIP without extracting its members.",
+        "asset": {
+          "tag": "zip-package-policy-v0.1.0",
+          "filename": "zip-package-policy-0.1.0.zip",
+          "kind": "source",
+          "sha256": "a036f9d393b8290560c603a6e5ef327f7889c8c0cacca3bce7bfb1f650837a54",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/zip-package-policy-v0.1.0/zip-package-policy-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/zip-package-policy-v0.1.0/USAGE.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/zip-package-policy-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/zip-package-policy-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "zip-package-policy-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/release-change-review/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "dotnet-api-diff",

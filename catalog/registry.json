@@ -1513,6 +1513,76 @@
       },
       "effects": "Setup creates a fictional Markdown file. The audit reads the candidate and prints a report summary."
     },
+    "source-inventory-diff": {
+      "tag": "source-inventory-diff-v0.1.0",
+      "workflow_guide": "integrations/release-change-review/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": ["Windows x64", "Ubuntu x64"],
+      "interface": {
+        "cli": "inventory_diff.py",
+        "input": "Two saved inventory directories containing files.csv and summary.json",
+        "output": "JSON comparison and coverage findings on stdout",
+        "exit_codes": {"0": "Matching selected records", "1": "Differences or review", "2": "Error", "130": "Interrupted"}
+      },
+      "example": {
+        "argv": ["python", "-B", "inventory_diff.py", "--before", "examples/before", "--after", "examples/coverage-changed"],
+        "expected": {"exit_code": 1, "stdout_json": {"status": "REVIEW_REQUIRED", "issues": ["DIRECTORY_EXCLUSIONS_DIFFER", "SKIPPED_ENTRIES_PRESENT"]}}
+      },
+      "effects": "The example reads two bundled inventories and shows why differing source coverage requires review."
+    },
+    "dependency-lock-tools": {
+      "tag": "dependency-lock-tools-v0.1.0",
+      "workflow_guide": "integrations/release-change-review/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": ["Windows x64", "Ubuntu x64"],
+      "interface": {
+        "cli": "report_to_lock.py",
+        "input": "A pip JSON report with declared SHA-256 hashes and a new lock path",
+        "output": "JSON status on stdout and a new dependency lock file",
+        "exit_codes": {"0": "Success", "2": "Refusal or error", "130": "Interrupted"}
+      },
+      "example": {
+        "prepare_argv": ["python", "-c", "import json; from pathlib import Path; Path('quickstart-report.json').open('x', encoding='utf-8').write(json.dumps({'version': '1', 'install': [{'metadata': {'name': 'Fictional_Package', 'version': '1.2.3'}, 'download_info': {'archive_info': {'hashes': {'sha256': 'a' * 64}}}}]}))"],
+        "argv": ["python", "-B", "report_to_lock.py", "--report", "quickstart-report.json", "--output", "quickstart.lock"],
+        "expected": {"exit_code": 0, "stdout_json": {"result": "LOCK_WRITTEN", "packages": 1}}
+      },
+      "effects": "The example writes a fictional report and lock. Use verify_locks.py to check the lock format."
+    },
+    "dependency-lock-diff": {
+      "tag": "dependency-lock-diff-v0.1.0",
+      "workflow_guide": "integrations/release-change-review/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": ["Windows x64", "Ubuntu x64"],
+      "interface": {
+        "cli": "lock_diff.py",
+        "input": "Two saved files in the supported hash-pinned lock format",
+        "output": "JSON package differences and their counts on stdout",
+        "exit_codes": {"0": "Matching lock records", "1": "Differences", "2": "Error", "130": "Interrupted"}
+      },
+      "example": {
+        "argv": ["python", "-B", "lock_diff.py", "--before", "examples/before.lock", "--after", "examples/hash-only.lock"],
+        "expected": {"exit_code": 1, "stdout_json": {"status": "LOCK_DIFFERENCES_REPORTED", "counts": {"after": 4, "before": 4, "hash_only_changed": 1, "only_in_after": 0, "only_in_before": 0, "unchanged": 3, "version_text_changed": 0}}}
+      },
+      "effects": "The example reports a hash change for a declaration whose version stays the same."
+    },
+    "zip-package-policy": {
+      "tag": "zip-package-policy-v0.1.0",
+      "workflow_guide": "integrations/release-change-review/PROJECT-QUICKSTART.md",
+      "runtime": "PowerShell 7.6.10 LTS",
+      "platforms": ["Windows x64", "Ubuntu x64"],
+      "interface": {
+        "cli": "Test-ZipPackagePolicy.ps1",
+        "input": "An existing ZIP and JSON policy at explicit local paths",
+        "output": "JSON status on stdout and an optional new report file",
+        "exit_codes": {"0": "Pass", "1": "Findings", "2": "Incomplete"}
+      },
+      "example": {
+        "prepare_argv": ["pwsh", "-NoLogo", "-NoProfile", "-Command", "& './examples/Make-Demo.ps1' -Destination ([IO.Path]::GetFullPath('../zip-policy-demo'))"],
+        "argv": ["pwsh", "-NoLogo", "-NoProfile", "-Command", "& './Test-ZipPackagePolicy.ps1' -ArchivePath ([IO.Path]::GetFullPath('../zip-policy-demo/package.zip')) -PolicyPath ([IO.Path]::GetFullPath('../zip-policy-demo/policy.json'))"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "pass", "findings": []}}
+      },
+      "effects": "Setup writes a fictional ZIP and policy beside the extracted tool. The verifier reads the ZIP without extracting its members."
+    },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",
       "runtime": "Python >=3.12.7,<3.16",
