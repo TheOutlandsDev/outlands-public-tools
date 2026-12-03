@@ -2401,7 +2401,74 @@
       "individual_install_status": "needs_package_review",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/workbook-intake-checker/README.md"
+      "source_guide": "tools/workbook-intake-checker/README.md",
+      "project_quickstart": {
+        "tag": "workbook-intake-checker-v0.1.0",
+        "workflow_guide": "integrations/document-workbook-reconciliation/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "cli": "intake.py",
+          "input": "A local CSV or XLSX with an explicit format, field mapping, and XLSX sheet",
+          "output": "JSON typed preview with accepted records, source rows, and findings",
+          "exit_codes": {
+            "0": "Pass",
+            "1": "Review required",
+            "2": "Refusal or error",
+            "130": "Interrupted"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-E",
+            "-s",
+            "-B",
+            "intake.py",
+            "--input",
+            "examples/records.csv",
+            "--mapping",
+            "examples/mapping.json",
+            "--format",
+            "csv"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "source_format": "csv",
+              "counts": {
+                "input_rows": 3,
+                "accepted_records": 2,
+                "duplicate_rows": 1,
+                "rejected_rows": 0,
+                "conflict_rows": 0
+              },
+              "imported": false
+            }
+          }
+        },
+        "effects": "The example previews two typed records from the bundled CSV and accounts for one duplicate.",
+        "asset": {
+          "tag": "workbook-intake-checker-v0.1.0",
+          "filename": "workbook-intake-checker-0.1.0.zip",
+          "kind": "source",
+          "sha256": "37ef9a5fa880b9df40261bc439dcf914067ba70fb7be0997d5b19800c67355d9",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/workbook-intake-checker-v0.1.0/workbook-intake-checker-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/workbook-intake-checker-v0.1.0/USAGE.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/workbook-intake-checker-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/workbook-intake-checker-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "workbook-intake-checker-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/document-workbook-reconciliation/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "snapshot-contract-checker",
@@ -2484,7 +2551,69 @@
       "individual_install_status": "needs_package_review",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/docx-table-extractor/README.md"
+      "source_guide": "tools/docx-table-extractor/README.md",
+      "project_quickstart": {
+        "tag": "docx-table-extractor-v0.1.0",
+        "workflow_guide": "integrations/document-workbook-reconciliation/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "cli": "docx_tables.py",
+          "input": "A local DOCX and optional explicit table selections",
+          "output": "JSON table index or selected stored content",
+          "exit_codes": {
+            "0": "Pass",
+            "2": "Refusal or error",
+            "130": "Interrupted"
+          }
+        },
+        "example": {
+          "prepare_argv": [
+            "python",
+            "-E",
+            "-s",
+            "-B",
+            "-c",
+            "from pathlib import Path; from fictional_docx import main; raise SystemExit(main(['--variant', 'before', '--out', str(Path.cwd().parent / 'quickstart.docx')]))"
+          ],
+          "argv": [
+            "python",
+            "-E",
+            "-s",
+            "-B",
+            "-c",
+            "from pathlib import Path; from docx_tables import main; raise SystemExit(main(['--input', str(Path.cwd().parent / 'quickstart.docx')]))"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "format": "outlands-docx-table-extract-v1",
+              "selected_tables": []
+            }
+          }
+        },
+        "effects": "Setup generates a fictional DOCX beside the extracted tool. The example lists its tables.",
+        "asset": {
+          "tag": "docx-table-extractor-v0.1.0",
+          "filename": "docx-table-extractor-0.1.0.zip",
+          "kind": "source",
+          "sha256": "0b057687be53d8d5fd0de245a54debe0de1bbfb252a64c9a03c69ff3158c86eb",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/docx-table-extractor-v0.1.0/docx-table-extractor-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/docx-table-extractor-v0.1.0/USAGE.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/docx-table-extractor-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/docx-table-extractor-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "docx-table-extractor-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/document-workbook-reconciliation/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "document-intake-checker",
@@ -2519,7 +2648,77 @@
         "developer-workspace"
       ],
       "relationship_status": "documented_use_case_only",
-      "source_guide": "tools/document-intake-checker/README.md"
+      "source_guide": "tools/document-intake-checker/README.md",
+      "project_quickstart": {
+        "tag": "document-intake-checker-v0.1.0",
+        "workflow_guide": "integrations/document-workbook-reconciliation/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "cli": "document_intake.py",
+          "input": "A local DOCX, selected table ID, and explicit JSON field mapping",
+          "output": "JSON typed preview with accepted records, source rows, and findings",
+          "exit_codes": {
+            "0": "Pass",
+            "1": "Review required",
+            "2": "Refusal or error",
+            "130": "Interrupted"
+          }
+        },
+        "example": {
+          "prepare_argv": [
+            "python",
+            "-E",
+            "-s",
+            "-B",
+            "-c",
+            "from pathlib import Path; from fictional_docx import main; raise SystemExit(main(['--variant', 'before', '--out', str(Path.cwd().parent / 'quickstart.docx')]))"
+          ],
+          "argv": [
+            "python",
+            "-E",
+            "-s",
+            "-B",
+            "-c",
+            "from pathlib import Path; from document_intake import main; raise SystemExit(main(['--input', str(Path.cwd().parent / 'quickstart.docx'), '--table', 'table-1', '--mapping', 'examples/mapping.json']))"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "selected_table": "table-1",
+              "counts": {
+                "input_rows": 3,
+                "accepted_records": 2,
+                "duplicate_rows": 1,
+                "rejected_rows": 0,
+                "conflict_rows": 0
+              },
+              "imported": false
+            }
+          }
+        },
+        "effects": "The example prepares a fictional DOCX and previews its selected table using the bundled mapping.",
+        "asset": {
+          "tag": "document-intake-checker-v0.1.0",
+          "filename": "document-intake-checker-0.1.0.zip",
+          "kind": "source",
+          "sha256": "3641c5e101a38c12dfcf6d7fe041b56cefbe6ae093aaf1a314f03bf685b7f2a0",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/document-intake-checker-v0.1.0/document-intake-checker-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/document-intake-checker-v0.1.0/USAGE.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/document-intake-checker-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/document-intake-checker-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "document-intake-checker-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/document-workbook-reconciliation/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "tabular-reconciliation-checker",
@@ -2551,7 +2750,72 @@
       "individual_install_status": "needs_package_review",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/tabular-reconciliation-checker/README.md"
+      "source_guide": "tools/tabular-reconciliation-checker/README.md",
+      "project_quickstart": {
+        "tag": "tabular-reconciliation-checker-v0.1.0",
+        "workflow_guide": "integrations/document-workbook-reconciliation/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "cli": "reconcile.py",
+          "input": "Two typed record-set JSON files and an explicit reconciliation contract",
+          "output": "JSON differences by identity with exact selected totals",
+          "exit_codes": {
+            "0": "Match",
+            "1": "Differences or review",
+            "2": "Refusal or error",
+            "130": "Interrupted"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-E",
+            "-s",
+            "-B",
+            "reconcile.py",
+            "--before",
+            "examples/before.json",
+            "--after",
+            "examples/after.json",
+            "--contract",
+            "examples/contract.json"
+          ],
+          "expected": {
+            "exit_code": 1,
+            "stdout_json": {
+              "status": "DIFFERENCES",
+              "totals": {
+                "units": {
+                  "before": "19",
+                  "after": "19",
+                  "delta": "0"
+                }
+              }
+            }
+          }
+        },
+        "effects": "The example compares bundled record sets and reports changed rows even though totals match.",
+        "asset": {
+          "tag": "tabular-reconciliation-checker-v0.1.0",
+          "filename": "tabular-reconciliation-checker-0.1.0.zip",
+          "kind": "source",
+          "sha256": "9c101dba46b44d9d885971974c5dbb2516b5fe5af8381e74c5483261f5a3bca3",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/tabular-reconciliation-checker-v0.1.0/tabular-reconciliation-checker-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/tabular-reconciliation-checker-v0.1.0/USAGE.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/tabular-reconciliation-checker-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/tabular-reconciliation-checker-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "tabular-reconciliation-checker-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/document-workbook-reconciliation/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "document-content-diff",
