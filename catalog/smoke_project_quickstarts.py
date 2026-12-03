@@ -335,7 +335,7 @@ def install_wheels(argv, folder, scripts):
                   flush=True)
 
 
-def verify_example(tool_id, quickstart, folder):
+def verify_example(tool_id, quickstart, folder, *, pwsh=None):
     asset, setup, example = (quickstart[key] for key in ('asset', 'setup', 'example'))
     scripts = None
     if asset['kind'] == 'wheel':
@@ -351,10 +351,15 @@ def verify_example(tool_id, quickstart, folder):
             archive.extractall(folder)
         folder = folder / setup['working_directory']
 
+    def run_example(argv, expected_code=0):
+        if argv[0] == 'pwsh' and pwsh is not None:
+            argv = [str(pwsh), *argv[1:]]
+        return run(argv, folder, scripts, expected_code)
+
     if prepare := example.get('prepare_argv'):
-        run(prepare, folder, scripts)
+        run_example(prepare)
     expected = example['expected']
-    stdout = run(example['argv'], folder, scripts, expected['exit_code'])
+    stdout = run_example(example['argv'], expected['exit_code'])
     if 'stdout_json' in expected:
         data = json.loads(stdout)
         if any(data.get(key) != value for key, value in expected['stdout_json'].items()):
@@ -425,9 +430,10 @@ def main():
     if not quickstarts or quickstarts != plan_quickstarts:
         raise ValueError('Install plan and catalog quickstarts differ')
     tags = (MODEL_ROUTING_TAG,) if opts.model_routing_only else WORKFLOWS
-    selected = quickstarts
+    # The PowerShell example is exercised with its pinned runtime by the Release Change Review job.
+    selected = {tool_id: entry for tool_id, entry in quickstarts.items() if entry['example']['argv'][0] == 'python'}
     if opts.workflows_only or opts.model_routing_only:
-        selected = {tool_id: entry for tool_id, entry in quickstarts.items() if entry['asset']['tag'] in tags}
+        selected = {tool_id: entry for tool_id, entry in selected.items() if entry['asset']['tag'] in tags}
     # The mover refuses Windows short-name aliases and redirected path components.
     work_root = Path(gettempdir()).resolve(strict=True)
     for tool_id, quickstart in selected.items():
