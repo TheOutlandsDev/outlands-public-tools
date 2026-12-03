@@ -130,7 +130,12 @@ function appendProjectQuickstart(article, tool) {
       copy("Copy install command", commandText(setup.argv)),
     );
   } else {
-    details.append(element("p", `Verify and extract the ZIP into a new directory. Run the example from ${setup.working_directory} inside it.`));
+    details.append(
+      element("p", "Compare the ZIP's SHA-256 digest before extracting it into a fresh directory."),
+      element("pre", asset.sha256),
+      copy("Copy SHA-256", asset.sha256),
+      element("p", `Run the example from ${setup.working_directory} inside the extracted files.`),
+    );
   }
   const command = [example.prepare_argv, example.argv].filter(Boolean).map(commandText).join("\n");
   const expected = example.expected.stdout_contains || JSON.stringify(example.expected.stdout_json);

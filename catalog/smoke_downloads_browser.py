@@ -65,12 +65,18 @@ def check_paths(page, url, data):
                     'grouped-report-scenario-comparator', 'shipment-coverage-reconciler',
                     'handoff-lifecycle-checker', 'service-completion-checker',
                     'annotation-manifest-checker', 'polygon-geometry-checker',
-                    'bounding-box-converter', 'annotation-export-handoff-checker'):
+                    'bounding-box-converter', 'annotation-export-handoff-checker',
+                    'source-inventory', 'documentation-check', 'package-layout-checker', 'public-release-audit'):
         quickstart = tools[tool_id]
         page.locator('#project-quickstart-list').get_by_role('link', name=quickstart['title'], exact=True).click()
-        expect(page.locator(f'#tool-{tool_id} .project-quickstart')
-               .get_by_role('link', name='Project workflow guide')).to_have_attribute(
-            'href', quickstart['project_quickstart']['workflow_url'])
+        card = page.locator(f'#tool-{tool_id} .project-quickstart')
+        recipe = quickstart['project_quickstart']
+        expect(card.get_by_role('link', name='Project workflow guide')).to_have_attribute(
+            'href', recipe['workflow_url'])
+        if recipe['asset']['kind'] == 'source':
+            expect(card.get_by_role('link', name='Download source ZIP')).to_have_attribute(
+                'href', recipe['asset']['url'])
+            expect(card.get_by_text(recipe['asset']['sha256'], exact=True)).to_be_visible()
 
     navigation.get_by_role('link', name=re.compile('^Build a bundle')).click()
     expect(page.get_by_role('heading', name='Build a bundle')).to_be_in_viewport()

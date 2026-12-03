@@ -1442,6 +1442,77 @@
       },
       "effects": "The demo checks the declared export selection and its links to the manifest for manual review."
     },
+    "source-inventory": {
+      "tag": "source-inventory-v0.1.0",
+      "workflow_guide": "integrations/release-readiness/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": ["Windows x64", "Ubuntu x64"],
+      "interface": {
+        "cli": "source_inventory.py",
+        "input": "An explicit source directory, an existing evidence directory, and a snapshot label",
+        "output": "JSON on stdout and a new timestamped snapshot with files.csv and summary.json",
+        "exit_codes": {"0": "Complete with exclusions", "2": "Incomplete", "130": "Interrupted"}
+      },
+      "example": {
+        "prepare_argv": ["python", "-c", "from pathlib import Path; d = Path('quickstart-input'); d.mkdir(); (d / 'README.md').write_bytes(b'# Fictional release' + bytes([10])); Path('quickstart-evidence').mkdir()"],
+        "argv": ["python", "-B", "source_inventory.py", "--root", "quickstart-input", "--output-dir", "quickstart-evidence", "--label", "release-audit"],
+        "expected": {"exit_code": 0, "stdout_json": {"result": "COMPLETE_WITH_EXCLUSIONS", "file_count": 1}}
+      },
+      "effects": "The example creates a fictional input and writes a new inventory beside it."
+    },
+    "documentation-check": {
+      "tag": "documentation-check-v0.1.0",
+      "workflow_guide": "integrations/release-readiness/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": ["Windows x64", "Ubuntu x64"],
+      "interface": {
+        "cli": "docs_check.py",
+        "input": "An explicit directory of local Markdown and JSON files",
+        "output": "JSON findings on stdout",
+        "exit_codes": {"0": "Pass", "1": "Findings", "2": "Error", "130": "Interrupted"}
+      },
+      "example": {
+        "prepare_argv": ["python", "-c", "from pathlib import Path; d = Path('quickstart-input'); d.mkdir(); (d / 'README.md').write_bytes(b'# Fictional release' + bytes([10]))"],
+        "argv": ["python", "-B", "docs_check.py", "--root", "quickstart-input"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS"}}
+      },
+      "effects": "Setup creates a fictional Markdown file. The checker reads the selected files."
+    },
+    "package-layout-checker": {
+      "tag": "package-layout-checker-v0.1.0",
+      "workflow_guide": "integrations/release-readiness/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": ["Windows x64", "Ubuntu x64"],
+      "interface": {
+        "cli": "layout_check.py",
+        "input": "An explicit package directory and a JSON file listing expected paths and optional rules",
+        "output": "JSON status and per-file findings on stdout",
+        "exit_codes": {"0": "Pass", "1": "Findings", "2": "Rejected", "130": "Interrupted"}
+      },
+      "example": {
+        "argv": ["python", "-B", "layout_check.py", "--root", "examples/sample-package", "--manifest", "examples/layout.json"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "PASS", "checked_files": 2, "failed_files": 0}}
+      },
+      "effects": "The example checks bundled files and parses the selected Python syntax without importing the source."
+    },
+    "public-release-audit": {
+      "tag": "public-release-audit-v0.1.0",
+      "workflow_guide": "integrations/release-readiness/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": ["Windows x64", "Ubuntu x64"],
+      "interface": {
+        "cli": "release_audit.py",
+        "input": "An explicit release directory with optional private markers and a reviewed manifest",
+        "output": "JSON finding counts on stdout and an optional new report or manifest",
+        "exit_codes": {"0": "No pattern findings", "1": "Review required", "2": "Error", "130": "Interrupted"}
+      },
+      "example": {
+        "prepare_argv": ["python", "-c", "from pathlib import Path; d = Path('quickstart-input'); d.mkdir(); (d / 'README.md').write_bytes(b'# Fictional release' + bytes([10]))"],
+        "argv": ["python", "-B", "release_audit.py", "--root", "quickstart-input"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "NO_PATTERN_FINDINGS", "files": 1, "findings": {}, "errors": []}}
+      },
+      "effects": "Setup creates a fictional Markdown file. The audit reads the candidate and prints a report summary."
+    },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",
       "runtime": "Python >=3.12.7,<3.16",
