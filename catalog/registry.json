@@ -2042,6 +2042,174 @@
       },
       "effects": "Reads saved snapshots and reports allocations without writing to a database."
     },
+    "order-workbook-preflight-inspector": {
+      "tag": "order-workbook-preflight-inspector-v0.1.0",
+      "workflow_guide": "integrations/order-revision-review/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": [
+        "Windows x64",
+        "Ubuntu x64"
+      ],
+      "interface": {
+        "cli": "workbook_preflight.py",
+        "input": "A local XLSX workbook up to 25 MiB",
+        "output": "JSON external reference and spreadsheet error counts",
+        "exit_codes": {
+          "0": "JSON report written to stdout",
+          "2": "Unreadable or unsupported workbook"
+        }
+      },
+      "example": {
+        "prepare_argv": [
+          "python",
+          "-B",
+          "examples/make_workbook.py",
+          "fictional.xlsx"
+        ],
+        "argv": [
+          "python",
+          "-B",
+          "workbook_preflight.py",
+          "fictional.xlsx"
+        ],
+        "expected": {
+          "exit_code": 0,
+          "stdout_json": {
+            "external_link_count": 2,
+            "formula_error_count": 2
+          }
+        }
+      },
+      "effects": "The sample generator creates a new XLSX and refuses overwrite. The inspector reads it and reports counts."
+    },
+    "order-revision-comparator": {
+      "tag": "order-revision-comparator-v0.1.0",
+      "workflow_guide": "integrations/order-revision-review/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15 with Pydantic 2.14.3",
+      "platforms": [
+        "Windows x64",
+        "Ubuntu x64"
+      ],
+      "source_requirements": {
+        "filename": "requirements-runtime.txt",
+        "sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4"
+      },
+      "interface": {
+        "cli": "order_revisions.py",
+        "input": "Two saved JSON snapshots with unique order identities",
+        "output": "JSON counts and limited details for additions, removals and changed fields",
+        "exit_codes": {
+          "0": "JSON report written to stdout",
+          "2": "Invalid or unreadable snapshot"
+        }
+      },
+      "example": {
+        "argv": [
+          "python",
+          "-B",
+          "order_revisions.py",
+          "examples/active.json",
+          "examples/candidate.json",
+          "--limit",
+          "1"
+        ],
+        "expected": {
+          "exit_code": 0,
+          "stdout_json": {
+            "added_count": 2,
+            "removed_count": 2,
+            "changed_count": 2,
+            "truncated": true
+          }
+        }
+      },
+      "effects": "Compares the bundled snapshots without changing either one."
+    },
+    "order-revision-review-ledger-verifier": {
+      "tag": "order-revision-review-ledger-verifier-v0.1.0",
+      "workflow_guide": "integrations/order-revision-review/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15 with Pydantic 2.14.3",
+      "platforms": [
+        "Windows x64",
+        "Ubuntu x64"
+      ],
+      "source_requirements": {
+        "filename": "requirements-runtime.txt",
+        "sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4"
+      },
+      "interface": {
+        "cli": "review_ledger.py",
+        "input": "A local JSON ledger with a revision SHA-256 and saved review events",
+        "output": "JSON verified event count, latest decision and limited event list",
+        "exit_codes": {
+          "0": "JSON report written to stdout",
+          "2": "Invalid input or a failed event integrity check"
+        }
+      },
+      "example": {
+        "argv": [
+          "python",
+          "-B",
+          "review_ledger.py",
+          "examples/ledger.json",
+          "--limit",
+          "1"
+        ],
+        "expected": {
+          "exit_code": 0,
+          "stdout_json": {
+            "verified_event_count": 2,
+            "latest_decision": "AWAITING_REVIEW"
+          }
+        }
+      },
+      "effects": "Checks event IDs and revision membership before applying the display limit."
+    },
+    "order-revision-archive-verifier": {
+      "tag": "order-revision-archive-verifier-v0.1.0",
+      "workflow_guide": "integrations/order-revision-review/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15 with Pydantic 2.14.3",
+      "platforms": [
+        "Windows x64",
+        "Ubuntu x64"
+      ],
+      "source_requirements": {
+        "filename": "requirements-runtime.txt",
+        "sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4"
+      },
+      "interface": {
+        "cli": "revision_archive.py",
+        "input": "A local directory with saved workbook and metadata pairs and an optional active pointer",
+        "output": "JSON verified revision count, active hash and limited revision list",
+        "exit_codes": {
+          "0": "JSON report written to stdout",
+          "2": "Invalid archive, checksum or pointer"
+        }
+      },
+      "example": {
+        "prepare_argv": [
+          "python",
+          "-B",
+          "examples/make_demo_archive.py",
+          "demo-archive"
+        ],
+        "argv": [
+          "python",
+          "-B",
+          "revision_archive.py",
+          "demo-archive",
+          "--limit",
+          "1"
+        ],
+        "expected": {
+          "exit_code": 0,
+          "stdout_json": {
+            "verified_revision_count": 2
+          }
+        }
+      },
+      "effects": "The sample generator creates a fresh archive. The verifier reads and checks it without updating files."
+    },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",
       "runtime": "Python >=3.12.7,<3.16",

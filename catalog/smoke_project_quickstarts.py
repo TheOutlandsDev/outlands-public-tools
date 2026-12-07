@@ -306,6 +306,7 @@ WORKFLOWS = {
 
 
 WIP_PLANNING_GUIDE = 'integrations/wip-planning/PROJECT-QUICKSTART.md'
+ORDER_REVISION_REVIEW_GUIDE = 'integrations/order-revision-review/PROJECT-QUICKSTART.md'
 
 
 def run(argv, folder, scripts=None, expected_code=0):
@@ -434,11 +435,11 @@ def main():
         raise ValueError('Install plan and catalog quickstarts differ')
     tags = (MODEL_ROUTING_TAG,) if opts.model_routing_only else WORKFLOWS
     # Release Change Review covers the pinned PowerShell example.
-    # The WIP Planning matrix installs the shared lock and checks all four examples.
+    # The source ZIP matrix covers WIP Planning and Order Revision Review with their runtime locks.
     selected = {
         tool_id: entry for tool_id, entry in quickstarts.items()
         if entry['example']['argv'][0] == 'python'
-        and entry.get('workflow_guide') != WIP_PLANNING_GUIDE
+        and entry.get('workflow_guide') not in (WIP_PLANNING_GUIDE, ORDER_REVISION_REVIEW_GUIDE)
     }
     if opts.workflows_only or opts.model_routing_only:
         selected = {tool_id: entry for tool_id, entry in selected.items() if entry['asset']['tag'] in tags}
