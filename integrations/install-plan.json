@@ -813,7 +813,58 @@
       "individual_install_status": "needs_package_review",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/project-workspace/README.md"
+      "source_guide": "tools/project-workspace/README.md",
+      "project_quickstart": {
+        "tag": "project-workspace-v0.1.0",
+        "workflow_guide": "integrations/project-setup-preflight/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "cli": "workspace.py",
+          "input": "An existing private parent, neutral project name, and an optional local input file",
+          "output": "JSON plan, or private workspace and verified copies when explicitly created",
+          "exit_codes": {
+            "0": "Plan or requested creation completed",
+            "2": "Refusal or failure",
+            "130": "Handled interruption"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "-c",
+            "from pathlib import Path; import subprocess, sys; raise SystemExit(subprocess.call([sys.executable, '-B', 'workspace.py', '--root', str(Path.cwd().parent), '--name', 'fictional-project']))"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PLAN_ONLY",
+              "source_selected": false
+            }
+          }
+        },
+        "effects": "The example previews a workspace in the parent directory without creating it.",
+        "asset": {
+          "tag": "project-workspace-v0.1.0",
+          "filename": "project-workspace-0.1.0.zip",
+          "kind": "source",
+          "sha256": "ea50039b29aacf0f9af76c616dae37a92d6ee62d447455960c59991d82a10998",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/project-workspace-v0.1.0/project-workspace-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/project-workspace-v0.1.0/USAGE.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/project-workspace-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/project-workspace-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "project-workspace-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/project-setup-preflight/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "git-worktree-reporter",
@@ -877,7 +928,71 @@
       "individual_install_status": "needs_package_review",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/environment-contract-checker/README.md"
+      "source_guide": "tools/environment-contract-checker/README.md",
+      "project_quickstart": {
+        "tag": "environment-contract-checker-v0.1.0",
+        "workflow_guide": "integrations/project-setup-preflight/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "cli": "environment_check.py",
+          "input": "An explicit JSON prerequisite contract, selected root, and program search directories",
+          "output": "JSON status and metadata evidence for each declared prerequisite",
+          "exit_codes": {
+            "0": "Successful check",
+            "1": "Review required",
+            "2": "Invalid input or failure",
+            "130": "Interrupted"
+          }
+        },
+        "example": {
+          "prepare_argv": [
+            "python",
+            "-B",
+            "-c",
+            "from pathlib import Path; import subprocess, sys; raise SystemExit(subprocess.call([sys.executable, '-B', 'examples/make_fixture.py', '--destination', str(Path.cwd().parent / 'project-fixture')]))"
+          ],
+          "argv": [
+            "python",
+            "-B",
+            "-c",
+            "from pathlib import Path; import subprocess, sys; root = Path.cwd().parent / 'project-fixture'; raise SystemExit(subprocess.call([sys.executable, '-B', 'environment_check.py', '--contract', 'examples/contract.json', '--root', str(root), '--program-dir', str(root / 'programs')]))"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "ALL_PRESENT",
+              "counts": {
+                "present": 3,
+                "missing": 0,
+                "unknown": 0,
+                "unsafe": 0
+              },
+              "programs_executed": false
+            }
+          }
+        },
+        "effects": "The example creates a sibling fixture and checks presence without executing the discovered program.",
+        "asset": {
+          "tag": "environment-contract-checker-v0.1.0",
+          "filename": "environment-contract-checker-0.1.0.zip",
+          "kind": "source",
+          "sha256": "90f2a9dade3e18dc6858e73d720c0ecfe1e93c03156c869bcd9862e6b8aaedcb",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/environment-contract-checker-v0.1.0/environment-contract-checker-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/environment-contract-checker-v0.1.0/USAGE.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/environment-contract-checker-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/environment-contract-checker-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "environment-contract-checker-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/project-setup-preflight/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "python-helpers",
@@ -1348,7 +1463,66 @@
       "individual_install_status": "needs_package_review",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/workflow-plan-checker/README.md"
+      "source_guide": "tools/workflow-plan-checker/README.md",
+      "project_quickstart": {
+        "tag": "workflow-plan-checker-v0.1.0",
+        "workflow_guide": "integrations/project-setup-preflight/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "cli": "workflow_check.py",
+          "input": "A JSON plan with declared tasks, states, and prerequisite IDs",
+          "output": "JSON dependency findings and eligible and waiting task IDs",
+          "exit_codes": {
+            "0": "Successful check",
+            "1": "Review required",
+            "2": "Invalid input or failure",
+            "130": "Interrupted"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "workflow_check.py",
+            "--plan",
+            "examples/valid-plan.json"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "DECLARED_PLAN_CONSISTENT",
+              "eligible_next_ids": [
+                "sample_check"
+              ],
+              "waiting_ids": [
+                "sample_package"
+              ],
+              "execution_performed": false
+            }
+          }
+        },
+        "effects": "The example lists eligible and waiting tasks from the bundled declarations.",
+        "asset": {
+          "tag": "workflow-plan-checker-v0.1.0",
+          "filename": "workflow-plan-checker-0.1.0.zip",
+          "kind": "source",
+          "sha256": "a9b438403dd562913e6d79a5a8ec81abec1ac560473ea3744692716466e41e6e",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/workflow-plan-checker-v0.1.0/workflow-plan-checker-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/workflow-plan-checker-v0.1.0/USAGE.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/workflow-plan-checker-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/workflow-plan-checker-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "workflow-plan-checker-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/project-setup-preflight/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "server-maintenance",
@@ -1412,7 +1586,68 @@
       "individual_install_status": "needs_package_review",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/configuration-contract-checker/README.md"
+      "source_guide": "tools/configuration-contract-checker/README.md",
+      "project_quickstart": {
+        "tag": "configuration-contract-checker-v0.1.0",
+        "workflow_guide": "integrations/project-setup-preflight/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "cli": "config_check.py",
+          "input": "A JSON settings contract and a flat settings object",
+          "output": "JSON field and relationship findings with review counts",
+          "exit_codes": {
+            "0": "Successful check",
+            "1": "Review required",
+            "2": "Invalid input or failure",
+            "130": "Interrupted"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "config_check.py",
+            "--contract",
+            "examples/contract.json",
+            "--settings",
+            "examples/valid-settings.json"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "NO_DECLARED_VIOLATIONS",
+              "counts": {
+                "passed": 5,
+                "failed": 0,
+                "blocked": 0,
+                "not_supplied": 0,
+                "unexpected_settings": 0
+              }
+            }
+          }
+        },
+        "effects": "The example checks the bundled settings, including the integer order rule.",
+        "asset": {
+          "tag": "configuration-contract-checker-v0.1.0",
+          "filename": "configuration-contract-checker-0.1.0.zip",
+          "kind": "source",
+          "sha256": "d84a1ca77b6bc9d2ef56a316692c3907ac97bd39eaea16738fe11bad931135b3",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/configuration-contract-checker-v0.1.0/configuration-contract-checker-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/configuration-contract-checker-v0.1.0/USAGE.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/configuration-contract-checker-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/configuration-contract-checker-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "configuration-contract-checker-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/project-setup-preflight/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "connection-plan-checker",
