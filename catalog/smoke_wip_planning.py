@@ -10,10 +10,9 @@ from tempfile import TemporaryDirectory, gettempdir
 from zipfile import ZipFile
 
 from manage import GENERATED, ROOT, fetch
-from smoke_project_quickstarts import run
+from smoke_project_quickstarts import WIP_PLANNING_GUIDE, run
 
 
-GUIDE = 'integrations/wip-planning/PROJECT-QUICKSTART.md'
 TOOLS = ('wip-supply-normalizer', 'wip-kanban-assignment-checker',
          'multi-product-planning-coverage-checker', 'order-demand-wip-allocation-reporter')
 EXPECTED = {
@@ -68,7 +67,7 @@ def main():
     catalog = json.loads((GENERATED / 'site-data.json').read_bytes())
     plan = json.loads((ROOT / 'integrations/install-plan.json').read_bytes())
     cards = {tool['id']: recipe for tool in catalog['tools']
-             if (recipe := tool.get('project_quickstart')) and recipe.get('workflow_guide') == GUIDE}
+             if (recipe := tool.get('project_quickstart')) and recipe.get('workflow_guide') == WIP_PLANNING_GUIDE}
     installed = {tool['id']: tool.get('project_quickstart') for tool in plan['tools'] if tool['id'] in TOOLS}
     if set(cards) != set(TOOLS) or cards != installed:
         raise ValueError('WIP Planning quickstarts differ between the catalog and install plan')
