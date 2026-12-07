@@ -12148,7 +12148,67 @@
       "individual_install_status": "needs_package_review",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/query-result-csv-comparator/README.md"
+      "source_guide": "tools/query-result-csv-comparator/README.md",
+      "project_quickstart": {
+        "tag": "query-result-csv-comparator-v0.1.0",
+        "workflow_guide": "integrations/saved-query-evidence/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "cli": "rdl_query_lab/compare_results.py",
+          "input": "Two CSV files with headers and an optional one-to-one JSON column mapping",
+          "output": "JSON exact-string comparison with duplicate counts and optional row fingerprints",
+          "exit_codes": {
+            "0": "Match",
+            "1": "Mismatch",
+            "2": "Invalid input"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "-m",
+            "rdl_query_lab.compare_results",
+            "examples/left.csv",
+            "examples/renamed.csv",
+            "--mapping",
+            "examples/columns.json",
+            "--max-examples",
+            "0"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "match",
+              "matched_rows": 3,
+              "column_mapping_used": true,
+              "left_only_rows": 0,
+              "right_only_rows": 0
+            }
+          }
+        },
+        "effects": "The example aligns renamed columns, counts duplicates, and omits row fingerprints.",
+        "asset": {
+          "tag": "query-result-csv-comparator-v0.1.0",
+          "filename": "query-result-csv-comparator-0.1.0.zip",
+          "kind": "source",
+          "sha256": "f028db7fe0830b82f6bbe2c2ca78b55a48cac3b8f7e1045162b37cc9b46a430c",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/query-result-csv-comparator-v0.1.0/query-result-csv-comparator-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/query-result-csv-comparator-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/query-result-csv-comparator-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/query-result-csv-comparator-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "query-result-csv-comparator-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/saved-query-evidence/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "rdl-dataset-catalog",
@@ -16628,7 +16688,62 @@
       "individual_install_status": "needs_package_review",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/query-capture-result-verifier/README.md"
+      "source_guide": "tools/query-capture-result-verifier/README.md",
+      "project_quickstart": {
+        "tag": "query-capture-result-verifier-v0.1.0",
+        "workflow_guide": "integrations/saved-query-evidence/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "cli": "query_capture_result_verifier.py",
+          "input": "A reviewed query comparison contract and saved JSON comparison manifest",
+          "output": "JSON summary with counts, metadata and ordering flags, and comparison status",
+          "exit_codes": {
+            "0": "Summary produced; inspect its status",
+            "2": "Invalid input"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "query_capture_result_verifier.py",
+            "--contract",
+            "examples/contract.json",
+            "--manifest",
+            "examples/manifest.json"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "matched",
+              "columns_compared": 9,
+              "matched_rows": 2,
+              "parity_status": "not_established"
+            }
+          }
+        },
+        "effects": "The example checks a saved comparison summary. A completed summary can report a mismatch.",
+        "asset": {
+          "tag": "query-capture-result-verifier-v0.1.0",
+          "filename": "query-capture-result-verifier-0.1.0.zip",
+          "kind": "source",
+          "sha256": "027d2c17b73a9b457a508ca2ab86012cf7d2d41c22e83a8b0cf875c812d7a808",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/query-capture-result-verifier-v0.1.0/query-capture-result-verifier-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/query-capture-result-verifier-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/query-capture-result-verifier-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/query-capture-result-verifier-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "query-capture-result-verifier-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/saved-query-evidence/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "sql-driver-diagnostic-classifier",
@@ -16692,7 +16807,65 @@
       "individual_install_status": "needs_package_review",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/query-capture-archive-verifier/README.md"
+      "source_guide": "tools/query-capture-archive-verifier/README.md",
+      "project_quickstart": {
+        "tag": "query-capture-archive-verifier-v0.1.0",
+        "workflow_guide": "integrations/saved-query-evidence/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "cli": "query_capture_archive_verifier.py",
+          "input": "A reviewed JSON contract, pinned SQL template, and capture manifest beside its CSV",
+          "output": "JSON verification with row and NULL counts and projection digests",
+          "exit_codes": {
+            "0": "Verified",
+            "2": "Verification refused"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "query_capture_archive_verifier.py",
+            "--contract",
+            "examples/contract.json",
+            "--template",
+            "examples/detail-template.sql",
+            "--manifest",
+            "examples/primary/manifest.json"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "verified",
+              "case": "primary",
+              "row_count": 36,
+              "null_cell_count": 3,
+              "historical_projection_digest_available": true
+            }
+          }
+        },
+        "effects": "The example checks saved archive evidence and an independent projection digest.",
+        "asset": {
+          "tag": "query-capture-archive-verifier-v0.1.0",
+          "filename": "query-capture-archive-verifier-0.1.0.zip",
+          "kind": "source",
+          "sha256": "58ccb8c9b3dc194d1f5abfa285b68915b6ba8cf0cc8f4d471cbcb5fd6107f182",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/query-capture-archive-verifier-v0.1.0/query-capture-archive-verifier-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/query-capture-archive-verifier-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/query-capture-archive-verifier-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/query-capture-archive-verifier-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "query-capture-archive-verifier-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/saved-query-evidence/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "sql-result-metadata-validator",
@@ -16788,7 +16961,63 @@
       "individual_install_status": "needs_package_review",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/ordered-query-result-comparator/README.md"
+      "source_guide": "tools/ordered-query-result-comparator/README.md",
+      "project_quickstart": {
+        "tag": "ordered-query-result-comparator-v0.1.0",
+        "workflow_guide": "integrations/saved-query-evidence/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "cli": "ordered_query_result_comparator.py",
+          "input": "Two JSON arrays of typed eight-field rows in the saved order",
+          "output": "JSON duplicate-aware comparison and an ordered key-sequence result",
+          "exit_codes": {
+            "0": "Nonempty match",
+            "1": "Mismatch or two empty sets",
+            "2": "Invalid input"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "ordered_query_result_comparator.py",
+            "--expected",
+            "examples/expected.json",
+            "--actual",
+            "examples/tied-match.json"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "matched",
+              "matched_rows": 4,
+              "all_values_match": true,
+              "ordered_group_keys_match": true
+            }
+          }
+        },
+        "effects": "The example accepts reordering within a sort-key tie and checks row multiplicities.",
+        "asset": {
+          "tag": "ordered-query-result-comparator-v0.1.0",
+          "filename": "ordered-query-result-comparator-0.1.0.zip",
+          "kind": "source",
+          "sha256": "70446220aa51d30e8daa5a8d540534fafa386b0fed818080059d40085d0e8f11",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/ordered-query-result-comparator-v0.1.0/ordered-query-result-comparator-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/ordered-query-result-comparator-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/ordered-query-result-comparator-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/ordered-query-result-comparator-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "ordered-query-result-comparator-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/saved-query-evidence/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "equipment-state-matrix-builder",

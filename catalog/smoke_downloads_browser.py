@@ -69,7 +69,8 @@ def check_paths(page, url, data):
                     'source-inventory', 'documentation-check', 'package-layout-checker', 'public-release-audit',
                     'source-inventory-diff', 'dependency-lock-tools', 'dependency-lock-diff', 'zip-package-policy',
                     'docx-table-extractor', 'document-intake-checker', 'workbook-intake-checker',
-                    'tabular-reconciliation-checker'):
+                    'tabular-reconciliation-checker', 'query-capture-archive-verifier',
+                    'query-capture-result-verifier', 'ordered-query-result-comparator', 'query-result-csv-comparator'):
         quickstart = tools[tool_id]
         page.locator('#project-quickstart-list').get_by_role('link', name=quickstart['title'], exact=True).click()
         card = page.locator(f'#tool-{tool_id} .project-quickstart')

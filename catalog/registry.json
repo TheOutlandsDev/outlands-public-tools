@@ -1653,6 +1653,74 @@
       },
       "effects": "The example compares bundled record sets and reports changed rows even though totals match."
     },
+    "query-capture-archive-verifier": {
+      "tag": "query-capture-archive-verifier-v0.1.0",
+      "workflow_guide": "integrations/saved-query-evidence/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": ["Windows x64", "Ubuntu x64"],
+      "interface": {
+        "cli": "query_capture_archive_verifier.py",
+        "input": "A reviewed JSON contract, pinned SQL template, and capture manifest beside its CSV",
+        "output": "JSON verification with row and NULL counts and projection digests",
+        "exit_codes": {"0": "Verified", "2": "Verification refused"}
+      },
+      "example": {
+        "argv": ["python", "-B", "query_capture_archive_verifier.py", "--contract", "examples/contract.json", "--template", "examples/detail-template.sql", "--manifest", "examples/primary/manifest.json"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "verified", "case": "primary", "row_count": 36, "null_cell_count": 3, "historical_projection_digest_available": true}}
+      },
+      "effects": "The example checks saved archive evidence and an independent projection digest."
+    },
+    "query-capture-result-verifier": {
+      "tag": "query-capture-result-verifier-v0.1.0",
+      "workflow_guide": "integrations/saved-query-evidence/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": ["Windows x64", "Ubuntu x64"],
+      "interface": {
+        "cli": "query_capture_result_verifier.py",
+        "input": "A reviewed query comparison contract and saved JSON comparison manifest",
+        "output": "JSON summary with counts, metadata and ordering flags, and comparison status",
+        "exit_codes": {"0": "Summary produced; inspect its status", "2": "Invalid input"}
+      },
+      "example": {
+        "argv": ["python", "-B", "query_capture_result_verifier.py", "--contract", "examples/contract.json", "--manifest", "examples/manifest.json"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "matched", "columns_compared": 9, "matched_rows": 2, "parity_status": "not_established"}}
+      },
+      "effects": "The example checks a saved comparison summary. A completed summary can report a mismatch."
+    },
+    "ordered-query-result-comparator": {
+      "tag": "ordered-query-result-comparator-v0.1.0",
+      "workflow_guide": "integrations/saved-query-evidence/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": ["Windows x64", "Ubuntu x64"],
+      "interface": {
+        "cli": "ordered_query_result_comparator.py",
+        "input": "Two JSON arrays of typed eight-field rows in the saved order",
+        "output": "JSON duplicate-aware comparison and an ordered key-sequence result",
+        "exit_codes": {"0": "Nonempty match", "1": "Mismatch or two empty sets", "2": "Invalid input"}
+      },
+      "example": {
+        "argv": ["python", "-B", "ordered_query_result_comparator.py", "--expected", "examples/expected.json", "--actual", "examples/tied-match.json"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "matched", "matched_rows": 4, "all_values_match": true, "ordered_group_keys_match": true}}
+      },
+      "effects": "The example accepts reordering within a sort-key tie and checks row multiplicities."
+    },
+    "query-result-csv-comparator": {
+      "tag": "query-result-csv-comparator-v0.1.0",
+      "workflow_guide": "integrations/saved-query-evidence/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": ["Windows x64", "Ubuntu x64"],
+      "interface": {
+        "cli": "rdl_query_lab/compare_results.py",
+        "input": "Two CSV files with headers and an optional one-to-one JSON column mapping",
+        "output": "JSON exact-string comparison with duplicate counts and optional row fingerprints",
+        "exit_codes": {"0": "Match", "1": "Mismatch", "2": "Invalid input"}
+      },
+      "example": {
+        "argv": ["python", "-B", "-m", "rdl_query_lab.compare_results", "examples/left.csv", "examples/renamed.csv", "--mapping", "examples/columns.json", "--max-examples", "0"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "match", "matched_rows": 3, "column_mapping_used": true, "left_only_rows": 0, "right_only_rows": 0}}
+      },
+      "effects": "The example aligns renamed columns, counts duplicates, and omits row fingerprints."
+    },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",
       "runtime": "Python >=3.12.7,<3.16",
