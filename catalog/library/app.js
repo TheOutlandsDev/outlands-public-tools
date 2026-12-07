@@ -136,6 +136,13 @@ function appendProjectQuickstart(article, tool) {
       copy("Copy SHA-256", asset.sha256),
       element("p", `Run the example from ${setup.working_directory} inside the extracted files.`),
     );
+    if (setup.argv) {
+      details.append(
+        element("p", `Install the dependencies from the bundled ${setup.requirements_file} in your project’s virtual environment.`),
+        element("pre", commandText(setup.argv)),
+        copy("Copy install command", commandText(setup.argv)),
+      );
+    }
   }
   const command = [example.prepare_argv, example.argv].filter(Boolean).map(commandText).join("\n");
   const expected = example.expected.stdout_contains || JSON.stringify(example.expected.stdout_json);

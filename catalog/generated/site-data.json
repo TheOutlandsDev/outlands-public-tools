@@ -16161,7 +16161,76 @@
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/wip-supply-normalizer/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/wip-supply-normalizer/README.md",
+      "project_quickstart": {
+        "tag": "wip-supply-normalizer-v0.1.0",
+        "workflow_guide": "integrations/wip-planning/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15 with Pydantic 2.14.3",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "source_requirements": {
+          "filename": "requirements-runtime.txt",
+          "sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4"
+        },
+        "interface": {
+          "cli": "wip_supply.py",
+          "input": "Local JSON with yield-loss configuration and saved WIP rows",
+          "output": "JSON prepared records, quantity totals, and source digests",
+          "exit_codes": {
+            "0": "Normalized report",
+            "2": "Invalid input or configuration"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "wip_supply.py",
+            "--input",
+            "examples/normalization.json"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "normalized",
+              "input_record_count": 3,
+              "normalized_wip_total": 11,
+              "completed_total": 7
+            }
+          }
+        },
+        "effects": "Reads the bundled input and reports to stdout. The records array can be passed to the assignment checker.",
+        "asset": {
+          "tag": "wip-supply-normalizer-v0.1.0",
+          "filename": "wip-supply-normalizer-0.1.0.zip",
+          "kind": "source",
+          "sha256": "5d63c483e85dfbb8c05ef5547e103c03accd895de873c8ce57c0d150c4b6b207",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/wip-supply-normalizer-v0.1.0/wip-supply-normalizer-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/wip-supply-normalizer-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/wip-supply-normalizer-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/wip-supply-normalizer-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "wip-supply-normalizer-0.1.0",
+          "requirements_file": "requirements-runtime.txt",
+          "requirements_sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-runtime.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/wip-planning/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "wip-kanban-assignment-checker",
@@ -16196,7 +16265,78 @@
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/wip-kanban-assignment-checker/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/wip-kanban-assignment-checker/README.md",
+      "project_quickstart": {
+        "tag": "wip-kanban-assignment-checker-v0.1.0",
+        "workflow_guide": "integrations/wip-planning/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15 with Pydantic 2.14.3",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "source_requirements": {
+          "filename": "requirements-runtime.txt",
+          "sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4"
+        },
+        "interface": {
+          "cli": "kanban_assignment.py",
+          "input": "Local JSON with routing configuration and normalized WIP records",
+          "output": "JSON Kanban assignments, totals, and a result digest",
+          "exit_codes": {
+            "0": "Assignment or preflight passed",
+            "1": "Routing rejected or preflight found issues",
+            "2": "Invalid input or configuration"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "kanban_assignment.py",
+            "examples/assignment.json"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "input_record_count": 2,
+              "kanban_counts": {
+                "1": 1,
+                "5": 1
+              },
+              "total_parts": 180
+            }
+          }
+        },
+        "effects": "Reads a local input and reports assignments without updating inventory.",
+        "asset": {
+          "tag": "wip-kanban-assignment-checker-v0.1.0",
+          "filename": "wip-kanban-assignment-checker-0.1.0.zip",
+          "kind": "source",
+          "sha256": "2d7502b7eadcc663bba806929437554c16585ae9ceac50532e62e671708a1af6",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/wip-kanban-assignment-checker-v0.1.0/wip-kanban-assignment-checker-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/wip-kanban-assignment-checker-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/wip-kanban-assignment-checker-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/wip-kanban-assignment-checker-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "wip-kanban-assignment-checker-0.1.0",
+          "requirements_file": "requirements-runtime.txt",
+          "requirements_sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-runtime.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/wip-planning/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "multi-product-planning-coverage-checker",
@@ -16231,7 +16371,81 @@
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/multi-product-planning-coverage-checker/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/multi-product-planning-coverage-checker/README.md",
+      "project_quickstart": {
+        "tag": "multi-product-planning-coverage-checker-v0.1.0",
+        "workflow_guide": "integrations/wip-planning/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15 with Pydantic 2.14.3",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "source_requirements": {
+          "filename": "requirements-runtime.txt",
+          "sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4"
+        },
+        "interface": {
+          "cli": "multi_product_preflight.py",
+          "input": "Local JSON with open orders, mapping, raw WIP, and reviewed planning and routing configuration",
+          "output": "JSON open-demand totals, missing configuration, and WIP findings",
+          "exit_codes": {
+            "0": "Coverage check passed",
+            "1": "Coverage issues reported",
+            "2": "Invalid or unreadable input"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "multi_product_preflight.py",
+            "examples/coverage.json"
+          ],
+          "expected": {
+            "exit_code": 1,
+            "stdout_json": {
+              "status": "FAIL",
+              "open_order_count": 7,
+              "open_order_quantity": 127,
+              "missing_planning_part_numbers": [
+                "DEMO-05",
+                "DEMO-06"
+              ],
+              "wip_rejected_count": 1,
+              "plans_generated": 0
+            }
+          }
+        },
+        "effects": "The bundled example reports review findings and generates zero plans.",
+        "asset": {
+          "tag": "multi-product-planning-coverage-checker-v0.1.0",
+          "filename": "multi-product-planning-coverage-checker-0.1.0.zip",
+          "kind": "source",
+          "sha256": "119847e03d3358098cce2df9b96d0cb3275bf0dc22493af79373184c7a7a9fdc",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/multi-product-planning-coverage-checker-v0.1.0/multi-product-planning-coverage-checker-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/multi-product-planning-coverage-checker-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/multi-product-planning-coverage-checker-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/multi-product-planning-coverage-checker-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "multi-product-planning-coverage-checker-0.1.0",
+          "requirements_file": "requirements-runtime.txt",
+          "requirements_sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-runtime.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/wip-planning/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "order-demand-wip-allocation-reporter",
@@ -16266,7 +16480,87 @@
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/order-demand-wip-allocation-reporter/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/order-demand-wip-allocation-reporter/README.md",
+      "project_quickstart": {
+        "tag": "order-demand-wip-allocation-reporter-v0.1.0",
+        "workflow_guide": "integrations/wip-planning/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15 with Pydantic 2.14.3",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "source_requirements": {
+          "filename": "requirements-runtime.txt",
+          "sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4"
+        },
+        "interface": {
+          "cli": "order_needs.py",
+          "input": "Local JSON with order revision metadata, saved orders, and a matching lot-start queue",
+          "output": "JSON or CSV WIP allocated by due date, with supplied hashes",
+          "exit_codes": {
+            "0": "Report written to stdout",
+            "2": "Invalid input or inconsistent order and queue demand"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "order_needs.py",
+            "examples/snapshot.json"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "totals": {
+                "open_order_lines": 3,
+                "ordered_quantity": 600,
+                "accepted_ship_quantity": 50,
+                "ready_for_logistics_quantity": 0,
+                "remaining_demand": 550,
+                "configured_demand": 500,
+                "fail_closed_demand": 50,
+                "eligible_wip": 360,
+                "covered_by_wip": 360,
+                "uncovered_after_wip": 140,
+                "wip_remaining_after_demand": 0,
+                "recommended_lot_count": 1
+              },
+              "database_writes": false
+            }
+          }
+        },
+        "effects": "Reads saved snapshots and reports allocations without writing to a database.",
+        "asset": {
+          "tag": "order-demand-wip-allocation-reporter-v0.1.0",
+          "filename": "order-demand-wip-allocation-reporter-0.1.0.zip",
+          "kind": "source",
+          "sha256": "f98f24f6c7e9cc0fa31769d0fd837ecd07684b91ff25d0cb49295a178cdc168e",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/order-demand-wip-allocation-reporter-v0.1.0/order-demand-wip-allocation-reporter-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/order-demand-wip-allocation-reporter-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/order-demand-wip-allocation-reporter-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/order-demand-wip-allocation-reporter-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "order-demand-wip-allocation-reporter-0.1.0",
+          "requirements_file": "requirements-runtime.txt",
+          "requirements_sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-runtime.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/wip-planning/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "shipment-readiness-reporter",

@@ -384,6 +384,15 @@ def project_quickstart(record, recipe):
         }
     else:
         setup = {'archive': 'zip', 'working_directory': asset['filename'].removesuffix('.zip')}
+        if lock := recipe.get('source_requirements'):
+            filename, digest = lock['filename'], lock['sha256']
+            if filename != 'requirements-runtime.txt' or not re.fullmatch(r'[a-f0-9]{64}', digest):
+                raise ValueError(f"Invalid source runtime lock for {record['id']}")
+            setup.update(
+                requirements_file=filename,
+                requirements_sha256=digest,
+                argv=['python', '-m', 'pip', 'install', '--require-hashes', '--only-binary=:all:', '-r', filename],
+            )
     quickstart = {**recipe, 'asset': asset, 'setup': setup}
     if guide := recipe.get('workflow_guide'):
         if not re.fullmatch(r'integrations/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.md', guide) or not (ROOT / guide).is_file():

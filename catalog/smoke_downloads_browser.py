@@ -73,7 +73,9 @@ def check_paths(page, url, data):
                     'query-capture-result-verifier', 'ordered-query-result-comparator', 'query-result-csv-comparator',
                     'sqlite-integrity-backup', 'verified-transfers', 'backup-chain-checker',
                     'backup-retention-planner', 'project-workspace', 'environment-contract-checker',
-                    'configuration-contract-checker', 'workflow-plan-checker'):
+                    'configuration-contract-checker', 'workflow-plan-checker',
+                    'wip-supply-normalizer', 'wip-kanban-assignment-checker',
+                    'multi-product-planning-coverage-checker', 'order-demand-wip-allocation-reporter'):
         quickstart = tools[tool_id]
         page.locator('#project-quickstart-list').get_by_role('link', name=quickstart['title'], exact=True).click()
         card = page.locator(f'#tool-{tool_id} .project-quickstart')
@@ -84,6 +86,9 @@ def check_paths(page, url, data):
             expect(card.get_by_role('link', name='Download source ZIP')).to_have_attribute(
                 'href', recipe['asset']['url'])
             expect(card.get_by_text(recipe['asset']['sha256'], exact=True)).to_be_visible()
+            if recipe['setup'].get('argv'):
+                expect(card.get_by_role('button', name='Copy install command')).to_be_visible()
+                expect(card.get_by_text(' '.join(recipe['setup']['argv']), exact=True)).to_be_visible()
 
     navigation.get_by_role('link', name=re.compile('^Build a bundle')).click()
     expect(page.get_by_role('heading', name='Build a bundle')).to_be_in_viewport()
