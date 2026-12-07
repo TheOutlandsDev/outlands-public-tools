@@ -1721,6 +1721,76 @@
       },
       "effects": "The example aligns renamed columns, counts duplicates, and omits row fingerprints."
     },
+    "sqlite-integrity-backup": {
+      "tag": "sqlite-integrity-backup-v0.1.0",
+      "workflow_guide": "integrations/backup-restore-review/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": ["Windows x64", "Ubuntu x64"],
+      "interface": {
+        "cli": "opskit/__main__.py",
+        "input": "A saved SQLite database and, for backup, a fresh local destination",
+        "output": "JSON integrity or backup report with the backup SHA-256",
+        "exit_codes": {"0": "Check passed or backup published", "1": "Check findings", "2": "Operation incomplete"}
+      },
+      "example": {
+        "prepare_argv": ["python", "-B", "examples/create_sample.py", "../fictional-source.sqlite"],
+        "argv": ["python", "-B", "-m", "opskit", "sqlite", "check", "../fictional-source.sqlite", "--full"],
+        "expected": {"exit_code": 0, "stdout_json": {"ok": true, "check": "integrity_check", "foreign_key_violations": [], "read_only": true}}
+      },
+      "effects": "Setup creates a fictional sibling database. The command checks it with a read-only SQLite connection."
+    },
+    "verified-transfers": {
+      "tag": "verified-transfers-v0.1.0",
+      "workflow_guide": "integrations/backup-restore-review/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": ["Windows x64", "Ubuntu x64"],
+      "interface": {
+        "cli": "transfer.py",
+        "input": "An explicitly selected closed-state directory and a fresh bundle destination",
+        "output": "JSON verification summary and a new bundle with a pinned manifest",
+        "exit_codes": {"0": "Verified", "2": "Refused or incomplete"}
+      },
+      "example": {
+        "prepare_argv": ["python", "-B", "-c", "from pathlib import Path; root = Path.cwd().parent / 'quickstart-closed'; root.mkdir(); (root / 'sample.txt').write_bytes(b'Fictional closed state')"],
+        "argv": ["python", "-B", "-c", "from pathlib import Path; import subprocess, sys; parent = Path.cwd().parent; raise SystemExit(subprocess.call([sys.executable, '-I', '-B', 'transfer.py', 'backup', '--source', str(parent / 'quickstart-closed'), '--destination', str(parent / 'quickstart-bundle'), '--confirm-stopped']))"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "VERIFIED", "operation": "backup", "format": "opaque-data-handoff-v1", "files": 1}}
+      },
+      "effects": "The example bundles one fictional closed-state file and reports the manifest hash."
+    },
+    "backup-chain-checker": {
+      "tag": "backup-chain-checker-v0.1.0",
+      "workflow_guide": "integrations/backup-restore-review/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": ["Windows x64", "Ubuntu x64"],
+      "interface": {
+        "cli": "chain_check.py",
+        "input": "JSON plan declaring full and incremental snapshots and a selected restore point",
+        "output": "JSON relationship findings and the selected declared order",
+        "exit_codes": {"0": "Successful review", "1": "Review required", "2": "Invalid input", "130": "Interrupted"}
+      },
+      "example": {
+        "argv": ["python", "-B", "chain_check.py", "--plan", "examples/valid-chain.json"],
+        "expected": {"exit_code": 0, "stdout_json": {"status": "DECLARED_CHAIN_CONSISTENT", "target": {"id": "sample_second", "status": "DECLARED_CHAIN_CONSISTENT", "declared_order": ["sample_full", "sample_first", "sample_second"], "issues": []}}}
+      },
+      "effects": "The example reviews bundled chain metadata and performs no restore."
+    },
+    "backup-retention-planner": {
+      "tag": "backup-retention-planner-v0.1.0",
+      "workflow_guide": "integrations/backup-restore-review/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": ["Windows x64", "Ubuntu x64"],
+      "interface": {
+        "cli": "retention_plan.py",
+        "input": "JSON plan declaring independent full snapshots and a retention policy",
+        "output": "JSON protection and review decisions for the supplied declarations",
+        "exit_codes": {"0": "Successful review", "1": "Review required", "2": "Invalid input", "130": "Interrupted"}
+      },
+      "example": {
+        "argv": ["python", "-B", "retention_plan.py", "--plan", "examples/plan.json"],
+        "expected": {"exit_code": 1, "stdout_json": {"status": "REVIEW_REQUIRED", "counts": {"future": 0, "keep": 5, "latest_protected": 3, "nonfuture": 6, "review": 1}, "deletion_authorized": false, "deletion_performed": false}}
+      },
+      "effects": "The example reports protected and review snapshots from bundled metadata."
+    },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",
       "runtime": "Python >=3.12.7,<3.16",
