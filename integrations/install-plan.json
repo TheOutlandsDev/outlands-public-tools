@@ -14945,7 +14945,76 @@
       "individual_install_status": "needs_package_review",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/workbook-snapshot-manifest-validator/README.md"
+      "source_guide": "tools/workbook-snapshot-manifest-validator/README.md",
+      "project_quickstart": {
+        "tag": "workbook-snapshot-manifest-validator-v0.1.0",
+        "workflow_guide": "integrations/planning-workbook-intake/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15 with openpyxl 3.1.5",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "source_requirements": {
+          "filename": "requirements-runtime.txt",
+          "sha256": "192d7cc0b3f6b74f480ee1c822df7e6baf27a30ffbaad96e6a0976a06cf1cae3"
+        },
+        "interface": {
+          "cli": "snapshot_manifest.py",
+          "input": "A local manifest declaring relative workbook paths, SHA-256 and expected sheet counts",
+          "output": "JSON source verification with dimensions, row counts and formula and link counts",
+          "exit_codes": {
+            "0": "JSON report written to stdout",
+            "2": "Invalid input or failed verification"
+          }
+        },
+        "example": {
+          "prepare_argv": [
+            "python",
+            "-B",
+            "examples/make_snapshots.py",
+            "demo-snapshots"
+          ],
+          "argv": [
+            "python",
+            "-B",
+            "snapshot_manifest.py",
+            "demo-snapshots/manifest.json"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_contains": "\"data_rows\": 3"
+          }
+        },
+        "effects": "The example creates inventory and scrap workbooks with three and five data rows. The validator reads and checks them.",
+        "asset": {
+          "tag": "workbook-snapshot-manifest-validator-v0.1.0",
+          "filename": "workbook-snapshot-manifest-validator-0.1.0.zip",
+          "kind": "source",
+          "sha256": "a254f9b5be4a93c83cd5a71cd1e83c519b923e89cd43c109daefe3dd32b56b0e",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/workbook-snapshot-manifest-validator-v0.1.0/workbook-snapshot-manifest-validator-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/workbook-snapshot-manifest-validator-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/workbook-snapshot-manifest-validator-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/workbook-snapshot-manifest-validator-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "workbook-snapshot-manifest-validator-0.1.0",
+          "requirements_file": "requirements-runtime.txt",
+          "requirements_sha256": "192d7cc0b3f6b74f480ee1c822df7e6baf27a30ffbaad96e6a0976a06cf1cae3",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-runtime.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/planning-workbook-intake/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "repeated-block-wip-workbook-extractor",
@@ -14977,7 +15046,78 @@
       "individual_install_status": "needs_package_review",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/repeated-block-wip-workbook-extractor/README.md"
+      "source_guide": "tools/repeated-block-wip-workbook-extractor/README.md",
+      "project_quickstart": {
+        "tag": "repeated-block-wip-workbook-extractor-v0.1.0",
+        "workflow_guide": "integrations/planning-workbook-intake/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15 with openpyxl 3.1.5 and Pydantic 2.14.3",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "source_requirements": {
+          "filename": "requirements-runtime.txt",
+          "sha256": "6de2af092e800dc39f8ed00d64eff27049a84fd8cff5c33090c6467a4c1bc08a"
+        },
+        "interface": {
+          "cli": "wip_workbook.py",
+          "input": "A saved XLSX inventory sheet with 26 repeated header blocks and a trusted SHA-256",
+          "output": "JSON typed WIP rows, source row positions and the accepted source hash",
+          "exit_codes": {
+            "0": "JSON report written to stdout",
+            "2": "Invalid input or failed verification"
+          }
+        },
+        "example": {
+          "prepare_argv": [
+            "python",
+            "-B",
+            "examples/make_inventory.py",
+            "fictional-inventory.xlsx"
+          ],
+          "argv": [
+            "python",
+            "-B",
+            "-c",
+            "from hashlib import sha256; from pathlib import Path; import subprocess, sys; path = Path('fictional-inventory.xlsx'); digest = sha256(path.read_bytes()).hexdigest(); raise SystemExit(subprocess.call([sys.executable, '-B', 'wip_workbook.py', str(path), '--sha256', digest, '--expected-count', '131']))"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "record_count": 131
+            }
+          }
+        },
+        "effects": "The sample generator creates a new workbook. The extractor reads it and reports 131 lot rows.",
+        "asset": {
+          "tag": "repeated-block-wip-workbook-extractor-v0.1.0",
+          "filename": "repeated-block-wip-workbook-extractor-0.1.0.zip",
+          "kind": "source",
+          "sha256": "0926a0dcd23453b16c20a584a6e96ab97b0fe391d386d58fa247966d9582981b",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/repeated-block-wip-workbook-extractor-v0.1.0/repeated-block-wip-workbook-extractor-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/repeated-block-wip-workbook-extractor-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/repeated-block-wip-workbook-extractor-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/repeated-block-wip-workbook-extractor-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "repeated-block-wip-workbook-extractor-0.1.0",
+          "requirements_file": "requirements-runtime.txt",
+          "requirements_sha256": "6de2af092e800dc39f8ed00d64eff27049a84fd8cff5c33090c6467a4c1bc08a",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-runtime.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/planning-workbook-intake/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "order-and-part-mapping-workbook-extractor",
@@ -15009,7 +15149,80 @@
       "individual_install_status": "needs_package_review",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/order-and-part-mapping-workbook-extractor/README.md"
+      "source_guide": "tools/order-and-part-mapping-workbook-extractor/README.md",
+      "project_quickstart": {
+        "tag": "order-and-part-mapping-workbook-extractor-v0.1.0",
+        "workflow_guide": "integrations/planning-workbook-intake/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15 with openpyxl 3.1.5 and Pydantic 2.14.3",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "source_requirements": {
+          "filename": "requirements-runtime.txt",
+          "sha256": "6de2af092e800dc39f8ed00d64eff27049a84fd8cff5c33090c6467a4c1bc08a"
+        },
+        "interface": {
+          "cli": "order_mapping_workbook.py",
+          "input": "A saved XLSX with C, P and Mapping sheets and a trusted SHA-256",
+          "output": "JSON customer orders, panel orders and part mappings with source row positions",
+          "exit_codes": {
+            "0": "JSON report written to stdout",
+            "2": "Invalid input or failed verification"
+          }
+        },
+        "example": {
+          "prepare_argv": [
+            "python",
+            "-B",
+            "examples/make_orders.py",
+            "fictional-orders.xlsx"
+          ],
+          "argv": [
+            "python",
+            "-B",
+            "-c",
+            "from hashlib import sha256; from pathlib import Path; import json, subprocess, sys; path = Path('fictional-orders.xlsx'); digest = sha256(path.read_bytes()).hexdigest(); report = json.loads(subprocess.check_output([sys.executable, '-B', 'order_mapping_workbook.py', str(path), '--sha256', digest])); print(json.dumps({key: len(report[key]) for key in ('customer_orders', 'panel_orders', 'mappings')}))"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "customer_orders": 118,
+              "panel_orders": 2,
+              "mappings": 9
+            }
+          }
+        },
+        "effects": "Generates a fictional workbook, then runs the extractor and prints the lengths of its three arrays.",
+        "asset": {
+          "tag": "order-and-part-mapping-workbook-extractor-v0.1.0",
+          "filename": "order-and-part-mapping-workbook-extractor-0.1.0.zip",
+          "kind": "source",
+          "sha256": "1b9d0378601a45b55dcce7a6d2ab823e16d4411ab737476103dc73bb7a9db6b5",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/order-and-part-mapping-workbook-extractor-v0.1.0/order-and-part-mapping-workbook-extractor-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/order-and-part-mapping-workbook-extractor-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/order-and-part-mapping-workbook-extractor-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/order-and-part-mapping-workbook-extractor-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "order-and-part-mapping-workbook-extractor-0.1.0",
+          "requirements_file": "requirements-runtime.txt",
+          "requirements_sha256": "6de2af092e800dc39f8ed00d64eff27049a84fd8cff5c33090c6467a4c1bc08a",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-runtime.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/planning-workbook-intake/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "planning-source-candidate-reviewer",
@@ -15073,7 +15286,77 @@
       "individual_install_status": "needs_package_review",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/manifest-backed-planning-snapshot-loader/README.md"
+      "source_guide": "tools/manifest-backed-planning-snapshot-loader/README.md",
+      "project_quickstart": {
+        "tag": "manifest-backed-planning-snapshot-loader-v0.1.0",
+        "workflow_guide": "integrations/planning-workbook-intake/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15 with openpyxl 3.1.5 and Pydantic 2.14.3",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "source_requirements": {
+          "filename": "requirements-runtime.txt",
+          "sha256": "6de2af092e800dc39f8ed00d64eff27049a84fd8cff5c33090c6467a4c1bc08a"
+        },
+        "interface": {
+          "cli": "planning_snapshot.py",
+          "input": "A project root and trusted development manifest for saved order and inventory workbooks",
+          "output": "JSON typed orders, mappings and WIP, plus record counts and workbook digests",
+          "exit_codes": {
+            "0": "JSON report written to stdout",
+            "2": "Invalid input or failed verification"
+          }
+        },
+        "example": {
+          "prepare_argv": [
+            "python",
+            "-B",
+            "examples/make_snapshot.py",
+            "demo"
+          ],
+          "argv": [
+            "python",
+            "-B",
+            "planning_snapshot.py",
+            "demo",
+            "demo/manifest.json"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_contains": "\"wip_record_count\":130"
+          }
+        },
+        "effects": "The sample generator creates a development snapshot. The loader verifies it without changing either workbook.",
+        "asset": {
+          "tag": "manifest-backed-planning-snapshot-loader-v0.1.0",
+          "filename": "manifest-backed-planning-snapshot-loader-0.1.0.zip",
+          "kind": "source",
+          "sha256": "2083fb92f74feffd2fb5221e895b5678ba4078b8f6c42c6ec98153b8ab0dbfe6",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/manifest-backed-planning-snapshot-loader-v0.1.0/manifest-backed-planning-snapshot-loader-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/manifest-backed-planning-snapshot-loader-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/manifest-backed-planning-snapshot-loader-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/manifest-backed-planning-snapshot-loader-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "manifest-backed-planning-snapshot-loader-0.1.0",
+          "requirements_file": "requirements-runtime.txt",
+          "requirements_sha256": "6de2af092e800dc39f8ed00d64eff27049a84fd8cff5c33090c6467a4c1bc08a",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-runtime.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/planning-workbook-intake/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "planning-program-authority-verifier",

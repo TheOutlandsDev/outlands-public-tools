@@ -36,23 +36,25 @@ def fetch_archives(cards, tools, work):
     return archives, pins
 
 
-def install_runtime(cards, work):
-    pinned = [recipe['setup'] for recipe in cards.values() if recipe['setup'].get('requirements_file')]
-    first = pinned[0]
-    if any(setup['requirements_sha256'] != first['requirements_sha256']
-           or setup['argv'] != first['argv'] for setup in pinned):
-        raise ValueError('The source cards must share the same runtime lock and install command')
-    source = work / first['working_directory']
-    wheelhouse = work / 'wheelhouse'
-    run(['python', '-B', 'packaging/prepare_wheels.py', '--out', str(wheelhouse)], source)
-    env = work / 'env'
-    run(['python', '-m', 'venv', str(env)], work)
-    scripts = env / ('Scripts' if os.name == 'nt' else 'bin')
-    run([*first['argv'], '--no-index', '--find-links', str(wheelhouse)], source, scripts)
-    return scripts
+def install_runtimes(cards, work):
+    runtimes = {}
+    for recipe in cards.values():
+        setup = recipe['setup']
+        digest = setup.get('requirements_sha256')
+        if digest is None or digest in runtimes:
+            continue
+        source = work / setup['working_directory']
+        wheelhouse = work / f'wheels-{len(runtimes)}'
+        run(['python', '-B', 'packaging/prepare_wheels.py', '--out', str(wheelhouse)], source)
+        env = work / f'env-{len(runtimes)}'
+        run(['python', '-m', 'venv', str(env)], work)
+        scripts = env / ('Scripts' if os.name == 'nt' else 'bin')
+        run([*setup['argv'], '--no-index', '--find-links', str(wheelhouse)], source, scripts)
+        runtimes[digest] = scripts
+    return runtimes
 
 
-def verify_source_zip_workflow(name, guide, tools, expected_report):
+def verify_source_zip_workflow(name, guide, tools, expected_report, *, exercise_tool=None):
     catalog = json.loads((GENERATED / 'site-data.json').read_bytes())
     plan = json.loads((ROOT / 'integrations/install-plan.json').read_bytes())
     cards = {tool['id']: recipe for tool in catalog['tools']
@@ -64,18 +66,29 @@ def verify_source_zip_workflow(name, guide, tools, expected_report):
     with TemporaryDirectory(prefix='outlands-source-check-', dir=Path(gettempdir()).resolve(strict=True)) as temp:
         work = Path(temp)
         archives, pins = fetch_archives(cards, tools, work)
-        scripts = install_runtime(cards, work)
+        runtimes = install_runtimes(cards, work)
         for tool in tools:
-            example = cards[tool]['example']
+            recipe = cards[tool]
+            example = recipe['example']
             expected = example['expected']
-            cwd = work / cards[tool]['setup']['working_directory']
+            setup = recipe['setup']
+            scripts = runtimes.get(setup.get('requirements_sha256'))
+            cwd = work / setup['working_directory']
             if prepare := example.get('prepare_argv'):
                 run(prepare, cwd, scripts)
-            result = json.loads(run(example['argv'], cwd, scripts, expected['exit_code']))
-            if any(result.get(key) != value for key, value in expected['stdout_json'].items()):
-                raise ValueError(f'Unexpected example result for {tool}: {result}')
+            stdout = run(example['argv'], cwd, scripts, expected['exit_code'])
+            if 'stdout_json' in expected:
+                result = json.loads(stdout)
+                if any(result.get(key) != value for key, value in expected['stdout_json'].items()):
+                    raise ValueError(f'Unexpected JSON from {tool}: {stdout}')
+            elif expected['stdout_contains'] not in stdout:
+                raise ValueError(f'Expected output missing from {tool}')
             print(f'PASS {tool} source ZIP card', flush=True)
 
+        if exercise_tool is None:
+            scripts = next(iter(runtimes.values()), None)
+        else:
+            scripts = runtimes[cards[exercise_tool]['setup']['requirements_sha256']]
         script = (ROOT / guide).with_name('exercise.py')
         command = ['python', '-B', str(script), '--archives', str(archives)]
         result = json.loads(run(command, work, scripts))
