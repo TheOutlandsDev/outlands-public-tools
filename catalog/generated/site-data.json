@@ -15443,7 +15443,66 @@
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/availability-evidence-exporter/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/availability-evidence-exporter/README.md",
+      "project_quickstart": {
+        "tag": "availability-evidence-exporter-v0.1.0",
+        "workflow_guide": "integrations/telemetry-degradation-recovery/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "cli": "availability_evidence",
+          "input": "A saved safety snapshot and caller-supplied check results",
+          "output": "JSON safety fields and SHA-256 digests of check results",
+          "exit_codes": {
+            "0": "JSON report written to stdout",
+            "2": "Invalid or unreadable saved input"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "-m",
+            "availability_evidence",
+            "--input",
+            "examples/availability.json"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "safety": {
+                "diskFreePercent": 23.25,
+                "hardwareQuarantine": "clear",
+                "maximumGpuTemperatureC": 57.5,
+                "maximumCpuTemperatureC": 61,
+                "criticalHardwareEvents": [
+                  "storage"
+                ]
+              }
+            }
+          }
+        },
+        "effects": "Reads the supplied snapshot and emits its allowed safety fields without updating inputs.",
+        "asset": {
+          "tag": "availability-evidence-exporter-v0.1.0",
+          "filename": "availability-evidence-exporter-0.1.0.zip",
+          "kind": "source",
+          "sha256": "8e395a6bdeb9ed18d32ae2fd15fbfc6944854b2de05684c2d587f58eb6a3491e",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/availability-evidence-exporter-v0.1.0/availability-evidence-exporter-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/availability-evidence-exporter-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/availability-evidence-exporter-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/availability-evidence-exporter-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "availability-evidence-exporter-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/telemetry-degradation-recovery/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "server-runtime-incident-classifier",
@@ -20594,7 +20653,59 @@
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/telemetry-refresh-recovery-preview/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/telemetry-refresh-recovery-preview/README.md",
+      "project_quickstart": {
+        "tag": "telemetry-refresh-recovery-preview-v0.1.0",
+        "workflow_guide": "integrations/telemetry-degradation-recovery/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "cli": "telemetry_refresh_recovery.py",
+          "input": "A local JSON collection failure and optional saved sample",
+          "output": "JSON warning severity, retained sample label and retry delay",
+          "exit_codes": {
+            "0": "JSON report written to stdout",
+            "2": "Invalid or unreadable saved input"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "telemetry_refresh_recovery.py",
+            "examples/refresh-timeout.json"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "last_sample": "fictional-last-good-sample",
+              "last_sample_available": true,
+              "retry_delay_ms": 10000,
+              "severity": "warning"
+            }
+          }
+        },
+        "effects": "Previews a dashboard response without running a collector or starting a timer.",
+        "asset": {
+          "tag": "telemetry-refresh-recovery-preview-v0.1.0",
+          "filename": "telemetry-refresh-recovery-preview-0.1.0.zip",
+          "kind": "source",
+          "sha256": "db3b9631ffeab7cee97ccb8a95ca51a7bb5870366f14f7e34b0cc0509db50a07",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/telemetry-refresh-recovery-preview-v0.1.0/telemetry-refresh-recovery-preview-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/telemetry-refresh-recovery-preview-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/telemetry-refresh-recovery-preview-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/telemetry-refresh-recovery-preview-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "telemetry-refresh-recovery-preview-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/telemetry-degradation-recovery/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "telemetry-incident-lifecycle-replay",
@@ -20629,7 +20740,57 @@
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/telemetry-incident-lifecycle-replay/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/telemetry-incident-lifecycle-replay/README.md",
+      "project_quickstart": {
+        "tag": "telemetry-incident-lifecycle-replay-v0.1.0",
+        "workflow_guide": "integrations/telemetry-degradation-recovery/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "cli": "telemetry_incident_replay.py",
+          "input": "Saved incident observations, a clean-sample threshold, and optional operator actions",
+          "output": "JSON replay timeline, final incidents and SQLite integrity result",
+          "exit_codes": {
+            "0": "JSON report written to stdout",
+            "2": "Invalid or unreadable saved input"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "telemetry_incident_replay.py",
+            "examples/incident-lifecycle.json"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "integrity_check": "ok",
+              "latest_generated": "2030-01-01T12:02:00+00:00"
+            }
+          }
+        },
+        "effects": "Creates a temporary SQLite replay store and removes it after the run.",
+        "asset": {
+          "tag": "telemetry-incident-lifecycle-replay-v0.1.0",
+          "filename": "telemetry-incident-lifecycle-replay-0.1.0.zip",
+          "kind": "source",
+          "sha256": "55bed3bc9fd02e708e5dc91225fc6ec075239dbb539dc128f68e377b8153c943",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/telemetry-incident-lifecycle-replay-v0.1.0/telemetry-incident-lifecycle-replay-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/telemetry-incident-lifecycle-replay-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/telemetry-incident-lifecycle-replay-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/telemetry-incident-lifecycle-replay-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "telemetry-incident-lifecycle-replay-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/telemetry-degradation-recovery/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "telemetry-source-freshness-classifier",
@@ -20664,7 +20825,54 @@
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/telemetry-source-freshness-classifier/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/telemetry-source-freshness-classifier/README.md",
+      "project_quickstart": {
+        "tag": "telemetry-source-freshness-classifier-v0.1.0",
+        "workflow_guide": "integrations/telemetry-degradation-recovery/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "cli": "telemetry_source_freshness.py",
+          "input": "A saved telemetry snapshot with per-collector source_health entries",
+          "output": "JSON freshness candidates with stable fingerprints",
+          "exit_codes": {
+            "0": "JSON report written to stdout",
+            "2": "Invalid or unreadable saved input"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "telemetry_source_freshness.py",
+            "examples/source-health.json"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_contains": "collector:demo_storage"
+          }
+        },
+        "effects": "Classifies the supplied stale and unavailable states without making live checks.",
+        "asset": {
+          "tag": "telemetry-source-freshness-classifier-v0.1.0",
+          "filename": "telemetry-source-freshness-classifier-0.1.0.zip",
+          "kind": "source",
+          "sha256": "f401b97a8281fcf62bcd542c44271f24df479bc75f87a48d82cd445707204357",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/telemetry-source-freshness-classifier-v0.1.0/telemetry-source-freshness-classifier-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/telemetry-source-freshness-classifier-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/telemetry-source-freshness-classifier-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/telemetry-source-freshness-classifier-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "telemetry-source-freshness-classifier-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/telemetry-degradation-recovery/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "thermal-incident-classifier",

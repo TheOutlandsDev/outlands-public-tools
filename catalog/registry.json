@@ -2858,6 +2858,150 @@
       },
       "effects": "Checks the pinned XML and reports Kanban coverage without changing inputs."
     },
+    "telemetry-refresh-recovery-preview": {
+      "tag": "telemetry-refresh-recovery-preview-v0.1.0",
+      "workflow_guide": "integrations/telemetry-degradation-recovery/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": [
+        "Windows x64",
+        "Ubuntu x64"
+      ],
+      "interface": {
+        "cli": "telemetry_refresh_recovery.py",
+        "input": "A local JSON collection failure and optional saved sample",
+        "output": "JSON warning severity, retained sample label and retry delay",
+        "exit_codes": {
+          "0": "JSON report written to stdout",
+          "2": "Invalid or unreadable saved input"
+        }
+      },
+      "example": {
+        "argv": [
+          "python",
+          "-B",
+          "telemetry_refresh_recovery.py",
+          "examples/refresh-timeout.json"
+        ],
+        "expected": {
+          "exit_code": 0,
+          "stdout_json": {
+            "last_sample": "fictional-last-good-sample",
+            "last_sample_available": true,
+            "retry_delay_ms": 10000,
+            "severity": "warning"
+          }
+        }
+      },
+      "effects": "Previews a dashboard response without running a collector or starting a timer."
+    },
+    "telemetry-source-freshness-classifier": {
+      "tag": "telemetry-source-freshness-classifier-v0.1.0",
+      "workflow_guide": "integrations/telemetry-degradation-recovery/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": [
+        "Windows x64",
+        "Ubuntu x64"
+      ],
+      "interface": {
+        "cli": "telemetry_source_freshness.py",
+        "input": "A saved telemetry snapshot with per-collector source_health entries",
+        "output": "JSON freshness candidates with stable fingerprints",
+        "exit_codes": {
+          "0": "JSON report written to stdout",
+          "2": "Invalid or unreadable saved input"
+        }
+      },
+      "example": {
+        "argv": [
+          "python",
+          "-B",
+          "telemetry_source_freshness.py",
+          "examples/source-health.json"
+        ],
+        "expected": {
+          "exit_code": 0,
+          "stdout_contains": "collector:demo_storage"
+        }
+      },
+      "effects": "Classifies the supplied stale and unavailable states without making live checks."
+    },
+    "telemetry-incident-lifecycle-replay": {
+      "tag": "telemetry-incident-lifecycle-replay-v0.1.0",
+      "workflow_guide": "integrations/telemetry-degradation-recovery/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": [
+        "Windows x64",
+        "Ubuntu x64"
+      ],
+      "interface": {
+        "cli": "telemetry_incident_replay.py",
+        "input": "Saved incident observations, a clean-sample threshold, and optional operator actions",
+        "output": "JSON replay timeline, final incidents and SQLite integrity result",
+        "exit_codes": {
+          "0": "JSON report written to stdout",
+          "2": "Invalid or unreadable saved input"
+        }
+      },
+      "example": {
+        "argv": [
+          "python",
+          "-B",
+          "telemetry_incident_replay.py",
+          "examples/incident-lifecycle.json"
+        ],
+        "expected": {
+          "exit_code": 0,
+          "stdout_json": {
+            "integrity_check": "ok",
+            "latest_generated": "2030-01-01T12:02:00+00:00"
+          }
+        }
+      },
+      "effects": "Creates a temporary SQLite replay store and removes it after the run."
+    },
+    "availability-evidence-exporter": {
+      "tag": "availability-evidence-exporter-v0.1.0",
+      "workflow_guide": "integrations/telemetry-degradation-recovery/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": [
+        "Windows x64",
+        "Ubuntu x64"
+      ],
+      "interface": {
+        "cli": "availability_evidence",
+        "input": "A saved safety snapshot and caller-supplied check results",
+        "output": "JSON safety fields and SHA-256 digests of check results",
+        "exit_codes": {
+          "0": "JSON report written to stdout",
+          "2": "Invalid or unreadable saved input"
+        }
+      },
+      "example": {
+        "argv": [
+          "python",
+          "-B",
+          "-m",
+          "availability_evidence",
+          "--input",
+          "examples/availability.json"
+        ],
+        "expected": {
+          "exit_code": 0,
+          "stdout_json": {
+            "safety": {
+              "diskFreePercent": 23.25,
+              "hardwareQuarantine": "clear",
+              "maximumGpuTemperatureC": 57.5,
+              "maximumCpuTemperatureC": 61,
+              "criticalHardwareEvents": [
+                "storage"
+              ]
+            }
+          }
+        }
+      },
+      "effects": "Reads the supplied snapshot and emits its allowed safety fields without updating inputs."
+    },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",
       "runtime": "Python >=3.12.7,<3.16",
