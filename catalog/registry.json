@@ -2210,6 +2210,177 @@
       },
       "effects": "The sample generator creates a fresh archive. The verifier reads and checks it without updating files."
     },
+    "workbook-snapshot-manifest-validator": {
+      "tag": "workbook-snapshot-manifest-validator-v0.1.0",
+      "workflow_guide": "integrations/planning-workbook-intake/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15 with openpyxl 3.1.5",
+      "platforms": [
+        "Windows x64",
+        "Ubuntu x64"
+      ],
+      "source_requirements": {
+        "filename": "requirements-runtime.txt",
+        "sha256": "192d7cc0b3f6b74f480ee1c822df7e6baf27a30ffbaad96e6a0976a06cf1cae3"
+      },
+      "interface": {
+        "cli": "snapshot_manifest.py",
+        "input": "A local manifest declaring relative workbook paths, SHA-256 and expected sheet counts",
+        "output": "JSON source verification with dimensions, row counts and formula and link counts",
+        "exit_codes": {
+          "0": "JSON report written to stdout",
+          "2": "Invalid input or failed verification"
+        }
+      },
+      "example": {
+        "prepare_argv": [
+          "python",
+          "-B",
+          "examples/make_snapshots.py",
+          "demo-snapshots"
+        ],
+        "argv": [
+          "python",
+          "-B",
+          "snapshot_manifest.py",
+          "demo-snapshots/manifest.json"
+        ],
+        "expected": {
+          "exit_code": 0,
+          "stdout_contains": "\"data_rows\": 3"
+        }
+      },
+      "effects": "The example creates inventory and scrap workbooks with three and five data rows. The validator reads and checks them."
+    },
+    "order-and-part-mapping-workbook-extractor": {
+      "tag": "order-and-part-mapping-workbook-extractor-v0.1.0",
+      "workflow_guide": "integrations/planning-workbook-intake/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15 with openpyxl 3.1.5 and Pydantic 2.14.3",
+      "platforms": [
+        "Windows x64",
+        "Ubuntu x64"
+      ],
+      "source_requirements": {
+        "filename": "requirements-runtime.txt",
+        "sha256": "6de2af092e800dc39f8ed00d64eff27049a84fd8cff5c33090c6467a4c1bc08a"
+      },
+      "interface": {
+        "cli": "order_mapping_workbook.py",
+        "input": "A saved XLSX with C, P and Mapping sheets and a trusted SHA-256",
+        "output": "JSON customer orders, panel orders and part mappings with source row positions",
+        "exit_codes": {
+          "0": "JSON report written to stdout",
+          "2": "Invalid input or failed verification"
+        }
+      },
+      "example": {
+        "prepare_argv": [
+          "python",
+          "-B",
+          "examples/make_orders.py",
+          "fictional-orders.xlsx"
+        ],
+        "argv": [
+          "python",
+          "-B",
+          "-c",
+          "from hashlib import sha256; from pathlib import Path; import json, subprocess, sys; path = Path('fictional-orders.xlsx'); digest = sha256(path.read_bytes()).hexdigest(); report = json.loads(subprocess.check_output([sys.executable, '-B', 'order_mapping_workbook.py', str(path), '--sha256', digest])); print(json.dumps({key: len(report[key]) for key in ('customer_orders', 'panel_orders', 'mappings')}))"
+        ],
+        "expected": {
+          "exit_code": 0,
+          "stdout_json": {
+            "customer_orders": 118,
+            "panel_orders": 2,
+            "mappings": 9
+          }
+        }
+      },
+      "effects": "Generates a fictional workbook, then runs the extractor and prints the lengths of its three arrays."
+    },
+    "repeated-block-wip-workbook-extractor": {
+      "tag": "repeated-block-wip-workbook-extractor-v0.1.0",
+      "workflow_guide": "integrations/planning-workbook-intake/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15 with openpyxl 3.1.5 and Pydantic 2.14.3",
+      "platforms": [
+        "Windows x64",
+        "Ubuntu x64"
+      ],
+      "source_requirements": {
+        "filename": "requirements-runtime.txt",
+        "sha256": "6de2af092e800dc39f8ed00d64eff27049a84fd8cff5c33090c6467a4c1bc08a"
+      },
+      "interface": {
+        "cli": "wip_workbook.py",
+        "input": "A saved XLSX inventory sheet with 26 repeated header blocks and a trusted SHA-256",
+        "output": "JSON typed WIP rows, source row positions and the accepted source hash",
+        "exit_codes": {
+          "0": "JSON report written to stdout",
+          "2": "Invalid input or failed verification"
+        }
+      },
+      "example": {
+        "prepare_argv": [
+          "python",
+          "-B",
+          "examples/make_inventory.py",
+          "fictional-inventory.xlsx"
+        ],
+        "argv": [
+          "python",
+          "-B",
+          "-c",
+          "from hashlib import sha256; from pathlib import Path; import subprocess, sys; path = Path('fictional-inventory.xlsx'); digest = sha256(path.read_bytes()).hexdigest(); raise SystemExit(subprocess.call([sys.executable, '-B', 'wip_workbook.py', str(path), '--sha256', digest, '--expected-count', '131']))"
+        ],
+        "expected": {
+          "exit_code": 0,
+          "stdout_json": {
+            "record_count": 131
+          }
+        }
+      },
+      "effects": "The sample generator creates a new workbook. The extractor reads it and reports 131 lot rows."
+    },
+    "manifest-backed-planning-snapshot-loader": {
+      "tag": "manifest-backed-planning-snapshot-loader-v0.1.0",
+      "workflow_guide": "integrations/planning-workbook-intake/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15 with openpyxl 3.1.5 and Pydantic 2.14.3",
+      "platforms": [
+        "Windows x64",
+        "Ubuntu x64"
+      ],
+      "source_requirements": {
+        "filename": "requirements-runtime.txt",
+        "sha256": "6de2af092e800dc39f8ed00d64eff27049a84fd8cff5c33090c6467a4c1bc08a"
+      },
+      "interface": {
+        "cli": "planning_snapshot.py",
+        "input": "A project root and trusted development manifest for saved order and inventory workbooks",
+        "output": "JSON typed orders, mappings and WIP, plus record counts and workbook digests",
+        "exit_codes": {
+          "0": "JSON report written to stdout",
+          "2": "Invalid input or failed verification"
+        }
+      },
+      "example": {
+        "prepare_argv": [
+          "python",
+          "-B",
+          "examples/make_snapshot.py",
+          "demo"
+        ],
+        "argv": [
+          "python",
+          "-B",
+          "planning_snapshot.py",
+          "demo",
+          "demo/manifest.json"
+        ],
+        "expected": {
+          "exit_code": 0,
+          "stdout_contains": "\"wip_record_count\":130"
+        }
+      },
+      "effects": "The sample generator creates a development snapshot. The loader verifies it without changing either workbook."
+    },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",
       "runtime": "Python >=3.12.7,<3.16",
