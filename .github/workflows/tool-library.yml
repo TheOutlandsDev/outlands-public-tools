@@ -39,6 +39,7 @@ on:
       - 'integrations/planning-workbook-intake/**'
       - 'integrations/lot-start-candidate-review/**'
       - 'integrations/shipment-handoff-replay/**'
+      - 'integrations/route-coverage-reconciliation/**'
       - 'tools/zip-package-policy/docs/RUNTIMES.json'
       - 'tools/zip-package-policy/packaging/runtime.py'
       - 'systems/import-migration-workbench/requirements-browser.txt'
@@ -83,6 +84,7 @@ on:
       - 'integrations/planning-workbook-intake/**'
       - 'integrations/lot-start-candidate-review/**'
       - 'integrations/shipment-handoff-replay/**'
+      - 'integrations/route-coverage-reconciliation/**'
       - 'tools/zip-package-policy/docs/RUNTIMES.json'
       - 'tools/zip-package-policy/packaging/runtime.py'
       - 'systems/import-migration-workbench/requirements-browser.txt'
@@ -217,6 +219,7 @@ jobs:
           subprocess.run([python, '-B', '-W', 'error', 'catalog/smoke_planning_workbook_intake.py'], check=True)
           subprocess.run([python, '-B', '-W', 'error', 'catalog/smoke_lot_start_candidate_review.py'], check=True)
           subprocess.run([python, '-B', '-W', 'error', 'catalog/smoke_shipment_handoff_replay.py'], check=True)
+          subprocess.run([python, '-B', '-W', 'error', 'catalog/smoke_route_coverage_reconciliation.py'], check=True)
 
   project-release-change-review:
     strategy:

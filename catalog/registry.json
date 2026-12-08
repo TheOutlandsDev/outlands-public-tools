@@ -2712,6 +2712,152 @@
       },
       "effects": "Projects only unseen events from saved input and does not update a seen list or database."
     },
+    "route-reference-validator": {
+      "tag": "route-reference-validator-v0.1.0",
+      "workflow_guide": "integrations/route-coverage-reconciliation/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": [
+        "Windows x64",
+        "Ubuntu x64"
+      ],
+      "interface": {
+        "python_api": "production_planning.route_reference.validate_route_dataset(csv_path, metadata_path)",
+        "input": "A saved route CSV and its trusted metadata JSON",
+        "output": "Validated dataset with ordered reference rows"
+      },
+      "example": {
+        "argv": [
+          "python",
+          "-B",
+          "-c",
+          "from pathlib import Path; import json; from production_planning.route_reference import validate_route_dataset; root = Path('data/route_reference'); dataset = validate_route_dataset(root / 'demo_routes.csv', root / 'metadata.json'); print(json.dumps({'row_count': len(dataset.rows)}))"
+        ],
+        "expected": {
+          "exit_code": 0,
+          "stdout_json": {
+            "row_count": 239
+          }
+        }
+      },
+      "effects": "The Python example verifies the bundled CSV and prints its count."
+    },
+    "route-occurrence-reconciler": {
+      "tag": "route-occurrence-reconciler-v0.1.0",
+      "workflow_guide": "integrations/route-coverage-reconciliation/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": [
+        "Windows x64",
+        "Ubuntu x64"
+      ],
+      "interface": {
+        "cli": "route_occurrence.py",
+        "input": "Route CSV, metadata, and a saved inventory of occurrence keys and row hashes",
+        "output": "JSON matched and missing occurrence counts with source details",
+        "exit_codes": {
+          "0": "All occurrences matched",
+          "1": "Missing occurrences reported",
+          "2": "Invalid input or verification failed"
+        }
+      },
+      "example": {
+        "argv": [
+          "python",
+          "-B",
+          "route_occurrence.py",
+          "examples/demo_routes.csv",
+          "examples/metadata.json",
+          "examples/empty-inventory.json"
+        ],
+        "expected": {
+          "exit_code": 1,
+          "stdout_json": {
+            "expected_count": 239,
+            "matched_count": 0,
+            "missing_count": 239
+          }
+        }
+      },
+      "effects": "The bundled inventory is empty, so the report lists all 239 occurrences as missing."
+    },
+    "route-selection-detail-reporter": {
+      "tag": "route-selection-detail-reporter-v0.1.0",
+      "workflow_guide": "integrations/route-coverage-reconciliation/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": [
+        "Windows x64",
+        "Ubuntu x64"
+      ],
+      "interface": {
+        "cli": "route_detail.py",
+        "input": "JSON route-count contract and saved summaries and detail rows",
+        "output": "JSON ordered detail for a selected flow and version",
+        "exit_codes": {
+          "0": "JSON report written to stdout",
+          "2": "Invalid input or verification failed"
+        }
+      },
+      "example": {
+        "argv": [
+          "python",
+          "-B",
+          "route_detail.py",
+          "examples/contract.json",
+          "examples/snapshot.json"
+        ],
+        "expected": {
+          "exit_code": 0,
+          "stdout_json": {
+            "total_occurrences": 4,
+            "selected_route": {
+              "requested_flow_name": "Assembly Lab",
+              "requested_version": "2",
+              "occurrence_count": 3
+            }
+          }
+        }
+      },
+      "effects": "The default selection shows three Assembly Lab occurrences, including two Inspect steps."
+    },
+    "route-kanban-coverage-validator": {
+      "tag": "route-kanban-coverage-validator-v0.1.0",
+      "workflow_guide": "integrations/route-coverage-reconciliation/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15 with Pydantic 2.14.3",
+      "platforms": [
+        "Windows x64",
+        "Ubuntu x64"
+      ],
+      "source_requirements": {
+        "filename": "requirements-runtime.txt",
+        "sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4"
+      },
+      "interface": {
+        "cli": "route_kanban_coverage.py",
+        "input": "A saved flow XML, product mapping and assignment rules",
+        "output": "JSON per-operation Kanban assignments in route order",
+        "exit_codes": {
+          "0": "JSON report written to stdout",
+          "2": "Invalid input or verification failed"
+        }
+      },
+      "example": {
+        "argv": [
+          "python",
+          "-B",
+          "route_kanban_coverage.py",
+          "examples/flow-38.xml",
+          "examples/product-38.json",
+          "examples/assignment-rules.json"
+        ],
+        "expected": {
+          "exit_code": 0,
+          "stdout_json": {
+            "status": "PASS",
+            "step_count": 38
+          }
+        }
+      },
+      "effects": "Checks the pinned XML and reports Kanban coverage without changing inputs."
+    },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",
       "runtime": "Python >=3.12.7,<3.16",

@@ -83,7 +83,9 @@ def check_paths(page, url, data):
                     'last-lot-workbook-extractor', 'lot-start-identity-reconciler',
                     'lot-start-reservation-policy-projector', 'lot-start-candidate-calculator',
                     'shipment-readiness-reporter', 'shipment-event-handoff-validator',
-                    'outbound-event-identity-allocation-checker', 'outbound-event-projection-reporter'):
+                    'outbound-event-identity-allocation-checker', 'outbound-event-projection-reporter',
+                    'route-reference-validator', 'route-occurrence-reconciler',
+                    'route-selection-detail-reporter', 'route-kanban-coverage-validator'):
         quickstart = tools[tool_id]
         page.locator('#project-quickstart-list').get_by_role('link', name=quickstart['title'], exact=True).click()
         card = page.locator(f'#tool-{tool_id} .project-quickstart')
