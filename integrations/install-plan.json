@@ -14549,7 +14549,78 @@
       "individual_install_status": "needs_package_review",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/order-revision-comparator/README.md"
+      "source_guide": "tools/order-revision-comparator/README.md",
+      "project_quickstart": {
+        "tag": "order-revision-comparator-v0.1.0",
+        "workflow_guide": "integrations/order-revision-review/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15 with Pydantic 2.14.3",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "source_requirements": {
+          "filename": "requirements-runtime.txt",
+          "sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4"
+        },
+        "interface": {
+          "cli": "order_revisions.py",
+          "input": "Two saved JSON snapshots with unique order identities",
+          "output": "JSON counts and limited details for additions, removals and changed fields",
+          "exit_codes": {
+            "0": "JSON report written to stdout",
+            "2": "Invalid or unreadable snapshot"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "order_revisions.py",
+            "examples/active.json",
+            "examples/candidate.json",
+            "--limit",
+            "1"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "added_count": 2,
+              "removed_count": 2,
+              "changed_count": 2,
+              "truncated": true
+            }
+          }
+        },
+        "effects": "Compares the bundled snapshots without changing either one.",
+        "asset": {
+          "tag": "order-revision-comparator-v0.1.0",
+          "filename": "order-revision-comparator-0.1.0.zip",
+          "kind": "source",
+          "sha256": "f0bf99a80da19f3c656c6432e13a2b49c8ebda6d229abd27be050dfa79358575",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/order-revision-comparator-v0.1.0/order-revision-comparator-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/order-revision-comparator-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/order-revision-comparator-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/order-revision-comparator-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "order-revision-comparator-0.1.0",
+          "requirements_file": "requirements-runtime.txt",
+          "requirements_sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-runtime.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/order-revision-review/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "order-revision-review-ledger-verifier",
@@ -14581,7 +14652,75 @@
       "individual_install_status": "needs_package_review",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/order-revision-review-ledger-verifier/README.md"
+      "source_guide": "tools/order-revision-review-ledger-verifier/README.md",
+      "project_quickstart": {
+        "tag": "order-revision-review-ledger-verifier-v0.1.0",
+        "workflow_guide": "integrations/order-revision-review/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15 with Pydantic 2.14.3",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "source_requirements": {
+          "filename": "requirements-runtime.txt",
+          "sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4"
+        },
+        "interface": {
+          "cli": "review_ledger.py",
+          "input": "A local JSON ledger with a revision SHA-256 and saved review events",
+          "output": "JSON verified event count, latest decision and limited event list",
+          "exit_codes": {
+            "0": "JSON report written to stdout",
+            "2": "Invalid input or a failed event integrity check"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "review_ledger.py",
+            "examples/ledger.json",
+            "--limit",
+            "1"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "verified_event_count": 2,
+              "latest_decision": "AWAITING_REVIEW"
+            }
+          }
+        },
+        "effects": "Checks event IDs and revision membership before applying the display limit.",
+        "asset": {
+          "tag": "order-revision-review-ledger-verifier-v0.1.0",
+          "filename": "order-revision-review-ledger-verifier-0.1.0.zip",
+          "kind": "source",
+          "sha256": "8b922df993060f41fb9e0b00beae066d5b9422103c06deb0baf93c4a1872b812",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/order-revision-review-ledger-verifier-v0.1.0/order-revision-review-ledger-verifier-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/order-revision-review-ledger-verifier-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/order-revision-review-ledger-verifier-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/order-revision-review-ledger-verifier-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "order-revision-review-ledger-verifier-0.1.0",
+          "requirements_file": "requirements-runtime.txt",
+          "requirements_sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-runtime.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/order-revision-review/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "order-revision-archive-verifier",
@@ -14613,7 +14752,80 @@
       "individual_install_status": "needs_package_review",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/order-revision-archive-verifier/README.md"
+      "source_guide": "tools/order-revision-archive-verifier/README.md",
+      "project_quickstart": {
+        "tag": "order-revision-archive-verifier-v0.1.0",
+        "workflow_guide": "integrations/order-revision-review/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15 with Pydantic 2.14.3",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "source_requirements": {
+          "filename": "requirements-runtime.txt",
+          "sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4"
+        },
+        "interface": {
+          "cli": "revision_archive.py",
+          "input": "A local directory with saved workbook and metadata pairs and an optional active pointer",
+          "output": "JSON verified revision count, active hash and limited revision list",
+          "exit_codes": {
+            "0": "JSON report written to stdout",
+            "2": "Invalid archive, checksum or pointer"
+          }
+        },
+        "example": {
+          "prepare_argv": [
+            "python",
+            "-B",
+            "examples/make_demo_archive.py",
+            "demo-archive"
+          ],
+          "argv": [
+            "python",
+            "-B",
+            "revision_archive.py",
+            "demo-archive",
+            "--limit",
+            "1"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "verified_revision_count": 2
+            }
+          }
+        },
+        "effects": "The sample generator creates a fresh archive. The verifier reads and checks it without updating files.",
+        "asset": {
+          "tag": "order-revision-archive-verifier-v0.1.0",
+          "filename": "order-revision-archive-verifier-0.1.0.zip",
+          "kind": "source",
+          "sha256": "c52d8b0c00b813ee070bd428d0ac04e1f2a9a3a5bf237c1003d0a24ab776680f",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/order-revision-archive-verifier-v0.1.0/order-revision-archive-verifier-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/order-revision-archive-verifier-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/order-revision-archive-verifier-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/order-revision-archive-verifier-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "order-revision-archive-verifier-0.1.0",
+          "requirements_file": "requirements-runtime.txt",
+          "requirements_sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-runtime.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/order-revision-review/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "order-workbook-preflight-inspector",
@@ -14645,7 +14857,63 @@
       "individual_install_status": "needs_package_review",
       "related_systems": [],
       "relationship_status": "needs_mapping",
-      "source_guide": "tools/order-workbook-preflight-inspector/README.md"
+      "source_guide": "tools/order-workbook-preflight-inspector/README.md",
+      "project_quickstart": {
+        "tag": "order-workbook-preflight-inspector-v0.1.0",
+        "workflow_guide": "integrations/order-revision-review/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "cli": "workbook_preflight.py",
+          "input": "A local XLSX workbook up to 25 MiB",
+          "output": "JSON external reference and spreadsheet error counts",
+          "exit_codes": {
+            "0": "JSON report written to stdout",
+            "2": "Unreadable or unsupported workbook"
+          }
+        },
+        "example": {
+          "prepare_argv": [
+            "python",
+            "-B",
+            "examples/make_workbook.py",
+            "fictional.xlsx"
+          ],
+          "argv": [
+            "python",
+            "-B",
+            "workbook_preflight.py",
+            "fictional.xlsx"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "external_link_count": 2,
+              "formula_error_count": 2
+            }
+          }
+        },
+        "effects": "The sample generator creates a new XLSX and refuses overwrite. The inspector reads it and reports counts.",
+        "asset": {
+          "tag": "order-workbook-preflight-inspector-v0.1.0",
+          "filename": "order-workbook-preflight-inspector-0.1.0.zip",
+          "kind": "source",
+          "sha256": "d5a792ad8b594e7c26a7a0798c2b02445ce7058af82f769480498274bf10bf70",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/order-workbook-preflight-inspector-v0.1.0/order-workbook-preflight-inspector-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/order-workbook-preflight-inspector-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/order-workbook-preflight-inspector-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/order-workbook-preflight-inspector-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "order-workbook-preflight-inspector-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/order-revision-review/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "workbook-snapshot-manifest-validator",

@@ -75,7 +75,9 @@ def check_paths(page, url, data):
                     'backup-retention-planner', 'project-workspace', 'environment-contract-checker',
                     'configuration-contract-checker', 'workflow-plan-checker',
                     'wip-supply-normalizer', 'wip-kanban-assignment-checker',
-                    'multi-product-planning-coverage-checker', 'order-demand-wip-allocation-reporter'):
+                    'multi-product-planning-coverage-checker', 'order-demand-wip-allocation-reporter',
+                    'order-workbook-preflight-inspector', 'order-revision-comparator',
+                    'order-revision-review-ledger-verifier', 'order-revision-archive-verifier'):
         quickstart = tools[tool_id]
         page.locator('#project-quickstart-list').get_by_role('link', name=quickstart['title'], exact=True).click()
         card = page.locator(f'#tool-{tool_id} .project-quickstart')
