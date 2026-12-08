@@ -14803,7 +14803,52 @@
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/route-reference-validator/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/route-reference-validator/README.md",
+      "project_quickstart": {
+        "tag": "route-reference-validator-v0.1.0",
+        "workflow_guide": "integrations/route-coverage-reconciliation/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "python_api": "production_planning.route_reference.validate_route_dataset(csv_path, metadata_path)",
+          "input": "A saved route CSV and its trusted metadata JSON",
+          "output": "Validated dataset with ordered reference rows"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "-c",
+            "from pathlib import Path; import json; from production_planning.route_reference import validate_route_dataset; root = Path('data/route_reference'); dataset = validate_route_dataset(root / 'demo_routes.csv', root / 'metadata.json'); print(json.dumps({'row_count': len(dataset.rows)}))"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "row_count": 239
+            }
+          }
+        },
+        "effects": "The Python example verifies the bundled CSV and prints its count.",
+        "asset": {
+          "tag": "route-reference-validator-v0.1.0",
+          "filename": "route-reference-validator-0.1.0.zip",
+          "kind": "source",
+          "sha256": "85a567b9fde6817de1096591cabba054341af95a1536fc87e4106eec89209a31",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/route-reference-validator-v0.1.0/route-reference-validator-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/route-reference-validator-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/route-reference-validator-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/route-reference-validator-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "route-reference-validator-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/route-coverage-reconciliation/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "lot-start-queue-validator",
@@ -18405,7 +18450,61 @@
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/route-occurrence-reconciler/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/route-occurrence-reconciler/README.md",
+      "project_quickstart": {
+        "tag": "route-occurrence-reconciler-v0.1.0",
+        "workflow_guide": "integrations/route-coverage-reconciliation/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "cli": "route_occurrence.py",
+          "input": "Route CSV, metadata, and a saved inventory of occurrence keys and row hashes",
+          "output": "JSON matched and missing occurrence counts with source details",
+          "exit_codes": {
+            "0": "All occurrences matched",
+            "1": "Missing occurrences reported",
+            "2": "Invalid input or verification failed"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "route_occurrence.py",
+            "examples/demo_routes.csv",
+            "examples/metadata.json",
+            "examples/empty-inventory.json"
+          ],
+          "expected": {
+            "exit_code": 1,
+            "stdout_json": {
+              "expected_count": 239,
+              "matched_count": 0,
+              "missing_count": 239
+            }
+          }
+        },
+        "effects": "The bundled inventory is empty, so the report lists all 239 occurrences as missing.",
+        "asset": {
+          "tag": "route-occurrence-reconciler-v0.1.0",
+          "filename": "route-occurrence-reconciler-0.1.0.zip",
+          "kind": "source",
+          "sha256": "94ae894fef5e3c6ef30ebae8600645e8f07166830c871f8e009797397121b43e",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/route-occurrence-reconciler-v0.1.0/route-occurrence-reconciler-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/route-occurrence-reconciler-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/route-occurrence-reconciler-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/route-occurrence-reconciler-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "route-occurrence-reconciler-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/route-coverage-reconciliation/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "outbound-event-projection-reporter",
@@ -19837,7 +19936,62 @@
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/route-selection-detail-reporter/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/route-selection-detail-reporter/README.md",
+      "project_quickstart": {
+        "tag": "route-selection-detail-reporter-v0.1.0",
+        "workflow_guide": "integrations/route-coverage-reconciliation/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "cli": "route_detail.py",
+          "input": "JSON route-count contract and saved summaries and detail rows",
+          "output": "JSON ordered detail for a selected flow and version",
+          "exit_codes": {
+            "0": "JSON report written to stdout",
+            "2": "Invalid input or verification failed"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "route_detail.py",
+            "examples/contract.json",
+            "examples/snapshot.json"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "total_occurrences": 4,
+              "selected_route": {
+                "requested_flow_name": "Assembly Lab",
+                "requested_version": "2",
+                "occurrence_count": 3
+              }
+            }
+          }
+        },
+        "effects": "The default selection shows three Assembly Lab occurrences, including two Inspect steps.",
+        "asset": {
+          "tag": "route-selection-detail-reporter-v0.1.0",
+          "filename": "route-selection-detail-reporter-0.1.0.zip",
+          "kind": "source",
+          "sha256": "1f0e5a8de592a25a61170cec5a8a2231b4b99a001d26f19942740975ca5e4a41",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/route-selection-detail-reporter-v0.1.0/route-selection-detail-reporter-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/route-selection-detail-reporter-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/route-selection-detail-reporter-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/route-selection-detail-reporter-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "route-selection-detail-reporter-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/route-coverage-reconciliation/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "order-demand-lifecycle-replay-reporter",
@@ -19942,7 +20096,75 @@
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/route-kanban-coverage-validator/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/route-kanban-coverage-validator/README.md",
+      "project_quickstart": {
+        "tag": "route-kanban-coverage-validator-v0.1.0",
+        "workflow_guide": "integrations/route-coverage-reconciliation/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15 with Pydantic 2.14.3",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "source_requirements": {
+          "filename": "requirements-runtime.txt",
+          "sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4"
+        },
+        "interface": {
+          "cli": "route_kanban_coverage.py",
+          "input": "A saved flow XML, product mapping and assignment rules",
+          "output": "JSON per-operation Kanban assignments in route order",
+          "exit_codes": {
+            "0": "JSON report written to stdout",
+            "2": "Invalid input or verification failed"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "route_kanban_coverage.py",
+            "examples/flow-38.xml",
+            "examples/product-38.json",
+            "examples/assignment-rules.json"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "step_count": 38
+            }
+          }
+        },
+        "effects": "Checks the pinned XML and reports Kanban coverage without changing inputs.",
+        "asset": {
+          "tag": "route-kanban-coverage-validator-v0.1.0",
+          "filename": "route-kanban-coverage-validator-0.1.0.zip",
+          "kind": "source",
+          "sha256": "f885b48aa472038a6927e796a5287626285c8bd8f3e065678ddd9d8403a5e7f1",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/route-kanban-coverage-validator-v0.1.0/route-kanban-coverage-validator-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/route-kanban-coverage-validator-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/route-kanban-coverage-validator-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/route-kanban-coverage-validator-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "route-kanban-coverage-validator-0.1.0",
+          "requirements_file": "requirements-runtime.txt",
+          "requirements_sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-runtime.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/route-coverage-reconciliation/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "lot-timing-shipment-risk-calculator",
