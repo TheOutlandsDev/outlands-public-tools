@@ -79,7 +79,9 @@ def check_paths(page, url, data):
                     'order-workbook-preflight-inspector', 'order-revision-comparator',
                     'order-revision-review-ledger-verifier', 'order-revision-archive-verifier',
                     'workbook-snapshot-manifest-validator', 'order-and-part-mapping-workbook-extractor',
-                    'repeated-block-wip-workbook-extractor', 'manifest-backed-planning-snapshot-loader'):
+                    'repeated-block-wip-workbook-extractor', 'manifest-backed-planning-snapshot-loader',
+                    'last-lot-workbook-extractor', 'lot-start-identity-reconciler',
+                    'lot-start-reservation-policy-projector', 'lot-start-candidate-calculator'):
         quickstart = tools[tool_id]
         page.locator('#project-quickstart-list').get_by_role('link', name=quickstart['title'], exact=True).click()
         card = page.locator(f'#tool-{tool_id} .project-quickstart')

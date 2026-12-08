@@ -37,6 +37,7 @@ on:
       - 'integrations/wip-planning/**'
       - 'integrations/order-revision-review/**'
       - 'integrations/planning-workbook-intake/**'
+      - 'integrations/lot-start-candidate-review/**'
       - 'tools/zip-package-policy/docs/RUNTIMES.json'
       - 'tools/zip-package-policy/packaging/runtime.py'
       - 'systems/import-migration-workbench/requirements-browser.txt'
@@ -79,6 +80,7 @@ on:
       - 'integrations/wip-planning/**'
       - 'integrations/order-revision-review/**'
       - 'integrations/planning-workbook-intake/**'
+      - 'integrations/lot-start-candidate-review/**'
       - 'tools/zip-package-policy/docs/RUNTIMES.json'
       - 'tools/zip-package-policy/packaging/runtime.py'
       - 'systems/import-migration-workbench/requirements-browser.txt'
@@ -211,6 +213,7 @@ jobs:
           subprocess.run([python, '-B', '-W', 'error', 'catalog/smoke_wip_planning.py'], check=True)
           subprocess.run([python, '-B', '-W', 'error', 'catalog/smoke_order_revision_review.py'], check=True)
           subprocess.run([python, '-B', '-W', 'error', 'catalog/smoke_planning_workbook_intake.py'], check=True)
+          subprocess.run([python, '-B', '-W', 'error', 'catalog/smoke_lot_start_candidate_review.py'], check=True)
 
   project-release-change-review:
     strategy:
