@@ -87,7 +87,9 @@ def check_paths(page, url, data):
                     'route-reference-validator', 'route-occurrence-reconciler',
                     'route-selection-detail-reporter', 'route-kanban-coverage-validator',
                     'telemetry-refresh-recovery-preview', 'telemetry-source-freshness-classifier',
-                    'telemetry-incident-lifecycle-replay', 'availability-evidence-exporter'):
+                    'telemetry-incident-lifecycle-replay', 'availability-evidence-exporter',
+                    'windows-event-cursor-replay', 'windows-hardware-event-payload-parser',
+                    'hardware-event-diagnostic-assessor', 'thermal-incident-classifier'):
         quickstart = tools[tool_id]
         page.locator('#project-quickstart-list').get_by_role('link', name=quickstart['title'], exact=True).click()
         card = page.locator(f'#tool-{tool_id} .project-quickstart')

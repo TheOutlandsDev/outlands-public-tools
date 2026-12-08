@@ -15198,7 +15198,57 @@
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/hardware-event-diagnostic-assessor/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/hardware-event-diagnostic-assessor/README.md",
+      "project_quickstart": {
+        "tag": "hardware-event-diagnostic-assessor-v0.1.0",
+        "workflow_guide": "integrations/hardware-incident-triage/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "python_api": "sentinel_monitor.diagnostic_engine.DiagnosticEngine.evaluate(snapshot)",
+          "input": "A sequence of saved SystemSnapshot objects with normalized HardwareEvent records",
+          "output": "Diagnostic status, severity and recovery evidence"
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "-c",
+            "from dataclasses import replace; from datetime import datetime, timedelta; import json; from sentinel_monitor.diagnostic_engine import DiagnosticEngine; from sentinel_monitor.models import HardwareEvent, SystemSnapshot; start = datetime.fromisoformat('2040-01-02T03:05:05+00:00'); event = HardwareEvent('System', 102, start, 'NVIDIA driver', 'critical', 'nvlddmkm', 14, 'Fictional driver error.'); snapshot = SystemSnapshot(timestamp=start, cpu_percent=10, per_cpu_percent=[10], cpu_frequency_mhz=None, memory_total_bytes=100, memory_used_bytes=20, memory_available_bytes=80, memory_percent=20, swap_total_bytes=0, swap_used_bytes=0, swap_percent=0, disks=[], disk_read_bps=0, disk_write_bps=0, network_receive_bps=0, network_send_bps=0, gpus=[], hardware_sensors=[], processes=[], uptime_seconds=0, source_status={'Windows diagnostics': 'Active: fictional'}, hardware_events=[event]); engine = DiagnosticEngine(auto_clear_samples=2, session_started=start); results = [engine.evaluate(replace(snapshot, timestamp=start + timedelta(seconds=n), hardware_events=[event] if n == 0 else [])) for n in range(3)]; print(json.dumps({'states': [item.status for item in results], 'auto_cleared': results[-1].auto_cleared}))"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "states": [
+                "active",
+                "monitoring",
+                "resolved"
+              ],
+              "auto_cleared": true
+            }
+          }
+        },
+        "effects": "The Python example evaluates one fictional driver event followed by two clean observations.",
+        "asset": {
+          "tag": "hardware-event-diagnostic-assessor-v0.1.0",
+          "filename": "hardware-event-diagnostic-assessor-0.1.0.zip",
+          "kind": "source",
+          "sha256": "e0f9841029832f7f4e80be9b855446d960f21af5022b0b5ba32848d175b59f70",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/hardware-event-diagnostic-assessor-v0.1.0/hardware-event-diagnostic-assessor-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/hardware-event-diagnostic-assessor-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/hardware-event-diagnostic-assessor-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/hardware-event-diagnostic-assessor-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "hardware-event-diagnostic-assessor-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/hardware-incident-triage/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "sqlite-telemetry-store",
@@ -15303,7 +15353,56 @@
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/windows-hardware-event-payload-parser/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/windows-hardware-event-payload-parser/README.md",
+      "project_quickstart": {
+        "tag": "windows-hardware-event-payload-parser-v0.1.0",
+        "workflow_guide": "integrations/hardware-incident-triage/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "cli": "sentinel_monitor",
+          "input": "Saved Windows event JSON objects",
+          "output": "JSON normalized hardware events with category, severity and cleaned message",
+          "exit_codes": {
+            "0": "JSON report written to stdout",
+            "2": "Invalid or unreadable saved input"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "-m",
+            "sentinel_monitor",
+            "--input",
+            "examples/events.json"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_contains": "Fictional corrected hardware event."
+          }
+        },
+        "effects": "Reads only the saved payload and keeps the selected event fields in the report.",
+        "asset": {
+          "tag": "windows-hardware-event-payload-parser-v0.1.0",
+          "filename": "windows-hardware-event-payload-parser-0.1.0.zip",
+          "kind": "source",
+          "sha256": "c2ad7e263c2441db75885cb65e312cdd87cd7782be9e7a2c39c05f494239d0f7",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/windows-hardware-event-payload-parser-v0.1.0/windows-hardware-event-payload-parser-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/windows-hardware-event-payload-parser-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/windows-hardware-event-payload-parser-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/windows-hardware-event-payload-parser-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "windows-hardware-event-payload-parser-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/hardware-incident-triage/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "service-availability-incident-tracker",
@@ -20907,7 +21006,56 @@
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/thermal-incident-classifier/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/thermal-incident-classifier/README.md",
+      "project_quickstart": {
+        "tag": "thermal-incident-classifier-v0.1.0",
+        "workflow_guide": "integrations/hardware-incident-triage/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "cli": "thermal_incidents.py",
+          "input": "Saved sensor and GPU readings plus optional thresholds in Celsius",
+          "output": "JSON temperature incidents and supplied evidence fields",
+          "exit_codes": {
+            "0": "JSON report written to stdout",
+            "2": "Invalid or unreadable saved input"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "thermal_incidents.py",
+            "examples/thermal-snapshot.json",
+            "--thresholds",
+            "examples/thresholds.json"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_contains": "sensor:demo-storage"
+          }
+        },
+        "effects": "Evaluates saved readings without contacting hardware and ignores static temperature limits.",
+        "asset": {
+          "tag": "thermal-incident-classifier-v0.1.0",
+          "filename": "thermal-incident-classifier-0.1.0.zip",
+          "kind": "source",
+          "sha256": "82cd14600e60e54f4cac581ca32363515a11dbceb993ee5c6db7c6e0af13c647",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/thermal-incident-classifier-v0.1.0/thermal-incident-classifier-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/thermal-incident-classifier-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/thermal-incident-classifier-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/thermal-incident-classifier-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "thermal-incident-classifier-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/hardware-incident-triage/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "ollama-runtime-incident-classifier",
@@ -21397,7 +21545,73 @@
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/windows-event-cursor-replay/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/windows-event-cursor-replay/README.md",
+      "project_quickstart": {
+        "tag": "windows-event-cursor-replay-v0.1.0",
+        "workflow_guide": "integrations/hardware-incident-triage/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "cli": "windows_event_cursor_replay.py",
+          "input": "Saved cursor, event batch and explicit observation time",
+          "output": "JSON new event identities and next cursor",
+          "exit_codes": {
+            "0": "JSON report written to stdout",
+            "2": "Invalid or unreadable saved input"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "windows_event_cursor_replay.py",
+            "--cursor",
+            "examples/cursor.json",
+            "--events",
+            "examples/events.json",
+            "--observed-at",
+            "2020-01-02T08:00:00Z"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "cursor_loaded": true,
+              "new_events": [
+                {
+                  "channel": "Application",
+                  "record_id": 101,
+                  "timestamp": "2020-01-02T07:59:51+00:00"
+                },
+                {
+                  "channel": "System",
+                  "record_id": 102,
+                  "timestamp": "2020-01-02T07:59:59+00:00"
+                }
+              ]
+            }
+          }
+        },
+        "effects": "Replays a saved batch and reports the next cursor without writing to the saved files.",
+        "asset": {
+          "tag": "windows-event-cursor-replay-v0.1.0",
+          "filename": "windows-event-cursor-replay-0.1.0.zip",
+          "kind": "source",
+          "sha256": "c18dbcc1e866a78a0a3ff4b506918ea30f801ee05fba7e1d6037f6a3be2efd03",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/windows-event-cursor-replay-v0.1.0/windows-event-cursor-replay-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/windows-event-cursor-replay-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/windows-event-cursor-replay-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/windows-event-cursor-replay-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "windows-event-cursor-replay-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/hardware-incident-triage/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "query-capture-result-verifier",
