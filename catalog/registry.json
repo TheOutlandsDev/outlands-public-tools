@@ -2381,6 +2381,169 @@
       },
       "effects": "The sample generator creates a development snapshot. The loader verifies it without changing either workbook."
     },
+    "last-lot-workbook-extractor": {
+      "tag": "last-lot-workbook-extractor-v0.1.0",
+      "workflow_guide": "integrations/lot-start-candidate-review/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15 with openpyxl 3.1.5 and Pydantic 2.14.3",
+      "platforms": [
+        "Windows x64",
+        "Ubuntu x64"
+      ],
+      "source_requirements": {
+        "filename": "requirements-runtime.txt",
+        "sha256": "6de2af092e800dc39f8ed00d64eff27049a84fd8cff5c33090c6467a4c1bc08a"
+      },
+      "interface": {
+        "cli": "last_lot_workbook.py",
+        "input": "A saved XLSX with 21 distinct last-lot mappings",
+        "output": "JSON last_lots array in workbook order",
+        "exit_codes": {
+          "0": "JSON report written to stdout",
+          "2": "Invalid input or calculation refused"
+        }
+      },
+      "example": {
+        "prepare_argv": [
+          "python",
+          "-B",
+          "examples/make_workbook.py",
+          "fictional.xlsx"
+        ],
+        "argv": [
+          "python",
+          "-B",
+          "last_lot_workbook.py",
+          "fictional.xlsx"
+        ],
+        "expected": {
+          "exit_code": 0,
+          "stdout_contains": "DEMO-21-AABA"
+        }
+      },
+      "effects": "A sample generator creates a fictional workbook. The extractor reports mappings without writing to it."
+    },
+    "lot-start-identity-reconciler": {
+      "tag": "lot-start-identity-reconciler-v0.1.0",
+      "workflow_guide": "integrations/lot-start-candidate-review/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15 with Pydantic 2.14.3",
+      "platforms": [
+        "Windows x64",
+        "Ubuntu x64"
+      ],
+      "source_requirements": {
+        "filename": "requirements-runtime.txt",
+        "sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4"
+      },
+      "interface": {
+        "cli": "lot_identity.py",
+        "input": "A local JSON file with a saved queue and last_lots mappings",
+        "output": "JSON reference-only rows and proposed lot identities",
+        "exit_codes": {
+          "0": "JSON report written to stdout",
+          "2": "Invalid input or calculation refused"
+        }
+      },
+      "example": {
+        "argv": [
+          "python",
+          "-I",
+          "-B",
+          "lot_identity.py",
+          "--input",
+          "examples/reconciliation.json"
+        ],
+        "expected": {
+          "exit_code": 0,
+          "stdout_json": {
+            "status": "reconciled",
+            "row_count": 2
+          }
+        }
+      },
+      "effects": "Checks the supplied queue and mappings and proposes IDs for review."
+    },
+    "lot-start-reservation-policy-projector": {
+      "tag": "lot-start-reservation-policy-projector-v0.1.0",
+      "workflow_guide": "integrations/lot-start-candidate-review/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15 with Pydantic 2.14.3",
+      "platforms": [
+        "Windows x64",
+        "Ubuntu x64"
+      ],
+      "source_requirements": {
+        "filename": "requirements-runtime.txt",
+        "sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4"
+      },
+      "interface": {
+        "cli": "reservation_policy.py",
+        "input": "A saved lot-start reservation policy",
+        "output": "JSON projected policy with product factors and development-only authority flags",
+        "exit_codes": {
+          "0": "JSON report written to stdout",
+          "2": "Invalid input or calculation refused"
+        }
+      },
+      "example": {
+        "argv": [
+          "python",
+          "-B",
+          "reservation_policy.py",
+          "examples/candidate-policy.json"
+        ],
+        "expected": {
+          "exit_code": 0,
+          "stdout_json": {
+            "status": "CANDIDATE_SHADOW_ONLY",
+            "activation_gate": {
+              "policy_reviewed": true,
+              "shadow_projection_validated": true,
+              "development_cutover_authorized": false,
+              "production_included": false
+            }
+          }
+        }
+      },
+      "effects": "Reads the saved policy and prints the projected calculator input."
+    },
+    "lot-start-candidate-calculator": {
+      "tag": "lot-start-candidate-calculator-v0.1.0",
+      "workflow_guide": "integrations/lot-start-candidate-review/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": [
+        "Windows x64",
+        "Ubuntu x64"
+      ],
+      "interface": {
+        "cli": "lot_start_candidate.py",
+        "input": "A projected policy and a saved demand and observed-lot request",
+        "output": "JSON lot size, capacity, proposed identities and development candidate authority",
+        "exit_codes": {
+          "0": "JSON report written to stdout",
+          "2": "Invalid input or calculation refused"
+        }
+      },
+      "example": {
+        "argv": [
+          "python",
+          "-B",
+          "lot_start_candidate.py",
+          "examples/projected-policy.json",
+          "examples/request.json"
+        ],
+        "expected": {
+          "exit_code": 0,
+          "stdout_json": {
+            "recommended_lot_count": 1,
+            "planned_capacity_circuits": 300,
+            "proposed_lot_ids": [
+              "DEMO-01-AAAB"
+            ],
+            "authority": "DEVELOPMENT_CANDIDATE_NOT_RESERVED"
+          }
+        }
+      },
+      "effects": "Calculates a candidate from saved data without reserving any identities."
+    },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",
       "runtime": "Python >=3.12.7,<3.16",
