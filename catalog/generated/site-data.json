@@ -16663,7 +16663,76 @@
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/shipment-readiness-reporter/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/shipment-readiness-reporter/README.md",
+      "project_quickstart": {
+        "tag": "shipment-readiness-reporter-v0.1.0",
+        "workflow_guide": "integrations/shipment-handoff-replay/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15 with Pydantic 2.14.3",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "source_requirements": {
+          "filename": "requirements-runtime.txt",
+          "sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4"
+        },
+        "interface": {
+          "cli": "shipment_readiness.py",
+          "input": "A saved order and lot handoff snapshot",
+          "output": "JSON order readiness and quantity totals",
+          "exit_codes": {
+            "0": "JSON report written to stdout",
+            "2": "Invalid input or verification failed"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "shipment_readiness.py",
+            "examples/snapshot.json"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "workflow_status": "DEVELOPMENT_CONTROLLED_HANDOFF",
+              "filtered_row_count": 4,
+              "ready_quantity": 180,
+              "database_writes": false,
+              "shipment_recorded": false
+            }
+          }
+        },
+        "effects": "Reads a saved snapshot and reports ready quantities, without updating the handoff or shipment.",
+        "asset": {
+          "tag": "shipment-readiness-reporter-v0.1.0",
+          "filename": "shipment-readiness-reporter-0.1.0.zip",
+          "kind": "source",
+          "sha256": "fc8674a788426494a9cb824a0033313d1d2c4051f77b756d84db338234a36f38",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/shipment-readiness-reporter-v0.1.0/shipment-readiness-reporter-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/shipment-readiness-reporter-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/shipment-readiness-reporter-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/shipment-readiness-reporter-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "shipment-readiness-reporter-0.1.0",
+          "requirements_file": "requirements-runtime.txt",
+          "requirements_sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-runtime.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/shipment-handoff-replay/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "production-follow-up-priority-reporter",
@@ -17774,7 +17843,79 @@
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/shipment-event-handoff-validator/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/shipment-event-handoff-validator/README.md",
+      "project_quickstart": {
+        "tag": "shipment-event-handoff-validator-v0.1.0",
+        "workflow_guide": "integrations/shipment-handoff-replay/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15 with Pydantic 2.14.3",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "source_requirements": {
+          "filename": "requirements-runtime.txt",
+          "sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4"
+        },
+        "interface": {
+          "cli": "shipment_events.py",
+          "input": "A local JSON array of saved dock events, handoff events, ready records and return records",
+          "output": "JSON counts and verified event IDs",
+          "exit_codes": {
+            "0": "JSON report written to stdout",
+            "2": "Invalid input or verification failed"
+          }
+        },
+        "example": {
+          "prepare_argv": [
+            "python",
+            "-B",
+            "examples/make_records.py",
+            "demo.json"
+          ],
+          "argv": [
+            "python",
+            "-B",
+            "shipment_events.py",
+            "demo.json"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "record_count": 4
+            }
+          }
+        },
+        "effects": "The sample generator creates a new fictional record file. The validator reads all records before reporting.",
+        "asset": {
+          "tag": "shipment-event-handoff-validator-v0.1.0",
+          "filename": "shipment-event-handoff-validator-0.1.0.zip",
+          "kind": "source",
+          "sha256": "dac038f893f6473945e896f0cb6889e40994d6c94298f5ad9bbad771caffdbd3",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/shipment-event-handoff-validator-v0.1.0/shipment-event-handoff-validator-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/shipment-event-handoff-validator-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/shipment-event-handoff-validator-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/shipment-event-handoff-validator-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "shipment-event-handoff-validator-0.1.0",
+          "requirements_file": "requirements-runtime.txt",
+          "requirements_sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-runtime.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/shipment-handoff-replay/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "lot-priority-report-builder",
@@ -18299,7 +18440,74 @@
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/outbound-event-projection-reporter/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/outbound-event-projection-reporter/README.md",
+      "project_quickstart": {
+        "tag": "outbound-event-projection-reporter-v0.1.0",
+        "workflow_guide": "integrations/shipment-handoff-replay/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15 with Pydantic 2.14.3",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "source_requirements": {
+          "filename": "requirements-runtime.txt",
+          "sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4"
+        },
+        "interface": {
+          "cli": "outbound_event_projection.py",
+          "input": "A saved outbound snapshot and an optional list of seen IDs",
+          "output": "JSON projected history rows and new and replayed event counts",
+          "exit_codes": {
+            "0": "JSON report written to stdout",
+            "2": "Invalid input or verification failed"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "outbound_event_projection.py",
+            "examples/fictional-shipments.json"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "source_event_count": 1,
+              "new_event_count": 1,
+              "replayed_event_count": 0
+            }
+          }
+        },
+        "effects": "Projects only unseen events from saved input and does not update a seen list or database.",
+        "asset": {
+          "tag": "outbound-event-projection-reporter-v0.1.0",
+          "filename": "outbound-event-projection-reporter-0.1.0.zip",
+          "kind": "source",
+          "sha256": "fc9e948e550775029e7d75dc48efa730bf9108910130ec45b91ab9b92720b882",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/outbound-event-projection-reporter-v0.1.0/outbound-event-projection-reporter-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/outbound-event-projection-reporter-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/outbound-event-projection-reporter-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/outbound-event-projection-reporter-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "outbound-event-projection-reporter-0.1.0",
+          "requirements_file": "requirements-runtime.txt",
+          "requirements_sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4",
+          "argv": [
+            "python",
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--only-binary=:all:",
+            "-r",
+            "requirements-runtime.txt"
+          ]
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/shipment-handoff-replay/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "outbound-projection-health-checker",
@@ -19999,7 +20207,67 @@
       "source_bundle": null,
       "wheel_package": null,
       "install_bundle": null,
-      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/outbound-event-identity-allocation-checker/README.md"
+      "guide": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/tools/outbound-event-identity-allocation-checker/README.md",
+      "project_quickstart": {
+        "tag": "outbound-event-identity-allocation-checker-v0.1.0",
+        "workflow_guide": "integrations/shipment-handoff-replay/PROJECT-QUICKSTART.md",
+        "runtime": "Python 3.12 or 3.15",
+        "platforms": [
+          "Windows x64",
+          "Ubuntu x64"
+        ],
+        "interface": {
+          "cli": "outbound_event_identity_checker.py",
+          "input": "Saved revision, row identity, order version and paired lot fields",
+          "output": "JSON event SHA-256 and ordered lot allocations",
+          "exit_codes": {
+            "0": "JSON report written to stdout",
+            "2": "Invalid input or verification failed"
+          }
+        },
+        "example": {
+          "argv": [
+            "python",
+            "-B",
+            "outbound_event_identity_checker.py",
+            "examples/outbound-event.json"
+          ],
+          "expected": {
+            "exit_code": 0,
+            "stdout_json": {
+              "status": "PASS",
+              "lot_count": 2,
+              "lot_allocations": [
+                {
+                  "lot_id": "DEMO-LOT-A",
+                  "quantity": 180
+                },
+                {
+                  "lot_id": "DEMO-LOT-B",
+                  "quantity": 120
+                }
+              ]
+            }
+          }
+        },
+        "effects": "Computes an event ID and checks the lot fields without changing the input.",
+        "asset": {
+          "tag": "outbound-event-identity-allocation-checker-v0.1.0",
+          "filename": "outbound-event-identity-allocation-checker-0.1.0.zip",
+          "kind": "source",
+          "sha256": "9b9e68c0f79a42cbddb20358b1fcb8ddd975f9a0c5a8311f56129ab7ce4e2974",
+          "url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/outbound-event-identity-allocation-checker-v0.1.0/outbound-event-identity-allocation-checker-0.1.0.zip",
+          "guide_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/outbound-event-identity-allocation-checker-v0.1.0/SETUP.md",
+          "checksums_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/outbound-event-identity-allocation-checker-v0.1.0/SHA256SUMS.txt",
+          "validation_url": "https://github.com/TheOutlandsDev/outlands-public-tools/releases/download/outbound-event-identity-allocation-checker-v0.1.0/VALIDATION.json",
+          "version": "0.1.0"
+        },
+        "setup": {
+          "archive": "zip",
+          "working_directory": "outbound-event-identity-allocation-checker-0.1.0"
+        },
+        "workflow_url": "https://github.com/TheOutlandsDev/outlands-public-tools/blob/main/integrations/shipment-handoff-replay/PROJECT-QUICKSTART.md"
+      }
     },
     {
       "id": "automatic-lot-start-configuration-projector",

@@ -2544,6 +2544,174 @@
       },
       "effects": "Calculates a candidate from saved data without reserving any identities."
     },
+    "shipment-readiness-reporter": {
+      "tag": "shipment-readiness-reporter-v0.1.0",
+      "workflow_guide": "integrations/shipment-handoff-replay/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15 with Pydantic 2.14.3",
+      "platforms": [
+        "Windows x64",
+        "Ubuntu x64"
+      ],
+      "source_requirements": {
+        "filename": "requirements-runtime.txt",
+        "sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4"
+      },
+      "interface": {
+        "cli": "shipment_readiness.py",
+        "input": "A saved order and lot handoff snapshot",
+        "output": "JSON order readiness and quantity totals",
+        "exit_codes": {
+          "0": "JSON report written to stdout",
+          "2": "Invalid input or verification failed"
+        }
+      },
+      "example": {
+        "argv": [
+          "python",
+          "-B",
+          "shipment_readiness.py",
+          "examples/snapshot.json"
+        ],
+        "expected": {
+          "exit_code": 0,
+          "stdout_json": {
+            "workflow_status": "DEVELOPMENT_CONTROLLED_HANDOFF",
+            "filtered_row_count": 4,
+            "ready_quantity": 180,
+            "database_writes": false,
+            "shipment_recorded": false
+          }
+        }
+      },
+      "effects": "Reads a saved snapshot and reports ready quantities, without updating the handoff or shipment."
+    },
+    "shipment-event-handoff-validator": {
+      "tag": "shipment-event-handoff-validator-v0.1.0",
+      "workflow_guide": "integrations/shipment-handoff-replay/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15 with Pydantic 2.14.3",
+      "platforms": [
+        "Windows x64",
+        "Ubuntu x64"
+      ],
+      "source_requirements": {
+        "filename": "requirements-runtime.txt",
+        "sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4"
+      },
+      "interface": {
+        "cli": "shipment_events.py",
+        "input": "A local JSON array of saved dock events, handoff events, ready records and return records",
+        "output": "JSON counts and verified event IDs",
+        "exit_codes": {
+          "0": "JSON report written to stdout",
+          "2": "Invalid input or verification failed"
+        }
+      },
+      "example": {
+        "prepare_argv": [
+          "python",
+          "-B",
+          "examples/make_records.py",
+          "demo.json"
+        ],
+        "argv": [
+          "python",
+          "-B",
+          "shipment_events.py",
+          "demo.json"
+        ],
+        "expected": {
+          "exit_code": 0,
+          "stdout_json": {
+            "status": "PASS",
+            "record_count": 4
+          }
+        }
+      },
+      "effects": "The sample generator creates a new fictional record file. The validator reads all records before reporting."
+    },
+    "outbound-event-identity-allocation-checker": {
+      "tag": "outbound-event-identity-allocation-checker-v0.1.0",
+      "workflow_guide": "integrations/shipment-handoff-replay/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15",
+      "platforms": [
+        "Windows x64",
+        "Ubuntu x64"
+      ],
+      "interface": {
+        "cli": "outbound_event_identity_checker.py",
+        "input": "Saved revision, row identity, order version and paired lot fields",
+        "output": "JSON event SHA-256 and ordered lot allocations",
+        "exit_codes": {
+          "0": "JSON report written to stdout",
+          "2": "Invalid input or verification failed"
+        }
+      },
+      "example": {
+        "argv": [
+          "python",
+          "-B",
+          "outbound_event_identity_checker.py",
+          "examples/outbound-event.json"
+        ],
+        "expected": {
+          "exit_code": 0,
+          "stdout_json": {
+            "status": "PASS",
+            "lot_count": 2,
+            "lot_allocations": [
+              {
+                "lot_id": "DEMO-LOT-A",
+                "quantity": 180
+              },
+              {
+                "lot_id": "DEMO-LOT-B",
+                "quantity": 120
+              }
+            ]
+          }
+        }
+      },
+      "effects": "Computes an event ID and checks the lot fields without changing the input."
+    },
+    "outbound-event-projection-reporter": {
+      "tag": "outbound-event-projection-reporter-v0.1.0",
+      "workflow_guide": "integrations/shipment-handoff-replay/PROJECT-QUICKSTART.md",
+      "runtime": "Python 3.12 or 3.15 with Pydantic 2.14.3",
+      "platforms": [
+        "Windows x64",
+        "Ubuntu x64"
+      ],
+      "source_requirements": {
+        "filename": "requirements-runtime.txt",
+        "sha256": "0bd79d043633f68a6ceb6b9d1b5e4f2e5a37bd3f54cbf944dc425fb2fd1ae6e4"
+      },
+      "interface": {
+        "cli": "outbound_event_projection.py",
+        "input": "A saved outbound snapshot and an optional list of seen IDs",
+        "output": "JSON projected history rows and new and replayed event counts",
+        "exit_codes": {
+          "0": "JSON report written to stdout",
+          "2": "Invalid input or verification failed"
+        }
+      },
+      "example": {
+        "argv": [
+          "python",
+          "-B",
+          "outbound_event_projection.py",
+          "examples/fictional-shipments.json"
+        ],
+        "expected": {
+          "exit_code": 0,
+          "stdout_json": {
+            "source_event_count": 1,
+            "new_event_count": 1,
+            "replayed_event_count": 0
+          }
+        }
+      },
+      "effects": "Projects only unseen events from saved input and does not update a seen list or database."
+    },
     "safe-file-mover": {
       "tag": "safe-file-mover-v0.2.1",
       "runtime": "Python >=3.12.7,<3.16",
